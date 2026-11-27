@@ -8,6 +8,7 @@
  * actions in `sidebar.footer.action`.
  */
 import type { RefCallback } from 'react'
+import type {} from '@deepseek-ai/dsh-client-ui-theme/client'
 import type {
   InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime, SlotHookFactory,
 } from '@deepseek-ai/dsh-client-ui-slots'
@@ -272,6 +273,7 @@ export type SidebarRootComponentProps =
   & PropsRenderSlots<
     | 'sidebar.brand.mark'
     | 'sidebar.brand.name'
+    | 'sidebar.theme'
     | 'sidebar.toggle.badge'
     | 'sidebar.panellist.actions'
     | 'sidebar.workspaces'

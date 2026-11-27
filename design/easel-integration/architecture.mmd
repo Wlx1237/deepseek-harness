@@ -1,0 +1,25 @@
+flowchart TB
+    subgraph pluginMode["插件模式 · 拟建"]
+        direction TB
+        chat["yingmeng-harness<br/>Web 或桌面对话"] --> agent["Harness Agent<br/>模型授权、创作步骤、工具调用"]
+        agent --> adapter["Easel Cordis 插件<br/>注册技能和工具，校验作品与卡片 ID"]
+        adapter -->|"返回作品、卡片和版本引用"| session[("Harness Session<br/>预览与后续修改")]
+    end
+    subgraph standalone["独立模式 · 已有"]
+        direction TB
+        studio["Easel 工作台或 CLI"] --> engine["Easel 配置的 Agent<br/>独立处理创作请求"]
+    end
+    adapter -->|"按作品执行或取消"| render
+    engine -->|"原有技能流程"| render
+    render["Easel 卡片工具链 · 复用<br/>HTML 源稿 → Python / Chromium 渲染 → 图片检查"]
+    render --> files[("作品文件<br/>可编辑源稿、素材、PNG")]
+    adapter -->|"维护卡片顺序与版本"| manifest[("插件作品清单 · 拟建<br/>作品 ID、卡片 ID、相对路径")]
+    manifest -.->|"定位文件"| files
+    classDef harness fill:#e9f1f5,stroke:#53788b,color:#192d39;
+    classDef proposed fill:#fbefd3,stroke:#967335,color:#372c19;
+    classDef reused fill:#e6f1ea,stroke:#59806b,color:#233d31;
+    class chat,agent,session harness;
+    class adapter,manifest proposed;
+    class studio,engine,render,files reused;
+    style pluginMode fill:#faf9f5,stroke:#bdb4a0
+    style standalone fill:#f6faf7,stroke:#9db4a6

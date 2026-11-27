@@ -1,3 +1,9 @@
 - insert:
     - id: yingmeng-easel
       name: '@yingmeng/easel'
+    - id: yingmeng-easel-skills
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: yingmeng-easel
+        includeDefaultRoots: false
+        bundledSkillDir: !!js process.getBuiltinModule('node:module').createRequire(baseUrl)('@yingmeng/easel').skillDirectory

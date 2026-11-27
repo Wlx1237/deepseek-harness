@@ -1,7 +1,44 @@
 diff --git a/web/frontend/src/App.tsx b/web/frontend/src/App.tsx
+index 76961e8..39c362e 100644
 --- a/web/frontend/src/App.tsx
 +++ b/web/frontend/src/App.tsx
-@@ -83,6 +83,14 @@ export default function App() {
+@@ -15,6 +15,8 @@ import BreakdownPage from './components/BreakdownPage';
+ import SubNav from './components/SubNav';
+ import OnboardingWizard from './components/OnboardingWizard';
+ import SettingsPanel from './components/SettingsPanel';
++import ThemeToggle from './components/ThemeToggle';
++import { IconGear } from './components/settingsIcons';
+ import { fetchStatus, fetchPersonas, streamChat, fetchLastTurn, stopChat } from './lib/api';
+ import type { PersonaItem, UploadedFile, ChatQuestion } from './lib/api';
+ import { availablePersona, parsePersonas } from './lib/personas';
+@@ -46,7 +48,25 @@ function onboardingSeen(): boolean {
+ }
+
+ export default function App() {
+-  const [currentPage, setCurrentPage] = useState<Page>('dashboard');
++  const embedded = window.parent !== window && new URLSearchParams(window.location.search).get('view') === 'harness';
++  const [currentPage, setCurrentPage] = useState<Page>(embedded ? 'skills' : 'dashboard');
++  const [hostTheme, setHostTheme] = useState<'light' | 'dark'>();
++  const hostOrigin = useRef('');
++  useEffect(() => {
++    if (!embedded) return;
++    const acknowledge = (event: MessageEvent) => {
++      if (event.source === window.parent && event.data === 'yingmeng:easel:probe:v1') {
++        hostOrigin.current = event.origin;
++        window.parent.postMessage('yingmeng:easel:ready:v1', event.origin);
++      } else if (event.source === window.parent && event.origin === hostOrigin.current &&
++          event.data?.type === 'yingmeng:easel:theme:v1' &&
++          (event.data.scheme === 'light' || event.data.scheme === 'dark')) {
++        setHostTheme(event.data.scheme);
++      }
++    };
++    window.addEventListener('message', acknowledge);
++    return () => window.removeEventListener('message', acknowledge);
++  }, [embedded]);
+   const [personas, setPersonas] = useState<PersonaItem[]>([]);
+   const [personasLoaded, setPersonasLoaded] = useState(false);
+   const personaRequestId = useRef(0);
+@@ -83,6 +103,14 @@ export default function App() {
    const [outputsJump, setOutputsJump] = useState('');
    useEffect(() => {
      const onHash = () => {
@@ -16,3 +53,140 @@ diff --git a/web/frontend/src/App.tsx b/web/frontend/src/App.tsx
        const m = window.location.hash.match(/^#\/outputs\/(.+)$/);
        if (!m) return;
        let path = m[1];
+@@ -206,6 +234,7 @@ export default function App() {
+         setGatewayStatus(data.gateway ? 'connected' : 'disconnected');
+         setApiDirect(data.transport === 'api');
+         setAgentRuntime(data.runtime || 'openclaw');
++        if (embedded) return;
+         const unconfigured = !!boot && boot.modelConfigured === false;
+         if (unconfigured) {
+           // 直接打开设置面板（它默认就停在「模型配置 · 对话」页）
+@@ -222,7 +251,7 @@ export default function App() {
+         if (active) setGatewayStatus('disconnected');
+       });
+     return () => { active = false; invalidateProfiles(); };
+-  }, [refreshPersonas]);
++  }, [embedded, refreshPersonas]);
+
+   const activeSession = sessions.find((s) => s.id === activeSessionId) || null;
+
+@@ -827,8 +856,8 @@ export default function App() {
+   }, [activeSessionId]);
+
+   return (
+-    <div className="app-layout">
+-      <Sidebar
++    <div className={embedded ? 'app-layout harness-workbench' : 'app-layout'}>
++      {!embedded && <Sidebar
+         currentPage={currentPage}
+         onPageChange={setCurrentPage}
+         sessions={sessions}
+@@ -842,8 +871,24 @@ export default function App() {
+         apiDirect={apiDirect}
+         agentRuntime={agentRuntime}
+         onOpenSettings={() => setSettingsOpen(true)}
+-      />
++      />}
+       <main className="main-content">
++        {embedded && <nav className="subnav harness-nav" aria-label="Easel">
++          {([
++            ['skills', '技能库'], ['outputs', '内容库'], ['accounts', '账号'], ['profile', '画像'],
++          ] as const).map(([page, label]) => (
++            <button type="button" key={page} className={'subnav-tab' + (currentPage === page ? ' active' : '')}
++              aria-current={currentPage === page ? 'page' : undefined} onClick={() => setCurrentPage(page)}>
++              {label}
++            </button>
++          ))}
++          <ThemeToggle hostTheme={hostTheme} onHostToggle={hostTheme && (() => {
++            window.parent.postMessage('yingmeng:easel:toggle-theme:v1', hostOrigin.current);
++          })} />
++          <button type="button" className="subnav-tab" onClick={() => setSettingsOpen(true)}>
++            <IconGear size={15} /> 设置
++          </button>
++        </nav>}
+         {sessionSaveError && <div className="notice-error" role="alert">会话未能写入浏览器存储，内容仍保留在当前页面。请检查存储空间或权限。<button className="btn btn-sm" onClick={() => setSessionSaveError(false)}>关闭提示</button></div>}
+         {(['trends', 'ideas', 'calendar', 'publish', 'breakdown'] as Page[]).includes(currentPage) && (
+           <SubNav current={currentPage} onNavigate={setCurrentPage} />
+diff --git a/web/frontend/src/components/ThemeToggle.tsx b/web/frontend/src/components/ThemeToggle.tsx
+index 19b0cd8..c419930 100644
+--- a/web/frontend/src/components/ThemeToggle.tsx
++++ b/web/frontend/src/components/ThemeToggle.tsx
+@@ -14,10 +14,13 @@ function readPreference(): Theme | null {
+   }
+ }
+
+-export default function ThemeToggle() {
++export default function ThemeToggle({ hostTheme, onHostToggle }: {
++  hostTheme?: Theme;
++  onHostToggle?: () => void;
++} = {}) {
+   const [preference, setPreference] = useState(readPreference);
+   const [systemDark, setSystemDark] = useState(() => window.matchMedia(DARK_QUERY).matches);
+-  const theme = preference ?? (systemDark ? 'dark' : 'light');
++  const theme = hostTheme ?? preference ?? (systemDark ? 'dark' : 'light');
+   const dark = theme === 'dark';
+
+   useEffect(() => {
+@@ -52,7 +55,7 @@ export default function ThemeToggle() {
+       className="theme-toggle"
+       aria-label={dark ? '切换到日间模式' : '切换到夜间模式'}
+       title={dark ? '切换到日间模式' : '切换到夜间模式'}
+-      onClick={toggle}
++      onClick={onHostToggle ?? toggle}
+     >
+       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+         {dark ? (
+diff --git a/web/frontend/src/styles/theme.css b/web/frontend/src/styles/theme.css
+index aa64b66..6ce7c53 100644
+--- a/web/frontend/src/styles/theme.css
++++ b/web/frontend/src/styles/theme.css
+@@ -91,3 +91,49 @@
+ @media (prefers-reduced-motion: reduce) {
+   .theme-toggle { transition: none; }
+ }
++
++.harness-workbench {
++  --bg: #f7f7f5;
++  --bg-elev: #fff;
++  --surface: #fff;
++  --surface-2: #f5f5f3;
++  --surface-hover: #eeeee9;
++  --border: #deded8;
++  --border-strong: #bcbcb4;
++  --text: #222320;
++  --text-secondary: #52554e;
++  --text-tertiary: #64675f;
++  --accent-start: #956c25;
++  --accent-end: #79581d;
++  --accent-soft: #f5ecd7;
++  --layer-discover: var(--accent-end);
++  --layer-plan: #726347;
++  --layer-produce: #756072;
++  --layer-publish: #4c7161;
++  --layer-attribute: var(--accent-start);
++  --layer-general: var(--text-secondary);
++}
++
++:root[data-theme='dark'] .harness-workbench {
++  --bg: #161616;
++  --bg-elev: #1d1d1d;
++  --surface: #212121;
++  --surface-2: #272727;
++  --surface-hover: #30302e;
++  --border: #393937;
++  --border-strong: #575750;
++  --text: #eeeDE9;
++  --text-secondary: #c1c1ba;
++  --text-tertiary: #a3a39b;
++  --accent-start: #ddb566;
++  --accent-end: #e3c17e;
++  --accent-soft: #393225;
++  --layer-plan: #c2b18c;
++  --layer-produce: #beabbb;
++  --layer-publish: #a0b5a8;
++}
++
++:root .harness-workbench :is(.main-content, .page-host) { background: var(--bg); }
++.harness-workbench .harness-nav { flex-wrap: wrap; gap: 4px; }
++.harness-nav > button { flex-shrink: 0; }
++.harness-nav .subnav-tab.active { font-weight: 500; }

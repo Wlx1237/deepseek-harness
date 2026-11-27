@@ -344,6 +344,7 @@ export function SidebarRoot({
               </button>
             )
         })()}
+        {wide && renderSlot('sidebar.theme', {})}
         {!darwinDesktop && toggle}
       </div>
 

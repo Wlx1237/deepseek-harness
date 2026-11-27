@@ -20,7 +20,7 @@ import type {} from '@deepseek-ai/dsh-client-locale/client'
 // Type-only: pulls the SlotRegistry service merge (ctx.slots).
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type { AppearanceRowInjected } from './AppearanceRow.tsx'
-import { AppearanceRow } from './AppearanceRow.tsx'
+import { AppearanceRow, SidebarThemeButton } from './AppearanceRow.tsx'
 import type { FontSettingsInjected } from './FontSettingsGroup.tsx'
 import { FontSettingsGroup } from './FontSettingsGroup.tsx'
 import { createAppearanceRowStore, createFontRowStore } from './settings-store.ts'
@@ -45,6 +45,10 @@ export type { FontFamilies, FontRole, FontSizes, ThemePreference, ThemeSettings 
 export const SETTINGS_NS = 'settings.theme'
 
 declare module '@deepseek-ai/dsh-client-ui-slots' {
+  interface SlotMap {
+    /** Theme control beside the expanded sidebar's brand. */
+    'sidebar.theme': { kind: 'single'; scope: 'root'; owner: Record<never, never> }
+  }
   interface LocaleNamespaceMap {
     /** The Appearance settings row's copy. */
     'settings.theme': ThemeKey
@@ -607,6 +611,16 @@ export function apply(ctx: ClientContext): void {
   const host = ctx.configForms.get<ThemeSettings>(THEME_SETTINGS_NAMESPACE)
   const theme = new ThemeRuntime(ctx, host)
   ctx.provide('theme', theme)
+  ctx.slots.inject('sidebar.theme', () => ctx.slots.register({
+    name: 'sidebar.theme', locale: SETTINGS_NS,
+    inject: () => ({
+      hooks: { dark: {
+        getSnapshot: () => theme.getTheme().active.colorScheme === 'dark',
+        subscribe: (listener: () => void) => ctx.on('theme/change', listener),
+      } },
+      toggle: () => theme.setTheme(theme.getTheme().active.colorScheme === 'dark' ? 'light' : 'dark'),
+    }),
+  }, SidebarThemeButton))
   installIconSprite(ctx, theme.getTheme().active.icons)
 
   const store = createAppearanceRowStore()

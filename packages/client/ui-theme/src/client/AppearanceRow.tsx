@@ -16,6 +16,22 @@ import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
 import type { createAppearanceRowStore } from './settings-store.ts'
 import css from './AppearanceRow.module.css'
 
+/** Render the shortcut to the opposite color scheme.
+ * @param props - Localized labels, current scheme and preference action.
+ * @returns The sidebar theme button.
+ */
+export function SidebarThemeButton({ t, useDark, toggle }: PropsLocale<'settings.theme'> & {
+  useDark: <T>(select: (dark: boolean) => T) => T
+  toggle: () => void
+}) {
+  const dark = useDark(value => value)
+  const label = t(dark ? 'appearance.light' : 'appearance.dark')
+  const Icon = dark ? IconLightOutlineMedium : IconDarkOutlineMedium
+  return <button type="button" className={css.sidebarTheme} aria-label={label} title={label} onClick={toggle}>
+    <Icon size={18} />
+  </button>
+}
+
 /** Injected business face: the preference write (t rides the standard locale seat). */
 export interface AppearanceRowInjected {
   /** Switch the theme preference. */
