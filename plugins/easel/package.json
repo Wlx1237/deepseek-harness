@@ -1,0 +1,13 @@
+{
+  "name": "@yingmeng/easel",
+  "version": "0.1.0",
+  "description": "Open the Easel skills, content, accounts and personas workspaces.",
+  "type": "module",
+  "exports": { ".": "./index.js", "./client": "./client.js" },
+  "main": "./index.js",
+  "engines": { "dsh": "0.2.3-alpha.2" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": { "platform": "web" }
+  }
+}
