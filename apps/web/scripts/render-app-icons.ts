@@ -65,10 +65,10 @@ const SOURCE_ROOT = /^<svg[^>]*>/u
 const SOURCE_DEFINITIONS = /<defs(?:\s[^>]*)?>/u
 
 /** The tile group's drop shadow; stripped because a launcher icon has no window around it. */
-const TILE_SHADOW_GROUP = '<g filter="url(#filter0_d_1637_371)">'
+const TILE_SHADOW_GROUP = '<g id="tile">'
 
 /** The whale group inside the tile; the only element a maskable icon scales. */
-const TILE_ARTWORK_GROUP = '<g filter="url(#filter1_ddi_1637_371)">'
+const TILE_ARTWORK_GROUP = '<g id="tray-glyph">'
 
 /** One committed install icon: the manifest or link member it serves and its edge in pixels. */
 export interface AppIconVariant {
