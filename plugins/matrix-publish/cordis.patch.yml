@@ -1,0 +1,3 @@
+- insert:
+    - id: yingmeng-matrix-publish
+      name: '@yingmeng/matrix-publish'
