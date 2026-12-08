@@ -11,6 +11,13 @@
 
 ## 启动试验
 
+先将插件链接到一个独立的 Web profile：
+
+```powershell
+corepack pnpm dsh --profile matrix-preview --from-default-profile web --dump-config
+corepack pnpm dsh plugin --profile matrix-preview add -w "@yingmeng/matrix-publish@link:E:/webyingmeng/yingmeng-harness/plugins/matrix-publish"
+```
+
 在 Harness 仓库根目录执行：
 
 ```powershell
