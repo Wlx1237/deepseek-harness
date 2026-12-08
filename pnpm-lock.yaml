@@ -20562,6 +20562,12 @@ importers:
         specifier: workspace:*
         version: link:../../typert/protocol
 
+  plugins/matrix-publish:
+    dependencies:
+      playwright:
+        specifier: 1.61.1
+        version: 1.61.1
+
   python/sdk-runtime:
     dependencies:
       '@deepseek-ai/cordis':

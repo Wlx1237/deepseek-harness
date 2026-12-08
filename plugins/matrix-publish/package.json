@@ -1,13 +1,26 @@
 {
   "name": "@yingmeng/matrix-publish",
   "version": "0.1.0",
-  "description": "Assign Xiaohongshu posts to multiple accounts and review each submission.",
+  "description": "Manage creator accounts and distribute posts to Xiaohongshu, Kuaishou, Douyin and WeChat Channels.",
   "type": "module",
   "main": "./index.js",
-  "exports": { ".": "./index.js", "./client": "./client.js" },
-  "engines": { "dsh": "0.2.3-alpha.2", "node": ">=24.22.3" },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "engines": {
+    "dsh": "0.2.3-alpha.2",
+    "node": ">=24.22.3"
+  },
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
-    "client": { "platform": "web" }
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "dependencies": {
+    "playwright": "1.61.1"
   }
 }

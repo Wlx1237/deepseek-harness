@@ -1,8 +1,9 @@
 import { mkdirSync } from 'node:fs'
-import { join, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { createMatrix, uploadLimit } from './matrix.js'
-import { xiaohongshu } from './xiaohongshu.js'
+import { createCreator } from './creator.js'
+import { requirePlatform } from './platforms.js'
 
 export const name = 'yingmeng-matrix-publish'
 export const inject = ['webServer', 'profileContext']
@@ -21,17 +22,17 @@ async function payload(req, limit) {
 
 /** Mount the operator panel's authenticated same-origin API in one private Harness profile. */
 export async function apply(ctx) {
-  const mode = process.env.YINGMENG_MATRIX_MODE ?? 'trial'
-  if (!['trial','live'].includes(mode)) throw new Error('YINGMENG_MATRIX_MODE must be trial or live')
-  const trial = mode === 'trial'
-  const root = join(ctx.profileContext.dir, 'yingmeng-matrix', mode)
+  const root = join(ctx.profileContext.dir, 'yingmeng-matrix', 'live')
   mkdirSync(root,{ recursive: true, mode: 0o700 })
-  const webRoot = process.env.YINGMENG_MATRIX_WEB_ROOT || fileURLToPath(new URL('../../../ym-multi-media/project/aitoearn-web/',import.meta.url))
-  const browser = trial ? undefined : await xiaohongshu(resolve(webRoot),root)
-  const service = createMatrix(root,trial,(target,files,signal) => browser.submit(target,files,signal))
+  let runtime
+  function browser() {
+    runtime ??= createCreator(root).catch(error => { runtime = undefined; throw error })
+    return runtime
+  }
+  const service = createMatrix(root,async (...args) => (await browser()).submit(...args))
   const logQueueError = () => ctx.logger.error('Matrix queue storage is unavailable. Inspect the Host before retrying.')
   void service.start().catch(logQueueError)
-  ctx.effect(() => async () => { try { await service.close() } finally { await browser?.close() } })
+  ctx.effect(() => async () => { try { await service.close() } finally { await (await runtime)?.close() } })
   ctx.effect(() => ctx.webServer.register({
     auth: 'required', kind: 'prefix', path: prefix,
     async handler(req,res,peer) {
@@ -43,6 +44,12 @@ export async function apply(ctx) {
       const path = new URL(req.url,'http://localhost').pathname.slice(prefix.length)
       try {
         if (req.method === 'GET' && path === '/state') return send(200,service.state())
+        const icon = /^\/icons\/(xhs|ks|douyin|wx-sph)\.svg$/.exec(path)
+        if (req.method === 'GET' && icon) {
+          const bytes = await readFile(new URL('./icons/' + icon[1] + '.svg',import.meta.url))
+          res.writeHead(200, { 'content-type':'image/svg+xml', 'x-content-type-options':'nosniff' })
+          return res.end(bytes)
+        }
         const asset = /^\/assets\/([\da-f-]{36})\/(\d+)$/.exec(path)
         if (req.method === 'GET' && asset) {
           const file = service.asset(asset[1], Number(asset[2]))
@@ -64,24 +71,35 @@ export async function apply(ctx) {
         const input = JSON.parse((await payload(req,32768)).toString('utf8'))
         if (!input || typeof input !== 'object' || Array.isArray(input)) throw new RangeError('FORMAT')
         if (path === '/prepare') return send(201,service.prepare(input.id,input.pairs))
+        if (path === '/spaces') return send(201,{id:service.createSpace(input.name)})
         if (path === '/confirm') {
           if (typeof input.id !== 'string') throw new RangeError('PLAN')
           void service.confirm(input.id).catch(logQueueError)
           return send(202,{id:input.id})
         }
-        if (browser && path === '/login/open') {
+        if (path === '/login/open') {
+          requirePlatform(input.platform)
           const existing = input.id === undefined ? undefined : service.account(input.id)
-          if (input.id !== undefined && !existing) throw new RangeError('IDENTITY')
-          return send(201,{ticket:await browser.begin(existing)})
+          if (input.id !== undefined && (!existing || existing.platform !== input.platform)) throw new RangeError('IDENTITY')
+          const space = service.requireSpace(existing?.space ?? input.space ?? 'default')
+          return send(201,{ticket:await (await browser()).begin(input.platform,existing,space)})
         }
-        if (browser && ['/login/scan','/login/bind','/login/cancel'].includes(path)) {
-          const result = await browser.loginAction(path.slice(7),input.ticket,(...args) => service.saveAccount(...args))
+        if (['/login/scan','/login/bind','/login/cancel'].includes(path)) {
+          const result = await (await browser()).action(path.slice(7),input.ticket,(...args) => service.saveAccount(...args))
           if (result.id) void service.resumeLogin(result.id).catch(logQueueError)
           return send(200,result)
         }
+        if (path === '/accounts/check' || path === '/accounts/remove') {
+          const account = typeof input.id === 'string' && service.account(input.id)
+          if (!account || account.platform !== input.platform) throw new RangeError('IDENTITY')
+          const creator = await browser()
+          if (path === '/accounts/check') service.setStatus(account.id, await creator.check(account))
+          else await creator.remove(account,() => service.disconnect(account.id))
+          return send(200,{})
+        }
         return send(404,{error:'ROUTE'})
       } catch (error) {
-        const allowed = ['SIZE','MEDIA','PLAN','SELECTION','CONFLICT','DUPLICATE','IDENTITY','BUSY','SESSION','OFFICIAL','LOGIN','FORMAT']
+        const allowed = ['SIZE','CREATOR_SIZE','KIND','PLATFORM','SPACE','MEDIA','PLAN','SELECTION','CONFLICT','DUPLICATE','IDENTITY','BUSY','SESSION','OFFICIAL','LOGIN','FORMAT']
         const code = error instanceof RangeError && allowed.includes(error.message) ? error.message : undefined
         send(code === 'SIZE' ? 413 : code || error instanceof SyntaxError ? 400 : 503,{error:code || (error instanceof SyntaxError ? 'FORMAT' : 'HOST')})
       }
