@@ -116,7 +116,7 @@ export async function createCreator(directory) {
         if (target.platform === 'xhs') return xhs.submit(target,files,signal)
         const status = await command({ action:'checkLogin', platform:target.platform, ticket:target.id })
         if (status.status === 'offline') return { loginRequired:true }
-        if (status.status !== 'online') return { success:false }
+        if (status.status !== 'online') return { success:false, issue:'checkAccount' }
         signal.throwIfAborted()
         const media = files.map(f => 'data:' + f.mime + ';base64,' + Buffer.from(f.bytes).toString('base64'))
         const post = { title:target.title, body:target.body, kind:target.kind,

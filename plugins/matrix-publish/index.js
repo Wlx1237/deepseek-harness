@@ -55,7 +55,20 @@ export async function apply(ctx) {
         if (req.method === 'GET' && asset) {
           const file = service.asset(asset[1], Number(asset[2]))
           if (!file) return send(404, { error: 'MEDIA' })
-          res.writeHead(200, { 'content-type': file.mime, 'content-length': file.bytes.length, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'" })
+          const size = file.bytes.length
+          const headers = { 'content-type': file.mime, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'", 'accept-ranges':'bytes' }
+          const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? '')
+          if (range && (range[1] || range[2])) {
+            const start = range[1] ? Number(range[1]) : Math.max(0,size-Number(range[2]))
+            const end = range[1] && range[2] ? Math.min(size-1,Number(range[2])) : size-1
+            if (start > end) {
+              res.writeHead(416,{...headers,'content-range':'bytes */'+size})
+              return res.end()
+            }
+            res.writeHead(206,{...headers,'content-range':'bytes '+start+'-'+end+'/'+size,'content-length':end-start+1})
+            return res.end(file.bytes.subarray(start,end+1))
+          }
+          res.writeHead(200, {...headers, 'content-length':size})
           res.end(file.bytes)
           return
         }

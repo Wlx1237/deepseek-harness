@@ -3,261 +3,197 @@ window.__ModuleLoader__.load({
   id: '@yingmeng/matrix-publish',
   meta() {
     return { stylesheets: { 'matrix.css': { text: () => `
-      .ym-matrix { --paper:var(--dsw-alias-bg-base,#faf9f6); --card:var(--dsw-alias-bg-layer-2,#fff); --ink:var(--dsw-alias-label-primary,#24221e); --muted:var(--dsw-alias-label-secondary,#6b6861); --line:var(--dsw-alias-border-l2,#e5e2db); --brand:var(--dsw-alias-state-business-primary,#795823); --wash:var(--dsw-alias-interactive-bg-hover,#f3eee3); --onbrand:var(--dsw-alias-label-primary-inverted,#fff); }
-      [data-ds-dark-theme] .ym-matrix { --paper:var(--dsw-alias-bg-base,#161616); --card:var(--dsw-alias-bg-layer-2,#212120); --ink:var(--dsw-alias-label-primary,#f6f4ef); --muted:var(--dsw-alias-label-secondary,#b9b7b1); --line:var(--dsw-alias-border-l2,#393833); --brand:var(--dsw-alias-state-business-primary,#e4c792); --wash:var(--dsw-alias-interactive-bg-hover,#332f27); --onbrand:var(--dsw-alias-label-primary-inverted,#211e18); }
-      .ym-matrix { background:var(--paper); height:100%; min-width:0; overflow:auto; color:var(--ink); }
-      .ym-matrix .wrap { max-width:1500px; box-sizing:border-box; padding:clamp(14px,2.3vw,32px); margin:auto; }
-      .ym-matrix h1 { margin:0; font-size:22px; letter-spacing:-.03em; }
-      .ym-matrix h2,.ym-matrix legend { font-size:17px; font-weight:600; margin:0; }
-      .ym-matrix .row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
-      .ym-matrix section,.ym-matrix details { margin-block:24px; }
-      .ym-matrix .note,.ym-matrix fieldset { margin:12px 0; border:1px solid var(--line); border-radius:12px; padding:16px; min-width:0; }
-      .ym-matrix strong,.ym-matrix p,.ym-matrix small { overflow-wrap:anywhere; }
-      .ym-matrix small,.ym-matrix .secondary { color:var(--muted); }
-      .ym-matrix p { margin:8px 0 12px; white-space:pre-wrap; }
-      .ym-matrix .choices { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-      .ym-matrix .choice,.ym-matrix button { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:8px; padding:7px 12px; background:transparent; color:inherit; font:inherit; cursor:pointer; }
-      .ym-matrix input[type=checkbox] { margin:0; }
-      .ym-matrix .primary { background:var(--brand); color:var(--onbrand); border-color:transparent; font-weight:550; }
-      .ym-matrix button:disabled { opacity:.55; cursor:default; }
-      .ym-matrix summary { cursor:pointer; font-weight:550; }
-      .ym-matrix form { display:grid; gap:12px; margin-top:12px; }
-      .ym-matrix form label { display:grid; gap:5px; }
-      .ym-matrix input:not([type=checkbox]),.ym-matrix textarea { padding:8px; min-width:0; box-sizing:border-box; width:100%; border:1px solid var(--line); border-radius:6px; background:transparent; color:inherit; font:inherit; }
-      .ym-matrix .result { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 16px; padding:9px 0; border-bottom:1px solid var(--line); }
-      .ym-matrix .result span:first-child { flex:1; min-width:min(180px,100%); overflow-wrap:anywhere; }
-      .ym-matrix .notice { padding:10px 14px; border-inline-start:3px solid currentColor; background:var(--wash); margin-block:12px; }
-      .ym-matrix .login-img { display:block; width:min(100%,540px); margin-block:8px; }
-      .ym-matrix .action { margin-top:12px; }
-      .ym-matrix .asset { width:min(180px,100%); max-height:180px; object-fit:contain; vertical-align:top; margin:8px 8px 0 0; }
-      .ym-matrix .tabs { display:flex; flex-wrap:wrap; gap:4px; margin:22px 0; border-bottom:1px solid var(--line); }
-      .ym-matrix .tabs button { border:0; border-radius:0; padding:10px 14px; color:var(--muted); border-bottom:2px solid transparent; }
-      .ym-matrix .tabs button[aria-current=page] { border-color:var(--brand); color:var(--brand); font-weight:650; }
-      .ym-matrix .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr)); gap:12px; margin-top:14px; }
-      .ym-matrix button.platform-card { display:flex; flex-direction:column; justify-content:center; gap:7px; min-height:110px; padding:14px; border-radius:12px; background:var(--card); }
-      .ym-matrix .platform-card img { width:44px; height:44px; object-fit:contain; }
-      .ym-matrix .platform-card small { color:var(--brand); }
-      .ym-matrix .platform-card:hover,.ym-matrix button:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
-      .ym-matrix .sheet,.ym-matrix .note,.ym-matrix fieldset { background:var(--card); }
-      .ym-matrix .sheet { padding:clamp(16px,3vw,26px); border:1px solid var(--line); border-radius:14px; }
-      .ym-matrix .account-row { padding:14px 0; border-bottom:1px solid var(--line); }
-      .ym-matrix .account-name { display:flex; align-items:center; gap:10px; }
-      .ym-matrix .account-name img { width:36px; height:36px; object-fit:cover; border-radius:50%; }
-      .ym-matrix .count { font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; }
-      .ym-matrix .mode { color:var(--brand); background:var(--wash); border-radius:8px; padding:6px 10px; font-size:13px; }
-      .ym-matrix .login-img { border-radius:8px; border:1px solid var(--line); }
-      .ym-matrix { container-type:inline-size; font-size:14px; line-height:1.5; }
-      .ym-matrix .workspace { display:grid; grid-template-columns:226px minmax(0,1fr); gap:20px; align-items:start; }
-      .ym-matrix .channel-side { display:flex; flex-direction:column; justify-content:space-between; min-height:clamp(400px,65vh,800px); border:1px solid var(--line); border-radius:10px; background:var(--paper); box-shadow:0 1px 3px #0001; }
-      .ym-matrix .side-body { padding:12px 8px; }
-      .ym-matrix button.side-item { display:flex; width:100%; text-align:start; font-weight:550; border:0; padding:8px 10px; }
-      .ym-matrix .side-item b,.ym-matrix .side-item img { width:24px; height:24px; object-fit:contain; border-radius:5px; text-align:center; }
-      .ym-matrix .side-item:hover { background:var(--wash); }
-      .ym-matrix .side-item[aria-pressed=true] { background:var(--dsw-alias-button-primary-fill,var(--brand)); color:var(--onbrand); }
-      .ym-matrix .quantity { margin-inline-start:auto; border-radius:20px; font-size:12px; padding:1px 8px; background:#8882; }
-      .ym-matrix .side-group { margin-top:8px; border-top:1px solid var(--line); }
-      .ym-matrix .side-group p { margin:10px 10px 4px; font-size:12px; color:var(--muted); }
-      .ym-matrix .channel-side footer { padding:12px; border-top:1px solid var(--line); }
-      .ym-matrix .channel-side footer button { width:100%; justify-content:center; }
-      .ym-matrix .outline,.ym-matrix .create-space { color:var(--brand); border-color:color-mix(in srgb,var(--brand) 50%,var(--line)); background:var(--paper); font-weight:600; }
-      .ym-matrix .create-space { border-style:dashed; padding:10px 20px; }
-      .ym-matrix .space-form { display:flex; flex-wrap:wrap; margin:0; }
-      .ym-matrix .space-form input { flex:1; min-width:130px; }
-      .ym-matrix .channel-content { min-width:0; }
-      .ym-matrix .channel-content section { margin:0 0 12px; }
-      .ym-matrix .space-card { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--card); }
-      .ym-matrix .channel-content .space-card { margin-top:14px; }
-      .ym-matrix .space-card header { padding:12px 16px; border-bottom:1px solid var(--line); }
-      .ym-matrix .space-card h2 { display:flex; align-items:center; gap:8px; font-size:16px; }
-      .ym-matrix .box-glyph { width:28px; height:28px; display:grid; place-items:center; border-radius:6px; background:var(--wash); color:var(--brand); }
-      .ym-matrix p.empty { padding:30px 12px; text-align:center; color:var(--muted); margin:0; }
-      .ym-matrix .account-row { padding:14px 16px; }
-      .ym-matrix .channel-content .note { margin-top:0; }
-      .ym-matrix .assignment-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:8px; }
-      .ym-matrix .assignment-grid .choice { display:grid; grid-template-columns:34px minmax(0,1fr) auto; gap:0 10px; justify-content:start; padding:9px 12px; }
-      .ym-matrix .assignment-grid img { width:32px; height:32px; grid-column:1; grid-row:1/3; }
-      .ym-matrix .assignment-grid input { grid-column:3; grid-row:1/3; accent-color:var(--brand); }
-      .ym-matrix .assignment-grid strong,.ym-matrix .assignment-grid small { grid-column:2; }
-      .ym-matrix legend { padding:0 4px; font-size:12px; color:var(--muted); }
-      .ym-matrix .desk-head { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; padding:4px 0 0; }
-      .ym-matrix .desk-head h1 { font-size:clamp(24px,3vw,34px); letter-spacing:-.045em; }
-      .ym-matrix .desk-head .tabs { margin:0; padding:3px; border:1px solid var(--line); border-radius:12px; background:color-mix(in srgb,var(--card) 88%,transparent); }
-      .ym-matrix .desk-head .tabs button { border:0; border-radius:9px; }
-      .ym-matrix .desk-head .tabs button[aria-current=page] { background:var(--ink); color:var(--paper); }
-      .ym-matrix .workspace,.ym-matrix .review-sheet { margin-top:24px; }
-      .ym-matrix .desk-intro { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin:28px 0 16px; }
-      .ym-matrix .desk-intro h2 { font-size:clamp(20px,2.5vw,28px); letter-spacing:-.035em; }
-      .ym-matrix .desk-intro p { max-width:620px; margin:6px 0 0; }
-      .ym-matrix .mode-switch { display:flex; gap:4px; padding:4px; border:1px solid var(--line); border-radius:12px; background:var(--card); box-shadow:0 2px 10px #0000000a; }
-      .ym-matrix .mode-switch button { min-width:112px; border:0; border-radius:8px; color:var(--muted); }
-      .ym-matrix .mode-switch button[aria-pressed=true] { background:var(--wash); color:var(--brand); font-weight:650; }
-      .ym-matrix .desk-layout { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr); gap:16px; align-items:start; }
-      .ym-matrix .board,.ym-matrix .assignment-panel { min-width:0; border:1px solid var(--line); border-radius:16px; background:var(--card); box-shadow:0 8px 28px #0000000a; }
-      .ym-matrix .board { margin:0; padding:18px; }
-      .ym-matrix .board-header { padding-bottom:14px; border-bottom:1px solid var(--line); }
-      .ym-matrix .board-header h2 { display:flex; align-items:baseline; gap:8px; }
-      .ym-matrix .board-header h2 small { color:var(--muted); font-size:12px; font-weight:500; }
-      .ym-matrix .assignment-panel { position:sticky; top:16px; padding:18px; }
-      .ym-matrix .assignment-panel > h2 { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
-      .ym-matrix .platform-strip { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding-bottom:14px; border-bottom:1px solid var(--line); }
-      .ym-matrix .platform-strip button { min-height:44px; text-align:start; padding:6px 10px; border-radius:10px; background:var(--paper); }
-      .ym-matrix .platform-strip button:hover { background:var(--wash); }
-      .ym-matrix .platform-strip img { flex:none; width:24px; height:24px; object-fit:contain; }
-      .ym-matrix .media-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px; padding-top:16px; }
-      .ym-matrix .media-card { position:relative; display:flex; flex-direction:column; align-items:stretch; gap:8px; min-width:0; padding:0; overflow:hidden; text-align:start; border-radius:12px; background:var(--paper); }
-      .ym-matrix .media-card[aria-pressed=true] { border-color:var(--brand); box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 28%,transparent); }
-      .ym-matrix .media-card img,.ym-matrix .media-card video { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; background:var(--wash); }
-      .ym-matrix .media-card .media-caption { display:grid; gap:2px; padding:0 10px 10px; }
-      .ym-matrix .media-card .media-caption strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-      .ym-matrix .media-card .media-caption small { color:var(--muted); }
-      .ym-matrix .media-card > i { position:absolute; top:8px; right:8px; display:grid; width:24px; height:24px; place-items:center; border-radius:50%; background:var(--brand); color:var(--onbrand); font-style:normal; font-weight:700; opacity:0; }
-      .ym-matrix .media-card[aria-pressed=true] > i { opacity:1; }
-      .ym-matrix .empty-media { display:grid; justify-items:center; gap:8px; width:100%; min-height:230px; margin-top:16px; padding:30px; border:1px dashed color-mix(in srgb,var(--brand) 45%,var(--line)); border-radius:14px; color:var(--brand); background:var(--wash); text-align:center; }
-      .ym-matrix .empty-media { align-content:center; background:radial-gradient(circle,var(--line) 1px,transparent 1px) center/14px 14px,var(--paper); }
-      .ym-matrix .empty-media small { color:var(--muted); }
-      .ym-matrix .paper-stack { position:relative; display:block; width:72px; height:58px; }
-      .ym-matrix .paper-stack i { position:absolute; inset:8px 12px; border:1px solid color-mix(in srgb,var(--brand) 50%,transparent); border-radius:8px; background:var(--card); transform:rotate(-8deg); }
-      .ym-matrix .paper-stack i:nth-child(2) { transform:rotate(5deg); }
-      .ym-matrix .paper-stack i:nth-child(3) { display:grid; place-items:center; transform:none; font-style:normal; font-size:20px; }
-      .ym-matrix .assignment-panel fieldset { display:grid; gap:8px; margin:14px 0 0; padding:12px; border-radius:12px; background:var(--paper); }
-      .ym-matrix .assignment-panel fieldset > button { justify-self:start; padding:5px 8px; font-size:12px; }
-      .ym-matrix .account-option { display:grid; grid-template-columns:20px 28px minmax(0,1fr); align-items:center; gap:8px; min-height:44px; padding:6px 8px; border:1px solid transparent; border-radius:9px; cursor:pointer; }
-      .ym-matrix .account-option:hover { background:var(--wash); }
-      .ym-matrix .account-option:has(input:checked) { border-color:color-mix(in srgb,var(--brand) 38%,var(--line)); background:var(--wash); }
-      .ym-matrix .account-option input { accent-color:var(--brand); }
-      .ym-matrix .account-option img { width:26px; height:26px; object-fit:contain; }
-      .ym-matrix .account-option span { display:grid; min-width:0; gap:1px; overflow:hidden; }
-      .ym-matrix .account-option span small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-      .ym-matrix .desk-submit { display:grid; gap:8px; margin-top:18px; padding-top:14px; border-top:1px solid var(--line); }
-      .ym-matrix .desk-submit button { justify-content:center; min-height:44px; }
-      .ym-matrix .upload-sheet { margin-top:16px; }
-      .ym-matrix .upload-sheet form { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .ym-matrix .upload-sheet form label:nth-child(2),.ym-matrix .upload-sheet form label:nth-child(3) { grid-column:1/-1; }
-      .ym-matrix .upload-sheet form > div { grid-column:1/-1; display:flex; justify-content:flex-end; }
-      .ym-matrix .upload-sheet input[type=file] { padding:8px; }
-      @container (max-width:840px) {
-        .ym-matrix .desk-head,.ym-matrix .desk-intro { align-items:stretch; flex-direction:column; gap:12px; }
-        .ym-matrix .desk-head .tabs { margin-top:4px; }
-        .ym-matrix .desk-layout { grid-template-columns:minmax(0,1fr); }
-        .ym-matrix .assignment-panel { position:static; }
+      .ym-matrix {
+        --paper:#faf9f6; --card:#fff; --ink:#242321; --muted:#68655f; --line:#e6e3dd; --wash:#f4f2ee;
+        --brand:#795823; --tint:#f4ede0; --onbrand:#fff; --ok:#28654a; --ok-bg:#e9f4ed; --warn:#855514; --warn-bg:#faf0db;
+        --info:#315b83; --info-bg:#ebf1f8; --bad:#943f39; --bad-bg:#faeeeb; --shadow:0 2px 8px #34291506;
+        color-scheme:light; background:var(--paper); color:var(--ink); width:100%; height:100%; min-width:0; overflow:auto;
+        container-type:inline-size; font:14px/1.55 var(--dsw-font-family-base,system-ui),"PingFang SC","Microsoft YaHei",sans-serif;
       }
-      @container (max-width:520px) {
-        .ym-matrix .wrap { padding:14px; }
-        .ym-matrix .desk-head .tabs { overflow:auto; }
-        .ym-matrix .desk-head .tabs button { flex:1 0 auto; }
-        .ym-matrix .mode-switch { box-sizing:border-box; width:100%; }
-        .ym-matrix .mode-switch button { flex:1; min-width:0; }
-        .ym-matrix .upload-sheet form { grid-template-columns:1fr; }
-        .ym-matrix .upload-sheet form label:nth-child(2),.ym-matrix .upload-sheet form label:nth-child(3),.ym-matrix .upload-sheet form > div { grid-column:auto; }
+      [data-ds-dark-theme] .ym-matrix {
+        --paper:#191918; --card:#232321; --ink:#f3f1ec; --muted:#b8b4aa; --line:#41403b; --wash:#2c2b28;
+        --brand:#dfbc84; --tint:#393124; --onbrand:#281f12; --ok:#9ad8b2; --ok-bg:#243a2c; --warn:#e7c58c; --warn-bg:#3c3222;
+        --info:#a6c5e7; --info-bg:#263440; --bad:#ffb8ab; --bad-bg:#412d29; color-scheme:dark;
       }
-      @container (max-width:710px) {
-        .ym-matrix .workspace { grid-template-columns:minmax(0,1fr); gap:12px; }
-        .ym-matrix .channel-side { min-height:0; }
-        .ym-matrix .side-group { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
-        .ym-matrix .side-group p { grid-column:1/-1; }
-        .ym-matrix .channel-side footer { padding:6px 10px; }
-      }
-      .ym-matrix a { color:inherit; text-decoration:underline; }
-      .ym-matrix .wrap { max-width:1440px; padding:clamp(16px,2.2vw,32px); }
-      .ym-matrix .desk-head { align-items:center; }
-      .ym-matrix .desk-head h1 { font-size:21px; font-weight:650; letter-spacing:-.025em; }
-      .ym-matrix .desk-head .tabs { border:0; background:var(--wash); }
-      .ym-matrix .desk-head .tabs button { padding:7px 13px; font-size:13px; }
-      .ym-matrix .studio-hero { display:flex; align-items:end; justify-content:space-between; flex-wrap:wrap; gap:14px; box-sizing:border-box; min-height:128px; margin:18px 0; padding:22px clamp(18px,3vw,40px); border-radius:16px; color:#faf9f7; background:radial-gradient(ellipse at 100% 110%,#926d58 0%,transparent 38%),radial-gradient(ellipse at 76% 0%,#645e76 0%,transparent 52%),linear-gradient(110deg,#272a2f,#394650 65%,#48424d); }
-      .ym-matrix .studio-hero h2 { font-size:clamp(25px,3vw,36px); font-weight:550; line-height:1.2; letter-spacing:-.04em; }
-      .ym-matrix .studio-hero p { margin:8px 0 0; color:#efedf1; }
-      .ym-matrix .studio-hero button { border:0; border-radius:18px; padding:8px 14px; background:#faf9f6; color:#272726; }
-      .ym-matrix .studio-grid { display:grid; grid-template-columns:minmax(0,2.2fr) minmax(210px,.85fr); align-items:start; gap:16px; }
-      .ym-matrix .studio-grid[hidden] { display:none; }
-      .ym-matrix .studio-main { min-width:0; display:grid; gap:16px; }
-      .ym-matrix .studio-grid .board { padding:clamp(14px,2.2vw,24px); margin:0; }
-      .ym-matrix .editor form { gap:12px; }
-      .ym-matrix .editor header button,.ym-matrix .editor-tools label,.ym-matrix .task-item button { font-size:12px; }
-      .ym-matrix .editor textarea { resize:vertical; background:var(--paper); border-radius:10px; padding:12px; line-height:1.6; }
-      .ym-matrix .editor .prompt-label { font-size:13px; color:var(--muted); }
-      .ym-matrix .editor .caption-prefs { margin:0; font-size:13px; color:var(--muted); }
-      .ym-matrix .caption-prefs textarea { margin-top:6px; }
-      .ym-matrix .editor-tools { display:flex; flex-wrap:wrap; align-items:end; gap:8px; padding-top:10px; border-top:1px solid var(--line); }
-      .ym-matrix .editor-tools label { min-width:0; max-width:100%; color:var(--muted); }
-      .ym-matrix select { font:inherit; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:6px; max-width:100%; }
-      .ym-matrix .editor-submit { display:flex; align-items:center; justify-content:flex-end; gap:8px; }
+      .ym-matrix :where(*, *::before, *::after) { box-sizing:border-box; }
+      .ym-matrix [hidden] { display:none !important; }
+      .ym-matrix :where(h1,h2,h3,h4,p,fieldset,legend,form,section,details) { margin:0; }
+      .ym-matrix :where(h1,h2,h3,h4,strong,summary,legend,button) { font-weight:500; }
+      .ym-matrix h1 { font-size:clamp(24px,2.1vw,32px); letter-spacing:-.04em; line-height:1.25; }
+      .ym-matrix h2 { font-size:19px; line-height:1.35; letter-spacing:-.025em; }
+      .ym-matrix h3 { font-size:15px; line-height:1.5; }
+      .ym-matrix :where(p,strong,small,legend) { overflow-wrap:anywhere; }
+      .ym-matrix :where(small,.secondary,.empty) { color:var(--muted); font-size:13px; }
+      .ym-matrix :where(button,select,input,textarea) { color:inherit; font:inherit; }
+      .ym-matrix button,.ym-matrix .work-link { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:34px; padding:5px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); cursor:pointer; font-size:13px; text-align:start; }
+      .ym-matrix button:hover:enabled { border-color:color-mix(in srgb,var(--brand) 40%,var(--line)); background:var(--wash); }
+      .ym-matrix button:disabled { opacity:.5; cursor:default; }
+      .ym-matrix button.primary { color:var(--onbrand); background:var(--brand); border-color:var(--brand); }
+      .ym-matrix button.primary:hover:enabled { background:color-mix(in srgb,var(--brand) 90%,var(--ink)); }
+      .ym-matrix :is(button,select,summary,input,textarea,a):focus-visible { outline:2px solid var(--brand); outline-offset:3px; }
+      .ym-matrix button svg,.ym-matrix summary svg,.ym-matrix .badge svg { flex:none; }
+      .ym-matrix .row,.ym-matrix .choices { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+      .ym-matrix .row { justify-content:space-between; gap:12px; }
+      .ym-matrix .wrap { display:grid; grid-template-columns:174px minmax(0,1fr); max-width:1680px; min-height:100%; margin:auto; }
+      .ym-matrix .desk-head { padding:28px 12px; background:color-mix(in srgb,var(--brand) 3%,var(--paper)); border-inline-end:1px solid var(--line); }
+      .ym-matrix .nav-lockup { display:flex; align-items:center; gap:10px; padding-inline:8px; font-size:17px; letter-spacing:-.02em; }
+      .ym-matrix .nav-mark,.ym-matrix .chat-mark { display:inline-grid; place-items:center; flex:none; width:32px; height:32px; border-radius:9px; background:var(--brand); color:var(--onbrand); }
+      .ym-matrix .tabs { display:grid; gap:5px; margin-top:34px; }
+      .ym-matrix .tabs button { justify-content:start; border-color:transparent; min-height:39px; gap:12px; padding:8px 13px; color:var(--muted); background:transparent; font-size:14px; }
+      .ym-matrix .tabs button[aria-current=page],.ym-matrix .tabs button[aria-current=page]:hover { background:var(--tint); color:var(--brand); }
+      .ym-matrix .desk-body { min-width:0; padding:clamp(18px,2.4vw,38px); }
+      .ym-matrix .page-head { margin:2px 0 20px; }
+      .ym-matrix .page-head p { margin-top:6px; font-size:13px; color:var(--muted); }
+      .ym-matrix :is(.board,.sheet,.space-card,.assignment-panel,.note) { min-width:0; border:1px solid var(--line); border-radius:14px; background:var(--card); box-shadow:var(--shadow); padding:20px; }
+      .ym-matrix .studio-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,30%); gap:18px; align-items:start; }
+      .ym-matrix .studio-library.wide { grid-column:1/-1; }
+      .ym-matrix .editor { background:linear-gradient(155deg,var(--tint),var(--card) 55%); }
+      .ym-matrix .chat-title { display:flex; align-items:center; gap:10px; }
+      .ym-matrix .chat-mark { width:36px; height:36px; background:var(--card); color:var(--brand); border:1px solid var(--line); }
+      .ym-matrix .chat-title small { display:block; margin-top:1px; font-size:12px; }
+      .ym-matrix .chat-head button,.ym-matrix button.text-action { background:transparent; border-color:transparent; color:var(--muted); padding:4px 6px; }
+      .ym-matrix button.text-action { color:var(--brand); }
+      .ym-matrix .composer { margin-top:16px; padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--card); }
+      .ym-matrix .composer:focus-within { border-color:color-mix(in srgb,var(--brand) 65%,var(--line)); }
+      .ym-matrix .editor .prompt-label textarea { display:block; width:100%; min-height:80px; padding:5px 4px; border:0; outline:0; background:transparent; font-size:15px; line-height:1.6; resize:vertical; }
+      .ym-matrix .editor :is(.editor-tools,.caption-prefs) { margin-block:8px; }
+      .ym-matrix .tool-rack { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+      .ym-matrix summary { cursor:pointer; color:var(--muted); font-size:13px; }
+      .ym-matrix .settings-toggle { border:0; background:var(--wash); }
+      .ym-matrix .editor-tools { display:flex; align-items:end; flex-wrap:wrap; gap:10px; }
+      .ym-matrix label { display:grid; gap:4px; min-width:0; }
+      .ym-matrix .editor-tools label { max-width:100%; font-size:12px; color:var(--muted); }
+      .ym-matrix :is(select,input:not([type=checkbox]),textarea) { width:100%; max-width:100%; min-width:0; background:var(--card); border:1px solid var(--line); border-radius:7px; padding:7px 9px; }
+      .ym-matrix select { cursor:pointer; }
+      .ym-matrix .tool-rack select { width:auto; color:var(--brand); background:var(--tint); border-color:transparent; }
+      .ym-matrix input[type=checkbox] { accent-color:var(--brand); }
+      .ym-matrix .editor-submit { margin-top:8px; padding-top:10px; border-top:1px solid var(--line); display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:8px; }
       .ym-matrix .editor-submit small { margin-inline-end:auto; }
-      .ym-matrix .editor-submit button { flex:none; }
-      .ym-matrix .service-form { border:1px solid var(--line); border-radius:10px; background:var(--paper); padding:12px; }
+      .ym-matrix .chat-feed { display:grid; gap:12px; max-height:310px; overflow:auto; margin-top:15px; }
+      .ym-matrix .chat-feed p,.ym-matrix .media-body { white-space:pre-wrap; }
+      .ym-matrix .chat-user { justify-self:end; max-width:88%; background:var(--tint); border-radius:12px 12px 3px 12px; padding:8px 13px; }
+      .ym-matrix .chat-reply p { margin:4px 0; }
+      .ym-matrix .service-form,.ym-matrix .space-form { display:grid; gap:9px; margin-top:12px; }
       .ym-matrix .service-form button { justify-self:start; }
-      .ym-matrix .library-filters,.ym-matrix .platform-bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0 0; }
-      .ym-matrix .library-filters button,.ym-matrix .platform-bar button { border-radius:20px; }
-      .ym-matrix .library-filters button { padding:4px 11px; font-size:12px; }
-      .ym-matrix .library-filters [aria-pressed=true],.ym-matrix .platform-bar [aria-pressed=true] { background:var(--ink); color:var(--paper); border-color:var(--ink); }
-      .ym-matrix .platform-bar { margin:0 0 18px; }
-      .ym-matrix .platform-bar button { padding:8px 12px; background:var(--card); }
-      .ym-matrix .platform-bar img { width:22px; height:22px; border-radius:5px; }
-      .ym-matrix .platform-bar strong { font-weight:550; }
-      .ym-matrix .platform-bar small { color:inherit; }
-      .ym-matrix .account-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(258px,100%),1fr)); gap:12px; padding:14px; }
-      .ym-matrix .account-row { border:1px solid var(--line); border-radius:12px; padding:14px; background:var(--paper); }
-      .ym-matrix .account-row>.row { display:grid; gap:13px; }
-      .ym-matrix .account-row .choices { gap:5px; }
-      .ym-matrix .account-row button { font-size:12px; padding:5px 8px; background:var(--card); }
-      .ym-matrix .account-name img { flex:none; }
-      .ym-matrix .account-name>div { min-width:0; }
-      .ym-matrix .task-item { display:grid; gap:6px; padding:14px 0; border-top:1px solid var(--line); }
+      .ym-matrix .count { display:inline-grid; place-items:center; min-width:24px; padding:1px 7px; background:var(--wash); color:var(--muted); border-radius:20px; font-size:12px; font-variant-numeric:tabular-nums; }
+      .ym-matrix .task-item { padding-block:13px; border-top:1px solid var(--line); display:grid; gap:4px; }
       .ym-matrix .task-board header { padding-bottom:12px; }
-      .ym-matrix .task-item strong { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-      .ym-matrix .task-item p { font-size:12px; margin:0; }
-      .ym-matrix .task-item button { justify-self:start; }
-      .ym-matrix .task-status { font-size:11px; background:var(--wash); color:var(--ink); padding:2px 8px; border-radius:16px; }
-      .ym-matrix .task-status[data-state=ready] { color:var(--ink); background:color-mix(in srgb,#64b482 25%,var(--card)); }
-      .ym-matrix .task-status:is([data-state=failed],[data-state=uncertain],[data-state=importFailed]) { background:color-mix(in srgb,#e99160 28%,var(--card)); }
-      .ym-matrix .desk-intro { margin:12px 0; align-items:center; }
-      .ym-matrix .desk-intro h2 { font-size:17px; }
-      @container(max-width:840px) { .ym-matrix .desk-head { align-items:start; } }
-      @container(max-width:690px) { .ym-matrix .studio-grid { grid-template-columns:minmax(0,1fr); } .ym-matrix .studio-hero { min-height:116px; } }
-      @container(max-width:520px) { .ym-matrix .desk-head .tabs { max-width:100%; flex-wrap:wrap; } .ym-matrix .desk-head .tabs button { padding:6px 8px; } }
-      .ym-matrix { --accent:#805b31; --accent-ink:#fff; }
-      [data-ds-dark-theme] .ym-matrix { --accent:#d5ae79; --accent-ink:#251c11; }
-      .ym-matrix .wrap { max-width:1520px; }
-      .ym-matrix .desk-head { border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:18px; }
-      .ym-matrix .studio-grid { grid-template-columns:minmax(0,2.4fr) minmax(255px,1fr); }
-      .ym-matrix .studio-rail { display:grid; align-content:start; gap:14px; min-width:0; }
-      .ym-matrix .studio-rail .assignment-panel { position:static; }
-      .ym-matrix .studio-grid .board,.ym-matrix .studio-grid .assignment-panel { border-radius:13px; box-shadow:0 2px 9px #21190e08; }
-      .ym-matrix .chat-title { display:flex; align-items:center; gap:9px; }
-      .ym-matrix .chat-mark { display:grid; place-items:center; width:32px; height:32px; border-radius:9px; color:#f9dc9c; background:#332519; font-size:18px; }
-      .ym-matrix .chat-title small { font-size:12px; }
-      .ym-matrix .chat-head button { padding:4px 9px; font-size:12px; }
-      .ym-matrix .chat-feed { display:grid; align-content:start; gap:9px; max-height:310px; overflow:auto; margin-top:12px; padding:10px 3px; }
-      .ym-matrix .chat-user { justify-self:end; max-width:88%; padding:7px 13px; margin:0; border-radius:12px 12px 3px 12px; background:var(--wash); }
-      .ym-matrix .chat-reply { max-width:95%; padding:4px 0; }
-      .ym-matrix .chat-reply p { margin:4px 0 8px; line-height:1.65; }
-      .ym-matrix .chat-reply button { padding:3px 8px; font-size:12px; color:var(--accent); }
-      .ym-matrix .editor .composer { display:grid; gap:8px; padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--card); }
-      .ym-matrix .composer:focus-within { border-color:color-mix(in srgb,var(--accent) 52%,var(--line)); }
-      .ym-matrix .editor .prompt-label textarea { padding:4px; border:0; background:transparent; min-height:76px; outline:0; font-size:15px; }
-      .ym-matrix .editor-tools { border-top:0; padding:0; gap:6px; }
-      .ym-matrix .editor-tools label { font-size:0; gap:0; }
-      .ym-matrix .editor-tools select { font-size:12px; padding:5px 6px; border-radius:7px; background:var(--paper); }
-      .ym-matrix .editor .caption-prefs { font-size:12px; }
-      .ym-matrix .editor-submit { border-top:1px solid var(--line); padding-top:8px; }
-      .ym-matrix .primary,.ym-matrix .outline { --brand:var(--accent); --onbrand:var(--accent-ink); }
-      .ym-matrix .editor-submit .primary { color:var(--paper); background:var(--ink); }
-      .ym-matrix .editor-submit button { min-height:32px; font-size:13px; padding:5px 12px; }
-      .ym-matrix .studio-library .mode-switch { padding:2px; box-shadow:none; }
-      .ym-matrix .studio-library .mode-switch button { min-width:0; padding:5px 8px; font-size:12px; }
-      .ym-matrix .studio-library .board-header { padding-bottom:10px; }
-      .ym-matrix dialog.upload-sheet { position:fixed; inset:0; max-width:min(560px,92vw); width:100%; max-height:82vh; box-sizing:border-box; margin:auto; padding:22px; color:var(--ink); }
-      .ym-matrix dialog.upload-sheet::backdrop { background:rgba(24,20,16,.38); }
-      @container(max-width:760px) { .ym-matrix .studio-grid { grid-template-columns:minmax(0,1fr); } }
+      .ym-matrix .task-item:last-child { padding-bottom:0; }
+      .ym-matrix .task-item :is(time,.row small) { font-size:12px; color:var(--muted); }
+      .ym-matrix .task-item .text-action { font-size:12px; min-height:24px; }
+      .ym-matrix .task-item .row { gap:6px; }
+      .ym-matrix .badge,.ym-matrix .task-status { display:inline-flex; align-items:center; gap:6px; width:fit-content; border-radius:20px; padding:2px 9px; background:var(--wash); color:var(--muted); font-size:12px; white-space:nowrap; }
+      .ym-matrix :is(.badge,.task-status):is([data-state=sent],[data-state=online],[data-state=ready]) { color:var(--ok); background:var(--ok-bg); }
+      .ym-matrix :is(.badge,.task-status):is([data-state=login],[data-state=offline],[data-state=check],[data-state=uncertain],[data-state=importFailed]) { color:var(--warn); background:var(--warn-bg); }
+      .ym-matrix :is(.badge,.task-status):is([data-state=sending],[data-state=waiting],[data-state=submitting],[data-state=generating]) { color:var(--info); background:var(--info-bg); }
+      .ym-matrix .task-status[data-state=failed] { color:var(--bad); background:var(--bad-bg); }
+      .ym-matrix .board-header,.ym-matrix .library-tools { margin-bottom:14px; }
+      .ym-matrix :is(.library-filters,.mode-switch,.platform-bar) { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+      .ym-matrix .library-filters button,.ym-matrix .mode-switch button { min-height:30px; padding:4px 10px; border-color:transparent; color:var(--muted); background:transparent; }
+      .ym-matrix :is(.library-filters,.mode-switch,.platform-bar) button[aria-pressed=true] { background:var(--tint); color:var(--brand); border-color:transparent; }
+      .ym-matrix .mode-switch { width:fit-content; padding:3px; border:1px solid var(--line); border-radius:10px; gap:2px; }
+      .ym-matrix .media-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr)); gap:14px; }
+      .ym-matrix .import-tile { display:flex; flex-direction:column; gap:10px; min-height:120px; border-style:dashed; color:var(--muted); background:var(--paper); border-radius:12px; }
+      .ym-matrix .import-tile svg { color:var(--brand); }
+      .ym-matrix button.media-card { position:relative; display:grid; width:100%; min-width:0; gap:0; justify-content:stretch; border-radius:12px; padding:0; overflow:hidden; background:var(--card); }
+      .ym-matrix .media-card[aria-pressed=true] { border-color:var(--brand); box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 30%,transparent); }
+      .ym-matrix .cover { display:grid; position:relative; place-items:center; overflow:hidden; background:var(--wash); }
+      .ym-matrix .media-card .cover { aspect-ratio:1; }
+      .ym-matrix .cover :is(img,video) { width:100%; height:100%; display:block; object-fit:cover; }
+      .ym-matrix .media-caption { display:grid; gap:1px; padding:9px 12px 11px; }
+      .ym-matrix .media-caption strong { font-size:14px; }
+      .ym-matrix .media-card i { position:absolute; inset-block-start:9px; inset-inline-end:9px; width:21px; height:21px; display:grid; place-items:center; border-radius:50%; background:#fffc; border:1px solid #0003; }
+      .ym-matrix .media-card[aria-pressed=true] i { background:var(--brand); border-color:var(--brand); color:var(--onbrand); }
+      .ym-matrix .play { position:absolute; display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:#2229; color:white; }
+      .ym-matrix .empty { padding:24px 8px; text-align:center; }
+      .ym-matrix .assignment-panel { display:grid; gap:14px; }
+      .ym-matrix .platform-strip { display:flex; flex-wrap:wrap; gap:6px; }
+      .ym-matrix .platform-strip button { padding:4px 8px; min-height:29px; font-size:12px; }
+      .ym-matrix .platform-strip img { width:16px; height:16px; }
+      .ym-matrix .assignment-panel fieldset { min-width:0; padding:10px; border:1px solid var(--line); border-radius:10px; }
+      .ym-matrix legend { padding-inline:4px; }
+      .ym-matrix .account-option { display:flex; align-items:center; gap:9px; padding:7px 4px; border-radius:6px; cursor:pointer; }
+      .ym-matrix .account-option:has(input:checked) { background:var(--tint); }
+      .ym-matrix .account-option img { width:24px; height:24px; }
+      .ym-matrix .account-option span { min-width:0; overflow-wrap:anywhere; }
+      .ym-matrix .account-option small { display:block; }
+      .ym-matrix .desk-submit { display:grid; gap:8px; padding-top:12px; border-top:1px solid var(--line); }
+      .ym-matrix .platform-bar { margin-bottom:16px; }
+      .ym-matrix .platform-bar img { width:20px; height:20px; }
+      .ym-matrix .space-card { margin-top:14px; }
+      .ym-matrix .account-cards,.ym-matrix .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(245px,100%),1fr)); gap:12px; margin-top:16px; }
+      .ym-matrix .account-row,.ym-matrix .target-card { min-width:0; border:1px solid var(--line); border-radius:12px; background:var(--card); padding:14px; }
+      .ym-matrix .account-name { display:flex; gap:11px; align-items:center; min-width:0; }
+      .ym-matrix .account-name>div { min-width:0; }
+      .ym-matrix .avatar { position:relative; display:grid; place-items:center; width:40px; height:40px; flex:none; background:var(--tint); color:var(--brand); border-radius:50%; font-size:17px; }
+      .ym-matrix .avatar img:first-child { width:100%; height:100%; border-radius:50%; object-fit:cover; }
+      .ym-matrix .avatar img.platform-emblem { position:absolute; width:18px; height:18px; inset-inline-end:-3px; inset-block-end:-2px; border:2px solid var(--card); background:var(--card); border-radius:50%; }
+      .ym-matrix .account-row .choices { margin-top:12px; }
+      .ym-matrix .account-row .choices button { min-height:29px; padding:3px 8px; font-size:12px; }
+      .ym-matrix .account-meta { display:flex; gap:5px 10px; flex-wrap:wrap; align-items:center; }
+      .ym-matrix .identity { margin-block-start:8px; }
+      .ym-matrix .identity small { user-select:all; }
+      .ym-matrix .platform-card img { width:32px; height:32px; }
+      .ym-matrix .platform-card { flex-direction:column; padding:14px; }
+      .ym-matrix .notice { padding:10px 14px; border-radius:9px; color:var(--warn); background:var(--warn-bg); margin-block:10px; }
+      .ym-matrix .note p { margin-block:8px 12px; }
+      .ym-matrix .login-img { display:block; width:min(100%,540px); margin-block:12px; }
+      .ym-matrix .space-form { display:flex; flex-wrap:wrap; }
+      .ym-matrix .space-form input { flex:1; min-width:min(170px,100%); }
+      .ym-matrix .desk-body:has(.review-sheet) { width:100%; max-width:980px; margin-inline:auto; }
+      .ym-matrix .review-group + .review-group { border-top:1px solid var(--line); padding-top:18px; margin-top:18px; }
+      .ym-matrix .material-head { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+      .ym-matrix .material-head .cover { width:56px; height:56px; border-radius:8px; flex:none; }
+      .ym-matrix .target-card + .target-card { margin-top:8px; }
+      .ym-matrix .target-note { background:var(--wash); margin-top:12px; padding:8px 12px; border-radius:8px; font-size:13px; }
+      .ym-matrix .target-note.issue { background:var(--warn-bg); color:var(--warn); }
+      .ym-matrix .target-note button { margin-inline-start:6px; }
+      .ym-matrix .asset { max-width:min(160px,100%); max-height:160px; object-fit:contain; margin:6px; }
+      .ym-matrix .action { margin-top:16px; }
+      .ym-matrix .studio-library footer.action { position:sticky; bottom:8px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:var(--card); box-shadow:var(--shadow); }
+      .ym-matrix .work-link { text-decoration:none; color:var(--brand); }
+      .ym-matrix .batch-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; padding-block:16px; }
+      .ym-matrix .batch-row+.batch-row { border-top:1px solid var(--line); }
+      .ym-matrix .batch-row:first-child { padding-top:0; } .ym-matrix .batch-row:last-child { padding-bottom:0; }
+      .ym-matrix .batch-meta { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin-top:5px; }
+      .ym-matrix dialog.upload-sheet { color:var(--ink); width:min(520px,calc(100% - 28px)); max-height:85vh; margin:auto; overflow:auto; }
+      .ym-matrix dialog.upload-sheet::backdrop { background:#1a161166; }
+      .ym-matrix .upload-sheet form { display:grid; gap:12px; margin-top:16px; }
+      @container (max-width:1020px) {
+        .ym-matrix .wrap { display:block; }
+        .ym-matrix .desk-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:12px 20px; border-inline-end:0; border-bottom:1px solid var(--line); }
+        .ym-matrix .nav-lockup { padding:0; } .ym-matrix .tabs { display:flex; flex-wrap:wrap; margin:0; }
+        .ym-matrix .tabs button { gap:6px; padding:5px 8px; }
+      }
+      @container (max-width:740px) {
+        .ym-matrix .studio-grid { grid-template-columns:minmax(0,1fr); }
+        .ym-matrix .studio-library.wide { grid-column:auto; }
+        .ym-matrix .desk-head { justify-content:start; } .ym-matrix .desk-body { padding:16px; }
+        .ym-matrix :is(.board,.sheet,.assignment-panel,.space-card) { padding:15px; }
+        .ym-matrix .tabs { gap:1px; } .ym-matrix .tabs button { min-height:32px; }
+      }
+      @container (max-width:500px) {
+        .ym-matrix .desk-head { display:block; padding:12px; } .ym-matrix .tabs { margin-top:10px; }
+        .ym-matrix .tabs button svg { display:none; } .ym-matrix .tabs button { padding:4px 7px; font-size:13px; }
+        .ym-matrix .desk-body { padding:12px; } .ym-matrix .media-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+        .ym-matrix .media-caption { padding:6px 8px; } .ym-matrix .batch-row { grid-template-columns:minmax(0,1fr); justify-items:start; }
+      }
+
     ` } } }
   },
   factory(require) {
     const React = require('react')
-    const { IconSendOutlineRegular } = require('@deepseek-ai/dsh-client-ui-primitives')
+    const { IconSendOutlineRegular, IconLayersOutlineRegular, IconUsersOutlineRegular, IconClockOutlineRegular,
+      IconSparkleRegular, IconPlayOutlineRegular, IconCheckOutlineRegular, IconPlusOutlineRegular,
+      IconSlidersTwoOutlineRegular, IconFolderOpenOutlineRegular } = require('@deepseek-ai/dsh-client-ui-primitives')
     const h = React.createElement
     const scope = 'yingmengMatrix'
     const panel = 'yingmeng-matrix'
     const labels = {
       zh: {
+        generationOptions:'生成设置',selection:'已选素材',accountId:'账号 ID',detailsTitle:'发布详情',backHistory:'返回批次记录',workId:'作品编号',
+        manualCheck:'打开这个账号的创作者中心，在作品列表中核对标题。当前记录没有发布回执。',loginHelp:'此账号需要重新登录。确认账号后，会继续该账号所有等待登录的发布项。',
+        waitingApproval:'核对素材与目标账号后，确认提交本批次。',checkAccount:'登录状态未能核实，本次尚未提交作品。请在账号管理中校验登录。',
         conversation:'创作对话',newThread:'新对话',sendMessage:'发送消息',generateWork:'生成作品',useReply:'用这段回复生成',chatHint:'描述你想做的内容，或继续告诉我怎么改…',chatEmpty:'今天想创作什么？',chatIntro:'聊聊选题、改一版文案，或直接生成图文和视频。',brief:'创作方案',modelKey:'百炼 API Key',nativeKeyHint:'连接影萌项目使用的百炼账号。',nativeKeyRequired:'请连接影萌的百炼账号。',AI_CHAT_CONFIG:'此服务未配置对话模型。',myMessage:'我',assistantName:'影萌',attachments:'导入本地素材',fileSelect:'选择媒体文件',recentActivity:'任务动态',
         AI_RECONNECT:'请使用创建此任务时的生成服务 Key 重新连接，以继续同步。',
         studio:'内容中心',studioIntro:'从一个想法开始，生成图文、图片或视频。',editor:'创建草稿',prompt:'创作提示词',promptHint:'描述想呈现的主体、场景和画面风格…',caption:'文案要求',captionHint:'标题、语气、话题或字数（选填）',genMode:'生成类型',imageDraft:'生成草稿（图文）',videoDraft:'生成草稿（视频）',imageOnly:'生成图片',videoOnlyMode:'生成视频',model:'生成模型',ratio:'画幅',resolution:'分辨率',duration:'时长（秒）',images:'图片张数',generate:'开始生成',recent:'最近任务',moreTasks:'查看全部任务',lessTasks:'收起',emptyTasks:'提交生成后，可在这里查看进度。',studioLibrary:'素材库',allMedia:'全部',drafts:'AI 草稿',pictures:'图片',videos:'视频',emptyFilter:'此分类还没有素材。',goPublish:'去发布',usePost:'分发这份素材',connectService:'连接生成服务',keyLabel:'AiToEarn API Key',keyHint:'使用此服务签发的 Key。本次连接在桌面服务退出时结束。',connectKey:'连接',noModels:'当前服务没有可用模型。',loadingModels:'正在读取模型…',service:'生成服务',switchKey:'更换 Key',submitting:'正在提交',generating:'生成中',ready:'已入库',failed:'生成失败',uncertain:'需要核对',importFailed:'待重新入库',retryImport:'重新入库',accountIntro:'连接各平台的创作者账号，按运营空间管理登录状态。',platformFilter:'平台筛选',accessDesk:'打开发布工作台',
@@ -274,6 +210,9 @@ window.__ModuleLoader__.load({
         HOST:'执行环境未就绪，请检查连接并刷新。', OWNER:'当前连接没有运营权限。', MEDIA:'请填写标题，选择 1–9 张图片或一个视频，封面仅用于视频。', SIZE:'素材总量超过 48 MiB。',IDENTITY:'登录账号与所选账号不一致。',DUPLICATE:'这个平台账号已经绑定，请在已有账号旁重新登录。',LOGIN:'官网尚未确认登录，请先完成扫码。',SESSION:'登录窗口已过期，请重新连接。',BUSY:'该账号正在使用，请稍后再试。',OFFICIAL:'官方验证页暂不支持在此显示。',PLAN:'未找到批次。',SELECTION:'账号或素材选择已变更，请刷新。',CONFLICT:'批次内容发生冲突，请返回重新预览。',FORMAT:'请求内容无效。', ROUTE:'插件服务不可用，请刷新。'
       },
       en: {
+        generationOptions:'Generation settings',selection:'Selected media',accountId:'Account ID',detailsTitle:'Publishing details',backHistory:'Back to batch history',workId:'Post ID',
+        manualCheck:'Check the title in this account’s creator center. This entry has no publishing receipt.',loginHelp:'Sign in again. Verifying this account resumes all its posts waiting for sign-in.',
+        waitingApproval:'Review the media and accounts before confirming this batch.',checkAccount:'Sign-in could not be verified. This post was not submitted. Check sign-in under Accounts.',
         conversation:'Creative chat',newThread:'New chat',sendMessage:'Send message',generateWork:'Generate work',useReply:'Generate from this reply',chatHint:'Describe your idea or tell me what to change…',chatEmpty:'What would you like to create?',chatIntro:'Explore an idea, refine a caption or generate images and video.',brief:'Creative brief',modelKey:'Bailian API key',nativeKeyHint:'Connect the Bailian account used by your Yingmeng project.',nativeKeyRequired:'Connect your Yingmeng Bailian account.',AI_CHAT_CONFIG:'Chat is unavailable for this content service.',myMessage:'You',assistantName:'Yingmeng',attachments:'Import local media',fileSelect:'Select media files',recentActivity:'Task activity',
         AI_RECONNECT:'Reconnect with the original content service key to resume this task.',
         studio:'Content studio',studioIntro:'Create image posts, pictures and videos from a prompt.',editor:'Create a draft',prompt:'Creative prompt',promptHint:'Describe the subject, setting and visual style…',caption:'Caption instructions',captionHint:'Title, tone, topics or length (optional)',genMode:'Output type',imageDraft:'Image post draft',videoDraft:'Video post draft',imageOnly:'Generate images',videoOnlyMode:'Generate video',model:'Model',ratio:'Aspect ratio',resolution:'Resolution',duration:'Duration (s)',images:'Image count',generate:'Generate',recent:'Recent tasks',moreTasks:'View all tasks',lessTasks:'Show less',emptyTasks:'Submitted tasks and their progress appear here.',studioLibrary:'Media library',allMedia:'All',drafts:'AI drafts',pictures:'Images',videos:'Videos',emptyFilter:'No media in this category yet.',goPublish:'Publish selection',usePost:'Distribute this post',connectService:'Connect content service',keyLabel:'AiToEarn API key',keyHint:'Use a key issued by this service. The connection lasts until the desktop host exits.',connectKey:'Connect',noModels:'No models available from this service.',loadingModels:'Loading models…',service:'Content service',switchKey:'Change key',submitting:'Submitting',generating:'Generating',ready:'In library',failed:'Failed',uncertain:'Check receipt',importFailed:'Import pending',retryImport:'Retry import',accountIntro:'Connect creator accounts and manage sign-in by workspace.',platformFilter:'Filter platforms',accessDesk:'Open publishing desk',
@@ -310,6 +249,7 @@ window.__ModuleLoader__.load({
       const [models,setModels] = React.useState()
       const [modelError,setModelError] = React.useState()
       const [editingKey,setEditingKey] = React.useState(false)
+      const [settings,setSettings] = React.useState(false)
       const [reload,setReload] = React.useState(0)
       const attempt = React.useRef()
       const [thread,setThread] = React.useState(()=>chats.at(-1)?.thread || crypto.randomUUID())
@@ -366,7 +306,7 @@ window.__ModuleLoader__.load({
         void run(async () => { await request('content/generate',{...input,id});attempt.current=undefined;setPrompt('') })
       }
       return h('section',{className:'editor board'},
-        h('header',{className:'row chat-head'},h('div',{className:'chat-title'},h('span',{className:'chat-mark','aria-hidden':true},'✦'),h('h2',null,t('conversation')),connection.chatModel && h('small',null,connection.chatModel)),
+        h('header',{className:'row chat-head'},h('div',{className:'chat-title'},h('span',{className:'chat-mark','aria-hidden':true},h(IconSparkleRegular,{size:21})),h('div',null,h('h2',null,t('conversation')),connection.chatModel && h('small',null,connection.chatModel))),
           h('div',{className:'choices'},(turns.length>0 || prompt) && h('button',{type:'button',disabled:busy,onClick:()=>{setThread(crypto.randomUUID());setPrompt('');setReplySource('');turnId.current=undefined}},'＋ ',t('newThread')),
           h('button',{type:'button',disabled:busy,'aria-expanded':editingKey,onClick:()=>setEditingKey(!editingKey)},t(connection.configured?'switchKey':'connectService')))),
         editingKey && h('form',{className:'service-form',onSubmit:connect},h('small',null,connection.endpoint,' · ',t(connection.native?'nativeKeyHint':'keyHint')),
@@ -378,17 +318,19 @@ window.__ModuleLoader__.load({
         h('form',{className:'composer',onSubmit:e=>{if(!connection.native)submit(e);else {e.preventDefault();sendChat()}}},
           h('label',{className:'prompt-label'},h('textarea',{'aria-label':t('prompt'),rows:3,maxLength:2000,value:prompt,disabled:busy,placeholder:t('chatHint'),onChange:e=>setPrompt(e.target.value),
             onKeyDown:e=>{if ((e.ctrlKey||e.metaKey) && e.key==='Enter' && !e.nativeEvent.isComposing) e.currentTarget.form.requestSubmit()}})),
-          mode.endsWith('Draft') && h('details',{className:'caption-prefs'},h('summary',null,t('caption')),h('textarea',{'aria-label':t('caption'),value:caption,maxLength:2000,rows:2,placeholder:t('captionHint'),onChange:e=>setCaption(e.target.value)})),
-          h('div',{className:'editor-tools'},h('label',null,t('genMode'),h('select',{'aria-label':t('genMode'),value:mode,onChange:e=>{setMode(e.target.value);setModelId('')}},
-            generationModes.map(value=>h('option',{key:value,value},t(modeLabel(value)))))),
+          h('div',{className:'tool-rack'},h('select',{'aria-label':t('genMode'),value:mode,onChange:e=>{setMode(e.target.value);setModelId('')}},
+            generationModes.map(value=>h('option',{key:value,value},t(modeLabel(value))))),
+            h('button',{className:'settings-toggle',type:'button','aria-expanded':settings,onClick:()=>setSettings(!settings)},h(IconSlidersTwoOutlineRegular,{size:16}),t('generationOptions'))),
+          h('div',{hidden:!settings},h('div',{className:'editor-tools'},
             model && h('label',null,t('model'),h('select',{'aria-label':t('model'),value:idOf(model),onChange:e=>setModelId(e.target.value)},available.map(item=>h('option',{key:idOf(item),value:idOf(item)},item.displayName || idOf(item))))),
             model && h(React.Fragment,{key:mode+idOf(model)},selectParam('ratio','ratio',image?model.supportedAspectRatios:model.aspectRatios,model.defaults?.aspectRatio),
               selectParam('resolution','resolution',image?model.pricing?.map(p=>p.resolution):model.resolutions,model.defaults?.resolution),
               image ? selectParam('imageCount','images',[1,2,3,4,5,6,7,8,9],1) : selectParam('duration','duration',model.durations,model.defaults?.duration))),
+            mode.endsWith('Draft') && h('label',{className:'caption-prefs'},t('caption'),h('textarea',{'aria-label':t('caption'),value:caption,maxLength:2000,rows:2,placeholder:t('captionHint'),onChange:e=>setCaption(e.target.value)}))),
           h('div',{className:'editor-submit'},h('small',{role:'status'},!connection.configured ? t(connection.native?'nativeKeyRequired':'AI_KEY') : modelError ? t(modelError) : !models ? t('loadingModels') : !model ? t('noModels') : ''),
             modelError && h('button',{type:'button',onClick:()=>setReload(n=>n+1)},t('refresh')),
             connection.native && h('button',{type:'button',disabled:busy || !connection.configured || !prompt.trim(),onClick:sendChat},t('sendMessage')),
-            h('button',{className:'primary',type:'button',disabled:busy || !model || !connection.configured || (!prompt.trim() && !turns.length),onClick:e=>submit({preventDefault:()=>{},currentTarget:e.currentTarget.form})},t('generateWork'),' ↑'))))
+            h('button',{className:'primary',type:'button',disabled:busy || !model || !connection.configured || (!prompt.trim() && !turns.length),onClick:e=>submit({preventDefault:()=>{},currentTarget:e.currentTarget.form})},h(IconSparkleRegular,{size:16}),t('generateWork')))))
     }
     function Workbench({t}) {
       const [data,setData] = React.useState()
@@ -398,7 +340,7 @@ window.__ModuleLoader__.load({
       const [filter,setFilter] = React.useState('all')
       const [chooseSpace,setChooseSpace] = React.useState()
       const [createSpace,setCreateSpace] = React.useState(false)
-      const [tab,setTab] = React.useState('compose')
+      const [tab,setTab] = React.useState('studio')
       const [libraryFilter,setLibraryFilter] = React.useState('allMedia')
       const [allTasks,setAllTasks] = React.useState(false)
       const [batch,setBatch] = React.useState(true)
@@ -485,11 +427,59 @@ window.__ModuleLoader__.load({
               h('img',{key:src,src,alt:material.title+' · '+(f.position+1),loading:'lazy',className:'asset'})
           }))
       }
+      function avatar(account, platform, name) {
+        return h('span',{className:'avatar','aria-hidden':true},
+          account?.avatar ? h('img',{src:account.avatar,alt:'',referrerPolicy:'no-referrer'}) : Array.from(name)[0],
+          h('img',{className:'platform-emblem',src:icon(platform),alt:''}))
+      }
+      function identity(uid) {
+        return h('details',{className:'identity'},h('summary',null,t('accountId')),h('small',null,uid))
+      }
+      function cover(material, play=false) {
+        const thumb = material?.media.find(f=>f.mime.startsWith('image/')) || material?.media[0]
+        if (!thumb) return h('span',{className:'cover','aria-hidden':true},h(IconFolderOpenOutlineRegular,{size:20}))
+        const src = new URL('api/yingmeng-matrix/assets/'+material.id+'/'+thumb.position,document.baseURI).href
+        return h('span',{className:'cover','aria-hidden':true},
+          thumb.mime.startsWith('video/') ? h('video',{src,preload:'metadata',muted:true}) : h('img',{src,alt:'',loading:'lazy'}),
+          play && material.kind==='video' && h('span',{className:'play'},h(IconPlayOutlineRegular,{size:18})))
+      }
+      function summaries(p) {
+        const counts = new Map()
+        for (const row of p.targets) {
+          const state = p.confirmed || row.state==='removed' ? row.state : 'pending'
+          counts.set(state,(counts.get(state) || 0)+1)
+        }
+        return Array.from(counts,([state,n])=>h('span',{className:'badge','data-state':state,key:state},t(state),' ',n))
+      }
       function targets(p) {
-        return p.targets.map((x,i) => h('div',{className:'result',key:i},
-          h('span',null,h('strong',null,x.title),' · ',t(x.platform),' / ',x.name,' (',x.uid,')',!p.confirmed && h('p',null,x.body),!p.confirmed && mediaPreview(x.material)),
-          h('span',null,t(p.confirmed || x.state === 'removed' ? x.state : 'pending'),x.message && h('p',null,h('small',null,x.message))),
-          x.work && x.platform === 'xhs' && h('a',{href:'https://www.xiaohongshu.com/explore/'+encodeURIComponent(x.work),target:'_blank',rel:'noreferrer'},t('link')), x.work && x.platform !== 'xhs' && h('small',null,x.work)))
+        const groups = new Map()
+        for (const row of p.targets) {
+          if (!groups.has(row.material)) groups.set(row.material,[])
+          groups.get(row.material).push(row)
+        }
+        return Array.from(groups,([id,rows])=>{
+          const first=rows[0]
+          const material=data.materials.find(m=>m.id===id)
+          return h('section',{className:'review-group',key:id},
+            h('header',{className:'material-head'},cover(material),h('div',null,h('h2',null,first.title),h('small',null,t(first.kind),' · ',rows.length,' ',t('batches')))),
+            !p.confirmed && h('div',{className:'media-body'},first.body,mediaPreview(id)),
+            rows.map(x=>{
+              const a=data.accounts.find(account=>account.id===x.account)
+              const state=p.confirmed || x.state==='removed' ? x.state : 'pending'
+              const reason=x.message && (Object.hasOwn(labels.en,x.message) ? t(x.message) : x.message)
+              return h('article',{className:'target-card',key:x.platform+':'+x.uid},
+                h('div',{className:'row'},h('div',{className:'account-name'},avatar(a,x.platform,x.name),
+                  h('div',null,h('strong',null,x.name),h('div',null,h('small',null,t(x.platform))))),
+                  h('span',{className:'badge','data-state':state},t(state))),
+                identity(x.uid),
+                (reason || state==='check' || state==='login') && h('div',{className:'target-note'+(['check','login'].includes(state)?' issue':'')},
+                  reason && h('p',null,reason),
+                  state==='check' && !reason && h('p',null,t('manualCheck')),
+                  state==='login' && h('p',null,t('loginHelp')),
+                  (state==='login' || x.message==='checkAccount') && a && h('button',{className:'text-action',type:'button',onClick:()=>{setFilter(x.platform);setTab('accounts')}},t('accounts'))),
+                x.work && (x.platform==='xhs' ? h('a',{className:'work-link',href:'https://www.xiaohongshu.com/explore/'+encodeURIComponent(x.work),target:'_blank',rel:'noreferrer'},t('link')) : h('small',null,t('workId'),' · ',x.work)))
+            }))
+        })
       }
       const uploadRef = React.useRef()
       React.useEffect(()=>{if(uploading) uploadRef.current?.showModal()},[uploading])
@@ -512,12 +502,13 @@ window.__ModuleLoader__.load({
       const platformKeys = Object.keys(data?.platforms ?? {})
       const counts = key => realAccounts.filter(a => a.platform === key).length
       const accountRow = a => h('div',{key:a.id,className:'account-row'},
-            h('div',{className:'row'},h('div',{className:'account-name'},h('img',{src:a.avatar || icon(a.platform),alt:'',referrerPolicy:'no-referrer'}),
-              h('div',null,h('strong',null,a.name),h('div',null,h('small',null,t(a.platform),' · ',a.uid,' · ',t(a.status),
-                a.fans != null && ' · '+t('fans')+' '+a.fans.toLocaleString())))),
-              h('div',{className:'choices'},
+            h('div',{className:'row'},h('div',{className:'account-name'},avatar(a,a.platform,a.name),
+              h('div',null,h('strong',null,a.name),h('div',{className:'account-meta'},h('small',null,t(a.platform)),
+                a.fans != null && h('small',null,t('fans'),' ',a.fans.toLocaleString())))),
+              h('span',{className:'badge','data-state':a.status},t(a.status))),
+            identity(a.uid),h('div',{className:'choices'},
                 btn('verify',() => request('accounts/check',{id:a.id,platform:a.platform}),!!ticket),
-                btn('reconnect',() => open(a.platform,a.id),!!ticket),btn('remove',async () => setRemoveId(a.id),!!ticket))),
+                btn('reconnect',() => open(a.platform,a.id),!!ticket),btn('remove',async () => setRemoveId(a.id),!!ticket)),
             removeId === a.id && h('div',{className:'notice'},h('p',null,t('removeConfirm')),
               h('div',{className:'choices'},btn('remove',async () => {
                 await request('accounts/remove',{id:a.id,platform:a.platform}); setRemoveId(undefined)
@@ -546,7 +537,7 @@ window.__ModuleLoader__.load({
           const members = realAccounts.filter(a => a.space === space.id && (filter==='all' || a.platform===filter))
           const name = space.id==='default'?t('defaultSpace'):space.name
           return h('section',{key:space.id,className:'space-card'},h('header',{className:'row'},
-            h('h2',null,h('span',{className:'box-glyph','aria-hidden':true},'◇'),name),
+            h('h2',null,name),
             h('div',{className:'choices'},h('small',null,t('connected'),' · ',members.length),
               h('button',{className:'outline',onClick:() => setChooseSpace(space.id)},'＋ ',t('addChannel')))),
             members.length?h('div',{className:'account-cards'},members.map(accountRow)):h('p',{className:'empty'},t('noChannels')))
@@ -554,12 +545,10 @@ window.__ModuleLoader__.load({
       const accountPanel = data && h('div',{className:'account-desk'},platformBar,
         h('div',{className:'channel-content'},loginBox || picker || groups))
       function mediaCard(m) {
-        const thumb = (m.kind==='video' && m.media.find(f=>f.mime.startsWith('image/'))) || m.media[0]
-        const src = thumb && new URL('api/yingmeng-matrix/assets/'+m.id+'/'+thumb.position,document.baseURI).href
         return h('button',{className:'media-card',key:m.id,type:'button',disabled:busy,'aria-pressed':selection.includes(m.id),onClick:() => pick(m.id)},
-          src && (thumb.mime.startsWith('video/') ? h('video',{src,preload:'metadata',muted:true}) : h('img',{src,alt:'',loading:'lazy'})),
+          cover(m,true),
           h('span',{className:'media-caption'},h('strong',null,m.title),h('small',null,t(m.kind))),
-          h('i',{'aria-hidden':true},selection.includes(m.id)?'✓':''))
+          h('i',{'aria-hidden':true},selection.includes(m.id) && h(IconCheckOutlineRegular,{size:16})))
       }
       function targetsFor(m) {
         const ids=assigned(m)
@@ -588,46 +577,65 @@ window.__ModuleLoader__.load({
       function distribute(ids) {
         requestId.current=undefined; view(undefined);setBatch(ids.length>1);setSelection(ids);setTab('compose')
       }
-      const inEditor = tab==='studio' || (tab==='compose' && !plan)
-      const studio = data && h('div',{className:'studio-grid',hidden:!inEditor},
-        h('div',{className:'studio-main'},
-          h(DraftEditor,{t,connection:data.content,run,busy,chats:data.chats || []}),
-          inEditor && h('section',{className:'board studio-library'},h('header',{className:'row board-header'},h('h2',null,t('studioLibrary')),
-            h('div',{className:'choices'},h('button',{type:'button',onClick:()=>setUploading(true)},'＋ ',t('attachments')),
-              tab==='studio' ? h('button',{type:'button',className:'primary',disabled:!selected.length || busy,onClick:()=>distribute(selection)},t(selected.length>1?'batch':'single')) :
-                h('div',{className:'mode-switch'},[false,true].map(multi=>h('button',{key:String(multi),type:'button','aria-pressed':batch===multi,onClick:()=>mode(multi)},t(multi?'batch':'single')))))),
-            h('div',{className:'library-filters'},['allMedia','drafts','pictures','videos'].map(key=>h('button',{key,type:'button','aria-pressed':libraryFilter===key,onClick:()=>setLibraryFilter(key)},t(key),' ',data.materials.filter(m=>matches(m,key)).length))),
-            data.materials.some(m=>matches(m,libraryFilter)) ? h('div',{className:'media-grid'},data.materials.filter(m=>matches(m,libraryFilter)).map(mediaCard)) : h('p',{className:'empty'},t('emptyFilter')))),
-        h('div',{className:'studio-rail'},tab==='compose' && !plan && assignment,inEditor && h('aside',{className:'board task-board'},h('header',{className:'row'},h('h2',null,t('recent')),h('small',null,tasks.length)),
-          !tasks.length && h('p',{className:'empty'},t('emptyTasks')),
-          (allTasks ? tasks : tasks.slice(0,5)).map(job=>h('article',{className:'task-item',key:job.id},
-            h('div',{className:'row'},h('small',null,t(modeLabel(job.mode))),h('span',{className:'task-status','data-state':job.status},t(job.status))),
-            h('strong',null,job.prompt),h('small',null,new Date(job.created).toLocaleString()),
-            job.issue && h('p',null,t(job.issue)),job.issue && job.remote && h('small',null,job.remote),
-            job.material && h('button',{type:'button',onClick:()=>distribute([job.material])},t('usePost')),
-            job.status==='importFailed' && btn('retryImport',()=>request('content/import',{id:job.id}),job.issue==='AI_RECONNECT'))),
-          tasks.length>5 && h('button',{type:'button',onClick:()=>setAllTasks(!allTasks)},t(allTasks?'lessTasks':'moreTasks')))))
-      const sectionTitle = tab==='studio' ? 'studio' : tab==='accounts' ? 'accounts' : tab==='history' ? 'history' : 'desk'
+      function changeAssignments(p) {
+        const ids=[], next={}
+        for (const row of p.targets) {
+          if (!next[row.material]) { ids.push(row.material); next[row.material]=[] }
+          const account=realAccounts.find(a=>a.id===row.account)
+          if (account && row.state!=='removed') next[row.material].push(account.id)
+        }
+        distribute(ids); select(next)
+      }
+      const details=tab==='compose' && plan
+      const navKey=details?.confirmed ? 'history' : tab
+      const title=details ? (plan.confirmed?'detailsTitle':'review') : tab==='compose'?'desk':tab
+      const description=details ? (plan.confirmed?null:'waitingApproval') : ({compose:batch?'pickBatch':'pickSingle',accounts:'accountIntro'})[tab]
+      const icons={studio:IconSparkleRegular,compose:IconSendOutlineRegular,accounts:IconUsersOutlineRegular,history:IconClockOutlineRegular}
+      const library = data && h('section',{className:'board studio-library'+(tab==='studio'?' wide':'')},
+        h('header',{className:'row board-header'},h('h2',null,t(tab==='compose'?'library':'studioLibrary'))),
+        h('div',{className:'row library-tools'},h('div',{className:'library-filters'},['allMedia','drafts','pictures','videos'].map(key=>
+          h('button',{key,type:'button','aria-pressed':libraryFilter===key,onClick:()=>setLibraryFilter(key)},t(key),' ',data.materials.filter(m=>matches(m,key)).length))),
+          tab==='compose' && h('div',{className:'mode-switch'},[false,true].map(multi=>h('button',{key:String(multi),type:'button','aria-pressed':batch===multi,onClick:()=>mode(multi)},t(multi?'batch':'single'))))),
+        !data.materials.some(m=>matches(m,libraryFilter)) && h('p',{className:'empty'},t('emptyFilter')),
+        h('div',{className:'media-grid'},data.materials.filter(m=>matches(m,libraryFilter)).map(mediaCard),
+          h('button',{type:'button',className:'import-tile',onClick:()=>setUploading(true)},h(IconPlusOutlineRegular,{size:23}),t('attachments'))),
+        tab==='studio' && selected.length>0 && h('footer',{className:'row action'},h('small',{'aria-live':'polite'},t('selection'),' · ',selected.length),
+          h('button',{type:'button',className:'primary',disabled:busy,onClick:()=>distribute(selection)},h(IconSendOutlineRegular,{size:16}),t(selected.length>1?'batch':'single'))))
+      const recent = h('aside',{className:'board task-board'},h('header',{className:'row'},h('h2',null,t('recent')),h('span',{className:'count'},tasks.length)),
+        !tasks.length && h('p',{className:'empty'},t('emptyTasks')),
+        (allTasks ? tasks : tasks.slice(0,3)).map(job=>h('article',{className:'task-item',key:job.id},
+          h('div',{className:'row'},h('small',null,t(modeLabel(job.mode))),h('span',{className:'task-status','data-state':job.status},t(job.status))),
+          h('strong',null,job.prompt),
+          h('div',{className:'row'},h('time',{dateTime:new Date(job.created).toISOString()},new Date(job.created).toLocaleString(undefined,{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})),
+            job.material && h('button',{className:'text-action',type:'button',onClick:()=>distribute([job.material])},t('usePost'))),
+          job.issue && h('p',null,t(job.issue)),job.issue && job.remote && h('small',null,job.remote),
+          job.status==='importFailed' && btn('retryImport',()=>request('content/import',{id:job.id}),job.issue==='AI_RECONNECT'))),
+        tasks.length>3 && h('button',{type:'button',onClick:()=>setAllTasks(!allTasks)},t(allTasks?'lessTasks':'moreTasks')))
       return h('main',{className:'ym-matrix'},h('div',{className:'wrap'},
-        h('header',{className:'desk-head'},h('h1',null,t('title')),
-        h('nav',{className:'tabs','aria-label':t('title')},['studio','compose','accounts','history'].map(key =>
-          h('button',{key,type:'button','aria-current':tab===key?'page':undefined,disabled:busy || (!!ticket && key!=='accounts'),
-            onClick:() => {setError(undefined);setTab(key);if(key!=='compose') view(undefined)}},t(key==='compose'?'desk':key))))),
-        error && h('div',{role:'alert',className:'notice'},t(error),' ',btn('refresh',() => Promise.resolve())),
-        busy && h('small',{role:'status'},t('busy')),
-        !data ? h('p',{role:'status'},t('loading')) : h(React.Fragment,null,
-        !inEditor && h('section',{className:'studio-hero'},h('div',null,h('h2',null,t(sectionTitle)),h('p',null,t(tab==='accounts'?'accountIntro':tab==='history'?'emptyHistoryNew':'pickBatch'))),
-          tab==='accounts' && h('button',{type:'button',disabled:busy || !!ticket,onClick:()=>setChooseSpace('default')},'＋ ',t('connectNew')),
-          tab==='studio' && h('button',{type:'button',onClick:()=>setTab('compose')},t('accessDesk'),' →')),
-        studio,
-        upload,
-        tab === 'accounts' && accountPanel,
-        tab === 'compose' && plan && h('section',{className:'sheet review-sheet'},h('h2',null,t(plan.confirmed?'history':'review')),targets(plan),h('div',{className:'choices action'},
-          btn('change',async () => view(undefined)),
-          !plan.confirmed && btn('confirm',async () => { await request('confirm',{id:plan.id}); select({});setSelection([]);requestId.current=undefined },false,true))),
-        tab === 'history' && h('section',{className:'sheet'},h('h2',null,t('history')),!data.plans.length && h('p',{className:'secondary'},t('emptyHistoryNew')),
-          data.plans.map(p => h('div',{className:'result',key:p.id},h('span',null,t('historyPlan'),' ',p.id.slice(0,8),' · ',p.targets.length,' ',t('batches')),
-            !p.confirmed && h('small',null,t('pending')),btn('reviewPlan',async () => { view(p.id);setTab('compose') })))))))
+        h('header',{className:'desk-head'},h('div',{className:'nav-lockup'},h('span',{className:'nav-mark','aria-hidden':true},h(IconLayersOutlineRegular,{size:21})),h('strong',null,t('title'))),
+          h('nav',{className:'tabs','aria-label':t('title')},Object.keys(icons).map(key=>
+            h('button',{key,type:'button','aria-current':navKey===key?'page':undefined,disabled:busy || (!!ticket && key!=='accounts'),
+              onClick:()=>{setError(undefined);view(undefined);setTab(key)}},h(icons[key],{size:18}),t(key==='compose'?'desk':key))))),
+        h('div',{className:'desk-body'},
+          h('header',{className:'row page-head'},h('div',null,h('h1',null,t(title)),description && h('p',null,t(description))),
+            tab==='accounts' && h('button',{type:'button',className:'primary',disabled:busy || !!ticket,onClick:()=>setChooseSpace('default')},h(IconPlusOutlineRegular,{size:16}),t('connectNew')),
+            details?.confirmed ? btn('backHistory',async()=>{view(undefined);setTab('history')}) : null),
+          error && h('div',{role:'alert',className:'notice'},t(error),' ',btn('refresh',()=>Promise.resolve())),
+          busy && h('small',{role:'status'},t('busy')),
+          !data ? h('p',{role:'status'},t('loading')) : h(React.Fragment,null,
+            h('div',{className:'studio-grid',hidden:tab!=='studio'},
+              h(DraftEditor,{t,connection:data.content,run,busy,chats:data.chats || []}),
+              tab==='studio' && recent,tab==='studio' && library),
+            tab==='compose' && !plan && h('div',{className:'studio-grid'},library,assignment),
+            upload,tab==='accounts' && accountPanel,
+            details && h('section',{className:'sheet review-sheet'},
+              targets(plan),!plan.confirmed && h('footer',{className:'choices action'},btn('change',async()=>changeAssignments(plan)),
+                btn('confirm',async()=>{await request('confirm',{id:plan.id});select({});setSelection([]);requestId.current=undefined},plan.targets.every(x=>x.state==='removed'),true))),
+            tab==='history' && h('section',{className:'sheet'},!data.plans.length && h('p',{className:'empty'},t('emptyHistoryNew')),
+              data.plans.map(p=>h('article',{className:'batch-row',key:p.id},
+                h('div',null,h('h3',null,Array.from(new Set(p.targets.map(x=>x.title))).join(' · ')),
+                  h('div',{className:'batch-meta'},h('small',null,t('historyPlan'),' ',p.id.slice(0,8)),summaries(p))),
+                btn('reviewPlan',async()=>{view(p.id);setTab('compose')}))))))))
     }
     return { inject:['slots','locale'], apply(ctx) {
       ctx.effect(() => ctx.locale.register(scope,labels))

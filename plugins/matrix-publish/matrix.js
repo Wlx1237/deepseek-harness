@@ -76,7 +76,7 @@ export function createMatrix(directory, submit, provider) {
   function detail(id) {
     const plan = db.prepare('SELECT id,confirmed FROM plan WHERE id=?').get(id)
     if (!plan) throw new RangeError('PLAN')
-    return { ...plan, targets: db.prepare(`SELECT m.id AS material,m.title,m.body,m.kind,a.platform,a.name,a.uid,t.state,t.work,t.message FROM target t
+    return { ...plan, targets: db.prepare(`SELECT m.id AS material,m.title,m.body,m.kind,a.id AS account,a.platform,a.name,a.uid,t.state,t.work,t.message FROM target t
       JOIN account a ON a.id=t.account JOIN material m ON m.id=t.material WHERE t.plan=? ORDER BY t.rowid`).all(id) }
   }
   function transaction(fn) {
@@ -99,6 +99,7 @@ export function createMatrix(directory, submit, provider) {
           const files = db.prepare('SELECT mime,name,bytes FROM asset WHERE material=? ORDER BY position').all(next.material)
           const progress = text => db.prepare('UPDATE target SET message=? WHERE rowid=?').run(text,next.task)
           const result = await submit(next, files, lifetime.signal, progress)
+          if (result.issue === 'checkAccount') message = result.issue
           if (result.loginRequired) state = 'login'
           else if (result.success === true && (next.platform !== 'xhs' || (typeof result.workId === 'string' && /^[\w-]+$/.test(result.workId)))) {
             state = 'sent'
