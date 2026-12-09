@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { openLibrary,uploadLimit } from '@yingmeng/media-library'
 import { contentProvider } from './content-service.js'
 import { generationQueue } from './generation.js'
+import { referenceStore } from './references.js'
 const uuid = /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i
 
 export function createStudio(directory,provider) {
@@ -15,22 +16,30 @@ export function createStudio(directory,provider) {
   const {db}=library
   const lifetime=new AbortController()
   try {
+    const references=referenceStore(db)
+    const supportsReference=Boolean(provider.info().referenceImages)
+    function readReference(id) {
+      if (!supportsReference) throw new RangeError('REF_UNAVAILABLE')
+      return references.dataUrl(id)
+    }
     const generations=generationQueue(db,provider,(form,id,mode)=>library.addMaterial(form,{mode,commit(material){
       if (!db.prepare("UPDATE generation SET material=?,status='ready',issue=NULL WHERE id=? AND status='generating' AND material IS NULL").run(material,id).changes)throw new RangeError('CONFLICT')
-    }}),lifetime.signal,uploadLimit)
+    }}),lifetime.signal,uploadLimit,readReference)
     db.exec('CREATE TABLE IF NOT EXISTS studio_chat(id TEXT PRIMARY KEY, thread TEXT NOT NULL, question TEXT NOT NULL, answer TEXT NOT NULL)')
     if (!db.prepare('PRAGMA table_info(studio_chat)').all().some(c=>c.name==='created')) db.exec('ALTER TABLE studio_chat ADD COLUMN created INTEGER')
+    if (!db.prepare('PRAGMA table_info(studio_chat)').all().some(c=>c.name==='reference')) db.exec('ALTER TABLE studio_chat ADD COLUMN reference TEXT')
     const chatRows = () => db.prepare('SELECT * FROM studio_chat ORDER BY rowid DESC LIMIT 40').all().reverse()
     const replying = new Set()
     const service = {
       generations,
+      references,supportsReference,
       models: () => provider.models(lifetime.signal),
       connectContent: key => provider.connect(key,lifetime.signal),
-      async chat({id,thread,question}) {
+      async chat({id,thread,question,reference=null}) {
         if (!uuid.test(id) || !uuid.test(thread) || typeof question!=='string' || !question.trim() || question.length>2000) throw new RangeError('AI_INPUT')
         const existing=db.prepare('SELECT * FROM studio_chat WHERE id=?').get(id)
         if (existing) {
-          if (existing.thread!==thread || existing.question!==question) throw new RangeError('CONFLICT')
+          if (existing.thread!==thread || existing.question!==question || existing.reference!==reference) throw new RangeError('CONFLICT')
           return {answer:existing.answer}
         }
         if (!provider.chat) throw new RangeError('AI_CHAT_CONFIG')
@@ -40,9 +49,10 @@ export function createStudio(directory,provider) {
         try {
           const previous=db.prepare('SELECT question,answer FROM studio_chat WHERE thread=? ORDER BY rowid DESC LIMIT 8').all(thread).reverse()
           const messages=previous.flatMap(row=>[{role:'user',content:row.question},{role:'assistant',content:row.answer}])
-          const answer=await provider.chat([...messages,{role:'user',content:question}],lifetime.signal)
+          const content=reference===null ? question : [{type:'image_url',image_url:{url:readReference(reference)}},{type:'text',text:question}]
+          const answer=await provider.chat([...messages,{role:'user',content}],lifetime.signal)
           lifetime.signal.throwIfAborted()
-          db.prepare('INSERT INTO studio_chat(id,thread,question,answer,created) VALUES(?,?,?,?,?)').run(id,thread,question,answer,created)
+          db.prepare('INSERT INTO studio_chat(id,thread,question,answer,created,reference) VALUES(?,?,?,?,?,?)').run(id,thread,question,answer,created,reference)
           return {answer}
         } finally { replying.delete(thread) }
       },

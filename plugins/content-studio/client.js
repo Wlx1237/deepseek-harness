@@ -1,7 +1,7 @@
-/** Browser entry for the matrix publishing panel. */
+/** Browser entry for the content studio. */
 window.__ModuleLoader__.load({
   id: '@yingmeng/content-studio',
-  meta() { return {stylesheets:{'studio.css':{text:()=>"@import url('api/yingmeng-content/style.css');"}}} },
+  meta() { return {stylesheets:{'studio.css':{text:()=>"@import url('api/yingmeng-content/style.css'); @import url('api/yingmeng-content/workspace.css');"}}} },
   factory(require) {
     const React = require('react')
     const { IconSendOutlineRegular, IconLayersOutlineRegular, IconUsersOutlineRegular, IconClockOutlineRegular,
@@ -13,6 +13,7 @@ window.__ModuleLoader__.load({
     const panel = 'yingmeng-content-studio'
     const labels = {
       zh: {
+        attachImage:'添加参考图',referenceImage:'参考图',removeReference:'移除参考图',referenceFrame:'视频首帧',pickReference:'选择、粘贴或拖入一张 JPG、PNG 或 WebP 图片，最大 8 MiB',REF_SIZE:'请选择 8 MiB 以内的图片',REF_FORMAT:'请选择一张 JPG、PNG 或 WebP 图片',REF_MISSING:'参考图已不可用，请重新选择',REF_UNAVAILABLE:'当前生成服务不支持本地参考图',refQuestion:'这张图片适合怎样创作？',refPrompt:'根据参考图创作',canvasIdea:'写下创作想法…',canvasHeading:'今天想创作什么？',canvasWorks:'件作品',canvasImages:'篇图文',canvasVideos:'条视频',noCanvasWorks:'从第一个想法开始',welcomeLead:'一起把想法',welcomeEnd:'变成作品。',assistantHint:'写下想法，或发一张参考图…',remoteHint:'描述要生成的图文或视频…',
         inspiration:'灵感',content:'内容',canvas:'画布',boardView:'分栏',tableView:'表格',workflowDraft:'草稿',workflowQueue:'待发布',workflowIssue:'需处理',workflowPosted:'已发布',studioSearch:'搜索作品或话题',zoomIn:'放大',zoomOut:'缩小',recenter:'画布归位',mediaCount:'份作品',canvasStart:'打开创作助手',canvasHelp:'拖动画布平移，拖动卡片调整位置。方向键平移，Home 键归位。',assistant:'助手',closeAssistant:'收起助手',suggestPost:'构思一篇图文草稿',suggestVideo:'写一段短视频分镜',viewImage:'查看图片',workDetail:'作品详情',previousImage:'上一张',nextImage:'下一张',imageError:'图片加载失败，请检查原文件。',publishedTo:'成功发布',timesUnit:'次',createdTime:'创建时间',bailian:'阿里云百炼',accessKey:'访问密钥',chatModelLabel:'对话模型',settings:'插件设置',serviceAddress:'服务地址',configured:'已配置',unconfigured:'待配置',openSettings:'前往插件设置',backToWork:'返回工作区',connectionSaved:'连接已更新',keyLifetime:'手动输入的 Key 仅在本次桌面服务运行期间有效。',playVideo:'播放预览',closePlayer:'关闭预览',playError:'无法播放此视频。请检查素材文件或尝试重新导入。',
         selectTargetsShort:'目标账号',allRecords:'全部批次',attention:'待处理',completed:'全部已收回执',historySearch:'搜索作品、账号或批次号',noRecords:'没有符合条件的批次',resetFilter:'清除筛选',historyIntro:'按作品查看各账号的发布进度和平台回执。',cropCover:'裁剪封面',useCover:'使用此封面',cropRatio:'封面比例',cropOffset:'取景位置',cropHint:'暂停在想用作封面的画面，再调整取景。',cropError:'无法读取视频画面，请重新选择可播放的视频。',
         publishPost:'发布作品',allPlatforms:'全部频道',accountIssues:'个账号需要处理',selectedChannels:'已选账号',noFiltered:'该频道没有可选账号',mediaFiles:'作品素材',exitEditor:'关闭编辑',reviewLogin:'发布时请在官网窗口完成登录',editing:'编辑中',
@@ -41,6 +42,7 @@ window.__ModuleLoader__.load({
         HOST:'执行环境未就绪，请检查连接并刷新。', OWNER:'当前连接没有运营权限。', MEDIA:'请填写标题，选择 1–9 张图片或一个视频，封面仅用于视频。', SIZE:'素材总量超过 48 MiB。',IDENTITY:'登录账号与所选账号不一致。',DUPLICATE:'这个平台账号已经绑定，请在已有账号旁重新登录。',LOGIN:'官网尚未确认登录，请先完成扫码。',SESSION:'登录窗口已过期，请重新连接。',BUSY:'该账号正在使用，请稍后再试。',OFFICIAL:'官方验证页暂不支持在此显示。',PLAN:'未找到批次。',SELECTION:'账号或素材选择已变更，请刷新。',CONFLICT:'批次内容发生冲突，请返回重新预览。',FORMAT:'请求内容无效。', ROUTE:'插件服务不可用，请刷新。'
       },
       en: {
+        attachImage:'Attach image',referenceImage:'Reference image',removeReference:'Remove image',referenceFrame:'Video first frame',pickReference:'Choose, paste or drop one JPG, PNG or WebP, up to 8 MiB',REF_SIZE:'Choose an image up to 8 MiB',REF_FORMAT:'Choose one JPG, PNG or WebP image',REF_MISSING:'Select the reference image again',REF_UNAVAILABLE:'This service does not support local reference images',refQuestion:'What could we create with this image?',refPrompt:'Create from the reference image',canvasIdea:'Write down an idea…',canvasHeading:'What will you create today?',canvasWorks:'works',canvasImages:'image posts',canvasVideos:'videos',noCanvasWorks:'Start with your first idea',welcomeLead:'Let’s turn your idea',welcomeEnd:'into something real.',assistantHint:'Write an idea or attach a reference…',remoteHint:'Describe an image post or video…',
         inspiration:'Inspiration',content:'Content',canvas:'Canvas',boardView:'Columns',tableView:'Table',workflowDraft:'Drafts',workflowQueue:'Queued',workflowIssue:'Needs attention',workflowPosted:'Published',studioSearch:'Search works or topics',zoomIn:'Zoom in',zoomOut:'Zoom out',recenter:'Recenter canvas',mediaCount:'works',canvasStart:'Open creative assistant',canvasHelp:'Drag to pan or reposition cards. Use the arrow keys to pan and Home to recenter.',assistant:'Assistant',closeAssistant:'Close assistant',suggestPost:'Outline an image post',suggestVideo:'Write a short video storyboard',viewImage:'View image',workDetail:'Work details',previousImage:'Previous image',nextImage:'Next image',imageError:'The image could not be loaded. Check the source file.',publishedTo:'Successful posts',timesUnit:'',createdTime:'Created',bailian:'Alibaba Cloud Model Studio',accessKey:'Access key',chatModelLabel:'Chat model',settings:'Plugin settings',serviceAddress:'Service address',configured:'Configured',unconfigured:'Setup required',openSettings:'Open plugin settings',backToWork:'Back to workspace',connectionSaved:'Connection updated',keyLifetime:'A manually entered key lasts until the desktop service exits.',playVideo:'Play preview',closePlayer:'Close preview',playError:'This video could not be played. Check the media file or import it again.',
         selectTargetsShort:'Accounts',allRecords:'All batches',attention:'Needs attention',completed:'All receipts received',historySearch:'Search by post, account or batch ID',noRecords:'No matching batches',resetFilter:'Clear filters',historyIntro:'Track each post across accounts and check platform receipts.',cropCover:'Crop cover',useCover:'Use cover',cropRatio:'Cover ratio',cropOffset:'Crop position',cropHint:'Pause on the frame you want, then adjust the crop.',cropError:'Cannot read this frame. Choose a playable video.',
         publishPost:'Publish post',allPlatforms:'All channels',accountIssues:'accounts need attention',selectedChannels:'Selected accounts',noFiltered:'No accounts for this channel',mediaFiles:'Post media',exitEditor:'Close editor',reviewLogin:'Complete sign-in in the official window when publishing',editing:'Editing',
@@ -70,10 +72,11 @@ window.__ModuleLoader__.load({
     async function request(path,data,signal) {
       const post = data !== undefined
       const form = data instanceof FormData
+      const file = data instanceof Blob
       const res = await fetch(new URL('api/yingmeng-content/' + path, document.baseURI), {
         method:post ? 'POST':'GET', signal, cache:'no-store', credentials:'same-origin',
-        headers: post ? { 'x-yingmeng-content':'operator', ...(form ? {} : {'content-type':'application/json'}) } : {},
-        body:post ? (form ? data : JSON.stringify(data)) : undefined,
+        headers: post ? { 'x-yingmeng-content':'operator', ...(form ? {} : {'content-type':file?data.type:'application/json'}) } : {},
+        body:post ? (form || file ? data : JSON.stringify(data)) : undefined,
       })
       const value = await res.json().catch(() => ({}))
       if (!res.ok || value.error) throw new Error(value.error || (res.status === 403 ? 'OWNER' : 'HOST'))
@@ -94,7 +97,8 @@ window.__ModuleLoader__.load({
         ['AI_RECONNECT','AI_KEY'].includes(job.issue) && h('button',{type:'button',disabled:busy,onClick:openSettings},t('openSettings')),
         job.status==='importFailed' && job.issue!=='AI_RECONNECT' && h('button',{type:'button',disabled:busy,onClick:()=>retry(job.id)},t('retryImport')))
     }
-    function DraftEditor({t,connection,connectionVersion,openSettings,run,busy,chats,tasks,materials,cover,onPreview,onFlow,onGeneration,opened,onDismiss,error}) {
+    const referenceUrl=id=>new URL('api/yingmeng-content/content/references/'+id,document.baseURI).href
+    function DraftEditor({t,prompt,setPrompt,connection,connectionVersion,openSettings,run,busy,chats,tasks,materials,cover,onPreview,onFlow,onGeneration,opened,onDismiss,error}) {
       const drawer=React.useRef()
       const input=React.useRef()
       React.useLayoutEffect(()=>{
@@ -115,7 +119,29 @@ window.__ModuleLoader__.load({
         return ()=>{observer.disconnect();dialog.close()}
       },[opened])
       const [mode,setMode] = React.useState('imageDraft')
-      const [prompt,setPrompt] = React.useState('')
+      const picker=React.useRef(),uploaded=React.useRef()
+      const [file,setFile]=React.useState(),[previewUrl,setPreviewUrl]=React.useState('')
+      const [fileIssue,setFileIssue]=React.useState(''),[dragging,setDragging]=React.useState(false)
+      React.useEffect(()=>{
+        if (!file) {setPreviewUrl('');return}
+        const url=URL.createObjectURL(file)
+        setPreviewUrl(url)
+        return ()=>URL.revokeObjectURL(url)
+      },[file])
+      function clearImage(){setFile(undefined);setFileIssue('');uploaded.current=undefined}
+      function choose(files) {
+        if (busy || !files.length) return
+        if (!connection.referenceImages) {setFileIssue('REF_UNAVAILABLE');return}
+        const candidate=files[0]
+        if (files.length!==1 || !['image/jpeg','image/png','image/webp'].includes(candidate.type)) {setFileIssue('REF_FORMAT');return}
+        if (!candidate.size || candidate.size>8*1024*1024) {setFileIssue('REF_SIZE');return}
+        setFile(candidate);uploaded.current=undefined;setFileIssue('');input.current?.focus()
+      }
+      async function uploadReference(){
+        if (!file) return undefined
+        uploaded.current??=(await request('content/references',file)).id
+        return uploaded.current
+      }
       const [caption,setCaption] = React.useState('')
       const [modelId,setModelId] = React.useState('')
       const [models,setModels] = React.useState()
@@ -146,14 +172,15 @@ window.__ModuleLoader__.load({
         if(opened && follow.current && feed.current) feed.current.scrollTop=feed.current.scrollHeight
       },[opened,last?.id,last?.status,last?.answer,last?.issue,history.length])
       function sendChat() {
-        const question=prompt.trim()
+        const question=prompt.trim() || (file?t('refQuestion'):'')
         if (!question || busy || !connection.configured) return
-        if (turnId.current?.question!==question) turnId.current={question,id:crypto.randomUUID()}
-        const turn={...turnId.current,thread,created:Date.now()}
+        if (turnId.current?.question!==question || turnId.current.file!==file) turnId.current={question,file,id:crypto.randomUUID()}
+        const turn={id:turnId.current.id,question,thread,created:Date.now()}
         void run(async()=>{
           follow.current=true
           setOptimistic(turn)
           try {
+            turn.reference=await uploadReference()
             const {answer}=await request('content/chat',turn)
             setOptimistic({...turn,answer});setPrompt('');setReplySource('');turnId.current=undefined
           } catch(e) {setOptimistic(undefined);throw e}
@@ -170,31 +197,33 @@ window.__ModuleLoader__.load({
       },[connection.configured,connectionVersion,reload])
       const image = mode.startsWith('image')
       const available = (image ? models?.imageModels : models?.videoModels) || []
+      const compatible = !image && connection.referenceImages ? available.filter(m=>Boolean(m.requiresReference)===Boolean(file)) : available
       const idOf = item => image ? item.model : item.name
-      const model = available.find(item=>idOf(item)===modelId) || available[0]
+      const model = compatible.find(item=>idOf(item)===modelId) || compatible[0]
       const selectParam = (name, label, values, initial) => values?.length > 0 && h('label',null,t(label),
         h('select',{name,'aria-label':t(label),defaultValue:values.includes(initial) ? initial : values[0]},values.map(value=>h('option',{key:value,value},value))))
       const submit = e => {
         e.preventDefault()
         const params = Object.fromEntries(new FormData(e.currentTarget))
-        if (busy || !model || !connection.configured || (!prompt.trim() && !turns.length)) return
+        if (busy || !model || !connection.configured || (!prompt.trim() && !turns.length && !file)) return
         if (params.duration) params.duration = Number(params.duration)
         if (params.imageCount) params.imageCount = Number(params.imageCount)
         const prior=replySource || turns.at(-1)?.answer || ''
         const edit=prompt.trim()
         const remaining=2000-edit.length-2
-        const source=edit && prior && !edit.startsWith(prior) && remaining>0 ? prior.slice(0,remaining)+'\n\n'+edit : edit || prior
+        const source=edit && prior && !edit.startsWith(prior) && remaining>0 ? prior.slice(0,remaining)+'\n\n'+edit : edit || prior || t('refPrompt')
         const input = {...params,thread,mode,model:idOf(model),prompt:source.slice(0,2000),caption:mode.endsWith('Draft') ? caption:''}
-        const signature = JSON.stringify(input)
-        if (attempt.current?.signature !== signature) attempt.current = {signature,id:crypto.randomUUID()}
-        const id = attempt.current.id
         void run(async()=>{
+          input.reference=await uploadReference()
+          const signature=JSON.stringify(input)
+          if (attempt.current?.signature!==signature) attempt.current={signature,id:crypto.randomUUID()}
+          const id=attempt.current.id
           follow.current=true
-          const job={id,thread,mode,prompt:input.prompt,created:Date.now(),status:'submitting'}
+          const job={id,thread,mode,prompt:input.prompt,reference:input.reference,created:Date.now(),status:'submitting'}
           setOptimistic(job);onGeneration(job)
           try {
             await request('content/generate',{...input,id})
-            attempt.current=undefined;setPrompt('');setReplySource('')
+            attempt.current=undefined;setPrompt('');setReplySource('');clearImage()
           } catch(e) {setOptimistic(undefined);onGeneration({...job,status:'uncertain',issue:Object.hasOwn(labels.en,e.message)?e.message:'AI_RECEIPT'});throw e}
         })
       }
@@ -204,36 +233,43 @@ window.__ModuleLoader__.load({
       }
       return h('dialog',{ref:drawer,id:'ym-creative-assistant',className:'assistant-drawer editor','aria-label':t('assistant'),
         onCancel:e=>{e.preventDefault();onDismiss()},onKeyDown:e=>{if(e.key==='Escape' && !e.currentTarget.matches(':modal')){e.stopPropagation();onDismiss()}}},
-        h('header',{className:'row chat-head'},h('div',{className:'chat-title'},h('span',{className:'chat-mark','aria-hidden':true},h(IconSparkleRegular,{size:21})),h('h2',null,t('assistant'))),
-          h('div',{className:'choices'},(history.length>0 || prompt) && h('button',{type:'button',disabled:busy,onClick:()=>{setThread(crypto.randomUUID());setFreshThread(true);setOptimistic(undefined);setPrompt('');setReplySource('');turnId.current=undefined;attempt.current=undefined;follow.current=true}},'＋ ',t('newThread')),
+        h('header',{className:'row chat-head'},h('div',{className:'chat-title'},h(IconSparkleRegular,{size:18}),h('h2',null,t('assistant')),connection.chatModel && h('small',null,file?connection.visionModel:connection.chatModel)),
+          h('div',{className:'choices'},(history.length>0 || prompt || file) && h('button',{type:'button',disabled:busy,title:t('newThread'),'aria-label':t('newThread'),onClick:()=>{setThread(crypto.randomUUID());setFreshThread(true);setOptimistic(undefined);setPrompt('');setReplySource('');clearImage();turnId.current=undefined;attempt.current=undefined;follow.current=true}},h(IconPlusOutlineRegular,{size:17})),
             h('button',{type:'button',className:'dismiss-assistant','aria-label':t('closeAssistant'),title:t('closeAssistant'),onClick:onDismiss},h(IconCloseOutlineRegular,{size:18})))),
-        !history.length && h('div',{className:'assistant-welcome'},h('h3',null,t('chatEmpty')),h('p',null,t('chatIntro')),
+        !history.length && h('div',{className:'assistant-welcome'},h('div',{className:'welcome-copy'},h('h3',null,t('welcomeLead'),h('br'),t('welcomeEnd')),h('p',null,t('chatIntro'))),
           h('div',{className:'choices'},[['suggestPost','imageDraft'],['suggestVideo','videoDraft']].map(([key,next])=>
             h('button',{key,type:'button',disabled:busy || !!prompt.trim(),onClick:()=>{setMode(next);setModelId('');setPrompt(t(key));input.current?.focus()}},t(key)))),
           legacyJob && h('section',{className:'legacy-receipt'},h('h4',null,t('lastGeneration')),receipt(legacyJob))),
         history.length>0 && h('div',{className:'chat-feed',role:'log',ref:feed,'aria-label':t('conversation'),
           onScroll:e=>{const el=e.currentTarget;follow.current=el.scrollHeight-el.scrollTop-el.clientHeight<40}},
-          history.map(row=>h(React.Fragment,{key:row.id},h('p',{className:'chat-user'},row.mode?row.prompt:row.question),
+          history.map(row=>h(React.Fragment,{key:row.id},h('p',{className:'chat-user'},row.reference && h('img',{className:'chat-reference',src:referenceUrl(row.reference),alt:t('referenceImage')}),row.mode?row.prompt:row.question),
             row.mode ? receipt(row) : row.answer ? h('div',{className:'chat-reply'},h('small',null,t('assistantName')),h('p',null,row.answer),
               h('button',{type:'button',disabled:busy,onClick:()=>{const brief=row.answer.slice(0,2000);setReplySource(brief);setPrompt(brief);input.current?.focus()}},t('useReply')))
               : h('small',{className:'chat-typing'},h('i',{className:'activity-dot','aria-hidden':true}),t('replying'))))),
         error && h('small',{className:'notice',role:'alert'},t(error),' ',h('button',{type:'button',disabled:busy,onClick:()=>run(async()=>{})},t('refresh'))),
-        h('form',{className:'composer',onSubmit:e=>{if(!connection.native)submit(e);else {e.preventDefault();sendChat()}}},
-          h('label',{className:'prompt-label'},h('textarea',{ref:input,'aria-label':t('prompt'),rows:2,maxLength:2000,value:prompt,disabled:busy,placeholder:t('chatHint'),onChange:e=>setPrompt(e.target.value),
+        h('form',{className:'composer','data-dragging':dragging,onSubmit:e=>{if(!connection.native)submit(e);else {e.preventDefault();sendChat()}},
+          onDragOver:e=>{if(e.dataTransfer.types.includes('Files')){e.preventDefault();setDragging(true)}},onDragLeave:e=>{if(!e.currentTarget.contains(e.relatedTarget))setDragging(false)},
+          onDrop:e=>{e.preventDefault();setDragging(false);choose(e.dataTransfer.files)},onPaste:e=>{if(e.clipboardData.files.length){e.preventDefault();choose(e.clipboardData.files)}}},
+          file && h('div',{className:'reference-chip'},previewUrl && h('img',{src:previewUrl,alt:t('referenceImage')}),h('span',null,h('small',null,t(image?'referenceImage':'referenceFrame')),h('strong',null,file.name)),h('button',{type:'button',disabled:busy,'aria-label':t('removeReference'),onClick:clearImage},h(IconCloseOutlineRegular,{size:14}))),
+          fileIssue && h('small',{className:'reference-issue',role:'alert'},t(fileIssue)),
+          h('label',{className:'prompt-label'},h('textarea',{ref:input,'aria-label':t('prompt'),rows:2,maxLength:2000,value:prompt,disabled:busy,placeholder:t(connection.referenceImages?'assistantHint':'remoteHint'),onChange:e=>setPrompt(e.target.value),
             onKeyDown:e=>{if ((e.ctrlKey||e.metaKey) && e.key==='Enter' && !e.nativeEvent.isComposing) e.currentTarget.form.requestSubmit()}})),
-          h('div',{className:'tool-rack'},h('select',{'aria-label':t('genMode'),value:mode,onChange:e=>{setMode(e.target.value);setModelId('')}},
+          h('div',{className:'tool-rack'},connection.referenceImages && h(React.Fragment,null,
+            h('input',{type:'file',hidden:true,ref:picker,accept:'image/jpeg,image/png,image/webp','aria-label':t('attachImage'),onChange:e=>{choose(e.target.files);e.target.value=''}}),
+            h('button',{type:'button',className:'attach-reference',disabled:busy,'aria-label':t('attachImage'),title:t('pickReference'),onClick:()=>picker.current?.click()},h(IconPlusOutlineRegular,{size:17}))),
+            h('select',{'aria-label':t('genMode'),value:mode,onChange:e=>{setMode(e.target.value);setModelId('')}},
             generationModes.map(value=>h('option',{key:value,value},t(modeLabel(value))))),
-            h('button',{className:'settings-toggle',type:'button','aria-expanded':settings,onClick:()=>setSettings(!settings)},h(IconSlidersTwoOutlineRegular,{size:16}),t('generationOptions'))),
+            h('button',{className:'settings-toggle',type:'button','aria-label':t('generationOptions'),title:t('generationOptions'),'aria-expanded':settings,onClick:()=>setSettings(!settings)},h(IconSlidersTwoOutlineRegular,{size:17})),
+            connection.native && h('button',{className:'send-turn',type:'submit','aria-label':t('sendMessage'),title:t('sendMessage'),disabled:busy || !connection.configured || (!prompt.trim() && !file)},h(IconSendOutlineRegular,{size:16}))),
           h('div',{className:'model-options',hidden:!settings},h('div',{className:'editor-tools'},
-            model && h('label',null,t('model'),h('select',{'aria-label':t('model'),value:idOf(model),onChange:e=>setModelId(e.target.value)},available.map(item=>h('option',{key:idOf(item),value:idOf(item)},item.displayName || idOf(item))))),
+            model && h('label',null,t('model'),h('select',{'aria-label':t('model'),value:idOf(model),onChange:e=>setModelId(e.target.value)},compatible.map(item=>h('option',{key:idOf(item),value:idOf(item)},item.displayName || idOf(item))))),
             model && h(React.Fragment,{key:mode+idOf(model)},selectParam('ratio','ratio',image?model.supportedAspectRatios:model.aspectRatios,model.defaults?.aspectRatio),
               selectParam('resolution','resolution',image?model.pricing?.map(p=>p.resolution):model.resolutions,model.defaults?.resolution),
               image ? selectParam('imageCount','images',[1,2,3,4,5,6,7,8,9],1) : selectParam('duration','duration',model.durations,model.defaults?.duration))),
             mode.endsWith('Draft') && h('label',{className:'caption-prefs'},t('caption'),h('textarea',{'aria-label':t('caption'),value:caption,maxLength:2000,rows:2,placeholder:t('captionHint'),onChange:e=>setCaption(e.target.value)}))),
           h('div',{className:'editor-submit'},h('small',{role:'status'},!connection.configured || modelError==='AI_KEY' ? h('button',{className:'text-action',type:'button',disabled:busy,onClick:openSettings},t('openSettings')) : modelError ? t(modelError) : !models ? t('loadingModels') : !model ? t('noModels') : ''),
             connection.configured && modelError==='AI_SERVICE' && h('button',{type:'button',onClick:()=>setReload(n=>n+1)},t('refresh')),
-            connection.native && h('button',{type:'button',disabled:busy || !connection.configured || !prompt.trim(),onClick:sendChat},t('sendMessage')),
-            h('button',{className:'primary',type:'button',disabled:busy || !model || !connection.configured || (!prompt.trim() && !turns.length),onClick:e=>submit({preventDefault:()=>{},currentTarget:e.currentTarget.form})},h(IconSparkleRegular,{size:16}),t('generateWork')))))
+            h('button',{className:'primary',type:'button',disabled:busy || !model || !connection.configured || (!prompt.trim() && !turns.length && !file),onClick:e=>submit({preventDefault:()=>{},currentTarget:e.currentTarget.form})},h(IconSparkleRegular,{size:16}),t('generateWork')))))
     }
     const assetUrl=(id,pos)=>new URL('api/yingmeng-content/assets/'+id+'/'+pos,document.baseURI).href
     function ConnectionSettings({t,connection,busy,run,onConnected}) {
@@ -295,7 +331,7 @@ window.__ModuleLoader__.load({
             material && h('button',{className:'flow-result',type:'button',onClick:()=>onPreview(material.id)},
               cover(material),h('strong',null,material.title),h('small',null,t('viewWork')))),working && job.phase!=='caption'))
     }
-    function StudioCanvas({t,items,card,onAssistant,positions,job,material,cover,onPreview,onOverview,onRecent}) {
+    function StudioCanvas({t,items,card,prompt,setPrompt,busy,onAssistant,positions,job,material,cover,onPreview,onOverview,onRecent}) {
       const viewport=React.useRef(),gesture=React.useRef(),ignoreClick=React.useRef(false)
       const [camera,setCamera]=React.useState({x:0,y:0,zoom:1})
       const [fit,setFit]=React.useState(1)
@@ -307,14 +343,16 @@ window.__ModuleLoader__.load({
       React.useLayoutEffect(()=>{setCamera({x:0,y:0,zoom:1})},[job?.id])
       React.useLayoutEffect(()=>{
         const box=viewport.current
-        const measure=()=>{if(box.clientWidth)setFit(Math.min(1,Math.max(.48,box.clientWidth/790)))}
+        const measure=()=>{if(box.clientWidth)setFit(Math.min(1,Math.max(.52,Math.min(box.clientWidth/990,box.clientHeight/620))))}
         const observer=new ResizeObserver(measure);observer.observe(box);measure()
         return ()=>observer.disconnect()
       },[])
       function place(id,i) {
         if (positions.current.has(id)) return positions.current.get(id)
-        const side=i%2===0?-1:1, row=Math.floor(i/2)
-        return {x:side*(245+(row%2)*42),y:row===0?side*38:(row%2?1:-1)*Math.ceil(row/2)*255+side*32}
+        const anchors=[[-340,-152],[335,116],[-307,172],[300,-178],[30,-219],[36,219]]
+        const [x,y]=anchors[i%anchors.length]
+        const ring=Math.floor(i/anchors.length)
+        return {x:x*(1+ring*.95),y:y*(1+ring*1.1)}
       }
       function start(e) {
         ignoreClick.current=false
@@ -352,8 +390,12 @@ window.__ModuleLoader__.load({
         style:{backgroundPosition:camera.x+'px '+camera.y+'px',backgroundSize:24*scale+'px '+24*scale+'px'}},
         h('div',{className:'canvas-camera',style:{transform:'translate('+camera.x+'px,'+camera.y+'px) scale('+scale+')'}},
           job ? h(CreationFlow,{t,job,material,cover,onPreview}) : h(React.Fragment,null,h('div',{className:'canvas-intro'},
-            h('small',null,t('studioLibrary')),h('div',null,h('strong',null,items.length),' ',t('mediaCount')),
-            h('button',{type:'button',onClick:onAssistant},h(IconSparkleRegular,{size:15}),t('canvasStart'))),
+            h('small',{className:'canvas-date'},new Intl.DateTimeFormat(t('inspiration')==='灵感'?'zh-CN':'en',{month:'long',day:'numeric',weekday:'long'}).format(new Date())),
+            h('h1',null,t('canvasHeading')),
+            h('p',{className:'canvas-summary'},items.length ? [items.filter(m=>m.kind==='image').length+' '+t('canvasImages'),items.filter(m=>m.kind==='video').length+' '+t('canvasVideos')].join(' · ') : t('noCanvasWorks')),
+            h('form',{className:'canvas-prompt',onSubmit:e=>{e.preventDefault();onAssistant()}},h(IconSparkleRegular,{size:16}),h('input',{'aria-label':t('canvasIdea'),placeholder:t('canvasIdea'),maxLength:2000,value:prompt,onChange:e=>setPrompt(e.target.value),disabled:busy}),
+              h('button',{type:'submit','aria-label':t('canvasStart'),title:t('canvasStart')},h(IconSendOutlineRegular,{size:16}))),
+            items.length>0 && h('div',{className:'canvas-filmstrip'},items.slice(0,6).map(m=>h('button',{type:'button',key:m.id,onClick:()=>onPreview(m.id),'aria-label':t('viewWork')+' · '+m.title,title:m.title},cover(m))))),
           items.map((m,i)=>{const pos=place(m.id,i);return h('div',{key:m.id,className:'canvas-node','data-node':m.id,'data-index':i,
             style:{left:pos.x,top:pos.y,'--tilt':(i%2?3:-3)+'deg'}},card(m))}))),
         (job || onRecent) && h('button',{type:'button',className:'canvas-view',onClick:job?onOverview:onRecent},h(job?IconChevronLeftOutlineRegular:IconLayersOutlineRegular,{size:16}),t(job?'flowBack':'recentFlow')),
@@ -423,6 +465,7 @@ window.__ModuleLoader__.load({
       const [error,setError]=React.useState()
       const [tab,setTab]=React.useState('studio')
       const [assistantOpen,setAssistantOpen]=React.useState(false)
+      const [prompt,setPrompt]=React.useState('')
       const [connectionVersion,setConnectionVersion]=React.useState(0)
       const [focusedJob,setFocusedJob]=React.useState()
       const [overview,setOverview]=React.useState(false)
@@ -475,7 +518,7 @@ window.__ModuleLoader__.load({
       }
       const canvas=tab==='studio'
       const assistant=h('button',{ref:assistantButton,className:'assistant-toggle','aria-controls':'ym-creative-assistant','aria-expanded':assistantOpen,disabled:!data,onClick:()=>setAssistantOpen(!assistantOpen)},h(IconSparkleRegular,{size:16}),t('assistant'))
-      return h('main',{className:'ym-matrix'},h('div',{className:'wrap'+(canvas?' canvas-layout':'')+(canvas && job?' flow-layout':'')+(assistantOpen?' assistant-open':'')},
+      return h('main',{className:'ym-matrix ym-content'},h('div',{className:'wrap'+(canvas?' canvas-layout':'')+(canvas && job?' flow-layout':'')+(assistantOpen?' assistant-open':'')},
         h('header',{className:'desk-head'},h('div',{className:'nav-lockup'},h('span',{className:'nav-mark'},h(IconSparkleRegular,{size:20})),h('strong',null,t('title'))),
           h('nav',{className:'tabs','aria-label':t('title')},[['studio','inspiration'],['content','studioLibrary'],['settings','settings']].map(([id,key])=>h('button',{key:id,type:'button','aria-current':tab===id?'page':undefined,onClick:()=>setTab(id)},t(key)))),assistant),
         h('div',{className:'desk-body'},!assistantOpen && error && h('div',{role:'alert',className:'notice'},t(error),h('button',{onClick:()=>run(async()=>{})},t('refresh'))),
@@ -484,7 +527,7 @@ window.__ModuleLoader__.load({
             !canvas && h('header',{className:'row'},h('h1',null,t('studioLibrary'))),
             h('div',{className:'library-tools'},h('div',{className:'library-filters'},['allMedia','drafts','pictures','videos'].map(k=>h('button',{key:k,'aria-pressed':filter===k,onClick:()=>setFilter(k)},t(k),' ',items.filter(m=>matches(m,k)).length)))),
             h('div',{className:'collection-tools'},h('input',{type:'search','aria-label':t('studioSearch'),placeholder:t('studioSearch'),value:query,onChange:e=>setQuery(e.target.value)})),
-            canvas ? h(StudioCanvas,{t,items:visible,card,onAssistant:()=>setAssistantOpen(true),positions,job,material:items.find(m=>m.id===job?.material),cover,onPreview:setPreviewId,
+            canvas ? h(StudioCanvas,{t,items:visible,card,prompt,setPrompt,busy,onAssistant:()=>{setAssistantOpen(true);requestAnimationFrame(()=>document.querySelector('#ym-creative-assistant .prompt-label textarea')?.focus())},positions,job,material:items.find(m=>m.id===job?.material),cover,onPreview:setPreviewId,
               onOverview:()=>{setFocusedJob(undefined);setOverview(true)},onRecent:data.tasks[0] && (()=>selectFlow(data.tasks[0]))}) :
               h('div',{className:'media-grid'},visible.length?visible.map(card):h('p',{className:'empty'},t('emptyFilter')))),
             !canvas && data.tasks.length>0 && h('aside',{className:'board task-board'},
@@ -496,7 +539,7 @@ window.__ModuleLoader__.load({
                 task.status==='importFailed' && h('button',{type:'button',disabled:busy || task.issue==='AI_RECONNECT',onClick:()=>run(()=>request('content/import',{id:task.id}))},t('retryImport')))),
               data.tasks.length>3 && h('button',{type:'button',onClick:()=>setAllTasks(!allTasks)},t(allTasks?'lessTasks':'moreTasks')))),
           preview && h(MaterialPreview,{key:preview.id,t,material:preview,created:preview.created,onSaved:refresh,onClose:()=>setPreviewId(undefined)})),
-        data && h(DraftEditor,{t,connection:data.content,connectionVersion,run,busy,chats:data.chats,tasks:data.tasks,materials:items,cover,onPreview:setPreviewId,
+        data && h(DraftEditor,{t,prompt,setPrompt,connection:data.content,connectionVersion,run,busy,chats:data.chats,tasks:data.tasks,materials:items,cover,onPreview:setPreviewId,
           onFlow:selectFlow,onGeneration:setFocusedJob,opened:assistantOpen,onDismiss:closeAssistant,error:assistantOpen && error,openSettings:()=>{closeAssistant();setTab('settings')}})))
     }
     return { inject:['slots','locale'], apply(ctx) {

@@ -3,7 +3,7 @@ import { draftRequest } from './content-service.js'
 const uuid = /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i
 
 /** Store the remote receipt before polling. An interrupted create needs operator reconciliation. */
-export function generationQueue(db, provider, save, signal, limit) {
+export function generationQueue(db, provider, save, signal, limit, readReference) {
   db.exec(`CREATE TABLE IF NOT EXISTS generation(
     id TEXT PRIMARY KEY, owner TEXT NOT NULL, mode TEXT NOT NULL, request TEXT NOT NULL,
     prompt TEXT NOT NULL, created INTEGER NOT NULL, status TEXT NOT NULL, remote TEXT,
@@ -19,7 +19,7 @@ export function generationQueue(db, provider, save, signal, limit) {
   const status = db.prepare('UPDATE generation SET status=?,issue=? WHERE id=?')
   function list() {
     const owner = provider.identity() || ''
-    return db.prepare(`SELECT id,thread,mode,prompt,created,status,material,remote,phase,
+    return db.prepare(`SELECT id,thread,mode,prompt,created,status,material,remote,phase,json_extract(request,'$.reference') AS reference,
       substr(json_extract(provider_result,'$.title'),1,120) AS copyTitle,
       substr(json_extract(provider_result,'$.description'),1,1000) AS copyBody,
       CASE WHEN owner<>? AND status IN ('generating','importFailed') THEN 'AI_RECONNECT' ELSE issue END AS issue
@@ -32,12 +32,14 @@ export function generationQueue(db, provider, save, signal, limit) {
     const thread = input.thread ?? null
     if (!uuid.test(input.id) || (thread!==null && !uuid.test(thread))) throw new RangeError('AI_INPUT')
     const request = draftRequest(input)
+    if (input.reference!=null) request.reference=input.reference
     const encoded = JSON.stringify(request)
     const old = db.prepare('SELECT owner,thread,mode,request FROM generation WHERE id=?').get(input.id)
     if (old) {
       if (!owned(old) || old.thread !== thread || old.mode !== input.mode || old.request !== encoded) throw new RangeError('CONFLICT')
       return {id:input.id}
     }
+    if (request.reference!==undefined) request.reference=readReference(request.reference)
     db.prepare("INSERT INTO generation(id,owner,thread,mode,request,prompt,created,status) VALUES(?,?,?,?,?,?,?,'submitting')")
       .run(input.id,owner,thread,input.mode,encoded,request.args.prompt,Date.now())
     const sending = submit(input.id, request)
