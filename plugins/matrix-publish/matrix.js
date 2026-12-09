@@ -3,13 +3,15 @@ import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { platforms, requirePlatform } from './platforms.js'
+import { contentProvider } from './content-service.js'
+import { generationQueue } from './generation.js'
 
 export const uploadLimit = 48 * 1024 * 1024
 const uuid = /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i
 const types = new Map([['image/jpeg', 'jpg'], ['image/png', 'png'], ['image/webp', 'webp'], ['video/mp4', 'mp4'], ['video/quicktime', 'mov']])
 
 /** A profile owns one durable queue. An exclusive SQLite lock prevents a second Host from recovering live tasks. */
-export function createMatrix(directory, submit) {
+export function createMatrix(directory, submit, provider = contentProvider()) {
   mkdirSync(directory, { recursive: true, mode: 0o700 })
   const lock = new DatabaseSync(join(directory, 'host.lock.sqlite'))
   let db
@@ -133,8 +135,12 @@ export function createMatrix(directory, submit) {
     })
     return detail(id)
   }
-  return {
-    state: () => ({ platforms, spaces:spaces(), accounts: accounts(), materials: materials(), plans: db.prepare('SELECT id FROM plan ORDER BY rowid DESC').all().map(p => detail(p.id)) }),
+  const generations = generationQueue(db, provider, (form, job) => service.addMaterial(form, job), lifetime.signal, uploadLimit)
+  const service = {
+    generations,
+    models: () => provider.models(lifetime.signal),
+    connectContent: key => provider.connect(key,lifetime.signal),
+    state: () => ({ platforms, content:provider.info(), tasks:generations.list(), spaces:spaces(), accounts: accounts(), materials: materials(), plans: db.prepare('SELECT id FROM plan ORDER BY rowid DESC').all().map(p => detail(p.id)) }),
     createSpace(name) {
       if (typeof name !== 'string' || !name.trim() || name.trim().length > 48) throw new RangeError('SPACE')
       if (db.prepare('SELECT id FROM space WHERE name=?').get(name.trim())) throw new RangeError('SPACE')
@@ -174,7 +180,7 @@ export function createMatrix(directory, submit) {
         db.prepare("UPDATE target SET state='removed' WHERE account=? AND state IN ('waiting','login')").run(id)
       })
     },
-    async addMaterial(form) {
+    async addMaterial(form, job) {
       const title = form.get('title')?.trim?.()
       const body = form.get('body')?.trim?.()
       const files = form.getAll('media')
@@ -191,6 +197,7 @@ export function createMatrix(directory, submit) {
         db.prepare('INSERT INTO material VALUES (?,?,?,?)').run(id,title,body,video ? 'video' : 'image')
         const put = db.prepare('INSERT INTO asset VALUES (?,?,?,?,?)')
         all.forEach((f,i) => put.run(id,i,f.type,'media-' + i + '.' + types.get(f.type),new Uint8Array(bytes[i])))
+        if (job && !db.prepare("UPDATE generation SET material=?,status='ready',issue=NULL WHERE id=? AND status='generating' AND material IS NULL").run(id,job).changes) throw new RangeError('CONFLICT')
       })
       return id
     },
@@ -206,7 +213,8 @@ export function createMatrix(directory, submit) {
       db.prepare("UPDATE target SET state='waiting' WHERE account=? AND state='login'").run(id)
       return kick()
     },
-    start: kick,
-    async close() { lifetime.abort(); try { await running } finally { db.close(); lock.close() } },
+    start: () => Promise.all([kick(),generations.start()]),
+    async close() { lifetime.abort(); try { await Promise.allSettled([running,generations.close()]) } finally { db.close(); lock.close() } },
   }
+  return service
 }

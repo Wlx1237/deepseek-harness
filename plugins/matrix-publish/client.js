@@ -158,6 +158,62 @@ window.__ModuleLoader__.load({
         .ym-matrix .channel-side footer { padding:6px 10px; }
       }
       .ym-matrix a { color:inherit; text-decoration:underline; }
+      .ym-matrix .wrap { max-width:1440px; padding:clamp(16px,2.2vw,32px); }
+      .ym-matrix .desk-head { align-items:center; }
+      .ym-matrix .desk-head h1 { font-size:21px; font-weight:650; letter-spacing:-.025em; }
+      .ym-matrix .desk-head .tabs { border:0; background:var(--wash); }
+      .ym-matrix .desk-head .tabs button { padding:7px 13px; font-size:13px; }
+      .ym-matrix .studio-hero { display:flex; align-items:end; justify-content:space-between; flex-wrap:wrap; gap:14px; box-sizing:border-box; min-height:128px; margin:18px 0; padding:22px clamp(18px,3vw,40px); border-radius:16px; color:#faf9f7; background:radial-gradient(ellipse at 100% 110%,#926d58 0%,transparent 38%),radial-gradient(ellipse at 76% 0%,#645e76 0%,transparent 52%),linear-gradient(110deg,#272a2f,#394650 65%,#48424d); }
+      .ym-matrix .studio-hero h2 { font-size:clamp(25px,3vw,36px); font-weight:550; line-height:1.2; letter-spacing:-.04em; }
+      .ym-matrix .studio-hero p { margin:8px 0 0; color:#efedf1; }
+      .ym-matrix .studio-hero button { border:0; border-radius:18px; padding:8px 14px; background:#faf9f6; color:#272726; }
+      .ym-matrix .studio-grid { display:grid; grid-template-columns:minmax(0,2.2fr) minmax(210px,.85fr); align-items:start; gap:16px; }
+      .ym-matrix .studio-grid[hidden] { display:none; }
+      .ym-matrix .studio-main { min-width:0; display:grid; gap:16px; }
+      .ym-matrix .studio-grid .board { padding:clamp(14px,2.2vw,24px); margin:0; }
+      .ym-matrix .editor form { gap:12px; }
+      .ym-matrix .editor header button,.ym-matrix .editor-tools label,.ym-matrix .task-item button { font-size:12px; }
+      .ym-matrix .editor textarea { resize:vertical; background:var(--paper); border-radius:10px; padding:12px; line-height:1.6; }
+      .ym-matrix .editor .prompt-label { font-size:13px; color:var(--muted); }
+      .ym-matrix .editor .caption-prefs { margin:0; font-size:13px; color:var(--muted); }
+      .ym-matrix .caption-prefs textarea { margin-top:6px; }
+      .ym-matrix .editor-tools { display:flex; flex-wrap:wrap; align-items:end; gap:8px; padding-top:10px; border-top:1px solid var(--line); }
+      .ym-matrix .editor-tools label { min-width:0; max-width:100%; color:var(--muted); }
+      .ym-matrix select { font:inherit; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:6px; max-width:100%; }
+      .ym-matrix .editor-submit { display:flex; align-items:center; justify-content:flex-end; gap:8px; }
+      .ym-matrix .editor-submit small { margin-inline-end:auto; }
+      .ym-matrix .editor-submit button { flex:none; }
+      .ym-matrix .service-form { border:1px solid var(--line); border-radius:10px; background:var(--paper); padding:12px; }
+      .ym-matrix .service-form button { justify-self:start; }
+      .ym-matrix .library-filters,.ym-matrix .platform-bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0 0; }
+      .ym-matrix .library-filters button,.ym-matrix .platform-bar button { border-radius:20px; }
+      .ym-matrix .library-filters button { padding:4px 11px; font-size:12px; }
+      .ym-matrix .library-filters [aria-pressed=true],.ym-matrix .platform-bar [aria-pressed=true] { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+      .ym-matrix .platform-bar { margin:0 0 18px; }
+      .ym-matrix .platform-bar button { padding:8px 12px; background:var(--card); }
+      .ym-matrix .platform-bar img { width:22px; height:22px; border-radius:5px; }
+      .ym-matrix .platform-bar strong { font-weight:550; }
+      .ym-matrix .platform-bar small { color:inherit; }
+      .ym-matrix .account-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(258px,100%),1fr)); gap:12px; padding:14px; }
+      .ym-matrix .account-row { border:1px solid var(--line); border-radius:12px; padding:14px; background:var(--paper); }
+      .ym-matrix .account-row>.row { display:grid; gap:13px; }
+      .ym-matrix .account-row .choices { gap:5px; }
+      .ym-matrix .account-row button { font-size:12px; padding:5px 8px; background:var(--card); }
+      .ym-matrix .account-name img { flex:none; }
+      .ym-matrix .account-name>div { min-width:0; }
+      .ym-matrix .task-item { display:grid; gap:6px; padding:14px 0; border-top:1px solid var(--line); }
+      .ym-matrix .task-board header { padding-bottom:12px; }
+      .ym-matrix .task-item strong { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+      .ym-matrix .task-item p { font-size:12px; margin:0; }
+      .ym-matrix .task-item button { justify-self:start; }
+      .ym-matrix .task-status { font-size:11px; background:var(--wash); color:var(--ink); padding:2px 8px; border-radius:16px; }
+      .ym-matrix .task-status[data-state=ready] { color:var(--ink); background:color-mix(in srgb,#64b482 25%,var(--card)); }
+      .ym-matrix .task-status:is([data-state=failed],[data-state=uncertain],[data-state=importFailed]) { background:color-mix(in srgb,#e99160 28%,var(--card)); }
+      .ym-matrix .desk-intro { margin:12px 0; align-items:center; }
+      .ym-matrix .desk-intro h2 { font-size:17px; }
+      @container(max-width:840px) { .ym-matrix .desk-head { align-items:start; } }
+      @container(max-width:690px) { .ym-matrix .studio-grid { grid-template-columns:minmax(0,1fr); } .ym-matrix .studio-hero { min-height:116px; } }
+      @container(max-width:520px) { .ym-matrix .desk-head .tabs { max-width:100%; flex-wrap:wrap; } .ym-matrix .desk-head .tabs button { padding:6px 8px; } }
     ` } } }
   },
   factory(require) {
@@ -168,6 +224,9 @@ window.__ModuleLoader__.load({
     const panel = 'yingmeng-matrix'
     const labels = {
       zh: {
+        AI_RECONNECT:'请使用创建此任务时的生成服务 Key 重新连接，以继续同步。',
+        studio:'内容中心',studioIntro:'从一个想法开始，生成图文、图片或视频。',editor:'创建草稿',prompt:'创作提示词',promptHint:'描述想呈现的主体、场景和画面风格…',caption:'文案要求',captionHint:'标题、语气、话题或字数（选填）',genMode:'生成类型',imageDraft:'生成草稿（图文）',videoDraft:'生成草稿（视频）',imageOnly:'生成图片',videoOnlyMode:'生成视频',model:'生成模型',ratio:'画幅',resolution:'分辨率',duration:'时长（秒）',images:'图片张数',generate:'开始生成',recent:'最近任务',moreTasks:'查看全部任务',lessTasks:'收起',emptyTasks:'提交生成后，可在这里查看进度。',studioLibrary:'素材库',allMedia:'全部',drafts:'AI 草稿',pictures:'图片',videos:'视频',emptyFilter:'此分类还没有素材。',goPublish:'去发布',usePost:'分发这份素材',connectService:'连接生成服务',keyLabel:'AiToEarn API Key',keyHint:'使用此服务签发的 Key。本次连接在桌面服务退出时结束。',connectKey:'连接',noModels:'当前服务没有可用模型。',loadingModels:'正在读取模型…',service:'生成服务',switchKey:'更换 Key',submitting:'正在提交',generating:'生成中',ready:'已入库',failed:'生成失败',uncertain:'需要核对',importFailed:'待重新入库',retryImport:'重新入库',accountIntro:'连接各平台的创作者账号，按运营空间管理登录状态。',platformFilter:'平台筛选',accessDesk:'打开发布工作台',
+        AI_KEY:'请连接与当前生成服务匹配的 AiToEarn API Key。',AI_RECEIPT:'未收到任务编号，请在原内容中心核对后再决定是否重新生成。',AI_REJECTED:'服务拒绝了请求，请核对 Key、额度和模型参数。',AI_SERVICE:'生成服务暂不可用，请检查服务地址和网络。',AI_SYNC:'进度暂未同步，桌面端会继续查询。',AI_INPUT:'请检查提示词、模型和生成参数。',AI_CONFIG:'生成服务地址配置无效。',AI_GENERATION:'服务端生成失败，可在原内容中心查看任务详情。',AI_MEDIA:'素材暂未入库，请检查文件是否可访问且格式受支持，再点重新入库。',AI_ORIGIN:'请管理员将该素材存储地址加入允许来源，然后重新入库。',
         batchLimit:'每个批次最多可提交 100 项',
         desk:'发布工作台',single:'一键发布',batch:'批量发布',library:'待发素材',pickSingle:'选择一篇素材，可同时发往多个账号。',pickBatch:'勾选多篇素材，为每篇分别选择发布账号。',firstMedia:'添加第一份发布素材',fileHint:'上传已有图文、视频及封面',toAccounts:'目标账号',noSelection:'选择素材后，在这里分配账号。',chooseAll:'选择全部可用账号',clearAccounts:'清除选择',showLogin:'查看扫码画面',hideLogin:'收起扫码画面',targetsCount:'项待提交',nativeLogin:'请在刚打开的创作者中心登录，再回到这里确认账号。',
         title:'矩阵发布', xhs:'小红书', KWAI:'快手', douyin:'抖音', wxSph:'微信视频号', live:'正式发布',
@@ -180,6 +239,9 @@ window.__ModuleLoader__.load({
         HOST:'执行环境未就绪，请检查连接并刷新。', OWNER:'当前连接没有运营权限。', MEDIA:'请填写标题，选择 1–9 张图片或一个视频，封面仅用于视频。', SIZE:'素材总量超过 48 MiB。',IDENTITY:'登录账号与所选账号不一致。',DUPLICATE:'这个平台账号已经绑定，请在已有账号旁重新登录。',LOGIN:'官网尚未确认登录，请先完成扫码。',SESSION:'登录窗口已过期，请重新连接。',BUSY:'该账号正在使用，请稍后再试。',OFFICIAL:'官方验证页暂不支持在此显示。',PLAN:'未找到批次。',SELECTION:'账号或素材选择已变更，请刷新。',CONFLICT:'批次内容发生冲突，请返回重新预览。',FORMAT:'请求内容无效。', ROUTE:'插件服务不可用，请刷新。'
       },
       en: {
+        AI_RECONNECT:'Reconnect with the original content service key to resume this task.',
+        studio:'Content studio',studioIntro:'Create image posts, pictures and videos from a prompt.',editor:'Create a draft',prompt:'Creative prompt',promptHint:'Describe the subject, setting and visual style…',caption:'Caption instructions',captionHint:'Title, tone, topics or length (optional)',genMode:'Output type',imageDraft:'Image post draft',videoDraft:'Video post draft',imageOnly:'Generate images',videoOnlyMode:'Generate video',model:'Model',ratio:'Aspect ratio',resolution:'Resolution',duration:'Duration (s)',images:'Image count',generate:'Generate',recent:'Recent tasks',moreTasks:'View all tasks',lessTasks:'Show less',emptyTasks:'Submitted tasks and their progress appear here.',studioLibrary:'Media library',allMedia:'All',drafts:'AI drafts',pictures:'Images',videos:'Videos',emptyFilter:'No media in this category yet.',goPublish:'Publish selection',usePost:'Distribute this post',connectService:'Connect content service',keyLabel:'AiToEarn API key',keyHint:'Use a key issued by this service. The connection lasts until the desktop host exits.',connectKey:'Connect',noModels:'No models available from this service.',loadingModels:'Loading models…',service:'Content service',switchKey:'Change key',submitting:'Submitting',generating:'Generating',ready:'In library',failed:'Failed',uncertain:'Check receipt',importFailed:'Import pending',retryImport:'Retry import',accountIntro:'Connect creator accounts and manage sign-in by workspace.',platformFilter:'Filter platforms',accessDesk:'Open publishing desk',
+        AI_KEY:'Connect an AiToEarn API key issued by this service.',AI_RECEIPT:'No receipt received. Check the original content studio before submitting again.',AI_REJECTED:'Request declined. Check the key, balance and model settings.',AI_SERVICE:'Content service unavailable. Check the endpoint and network.',AI_SYNC:'Progress is unavailable. The desktop host will check again.',AI_INPUT:'Check your prompt, model and generation options.',AI_CONFIG:'Invalid content service endpoint.',AI_GENERATION:'Generation failed. Check the task in the original studio.',AI_MEDIA:'Check media availability and format, then retry the import.',AI_ORIGIN:'Ask the administrator to allow the media storage origin and retry the import.',
         batchLimit:'A batch can include up to 100 targets',
         desk:'Publishing desk',single:'One-click publish',batch:'Bulk publish',library:'Media library',pickSingle:'Choose one post to send to one or more accounts.',pickBatch:'Choose several posts, then select accounts for each.',firstMedia:'Add your first post',fileHint:'Upload existing images, videos and covers',toAccounts:'Target accounts',noSelection:'Select media to assign accounts here.',chooseAll:'Select all available accounts',clearAccounts:'Clear selection',showLogin:'Show sign-in preview',hideLogin:'Hide preview',targetsCount:'targets to submit',nativeLogin:'Sign in in the creator window that just opened, then return here to verify your account.',
         title:'Matrix publishing', xhs:'Xiaohongshu', KWAI:'Kuaishou', douyin:'Douyin', wxSph:'WeChat Channels', live:'Live publishing',
@@ -202,6 +264,67 @@ window.__ModuleLoader__.load({
       if (!res.ok || value.error) throw new Error(value.error || (res.status === 403 ? 'OWNER' : 'HOST'))
       return value
     }
+    const generationModes = ['imageDraft','videoDraft','imageOnly','videoOnly']
+    const modeLabel = mode => mode === 'videoOnly' ? 'videoOnlyMode' : mode
+    function DraftEditor({t,connection,run,busy}) {
+      const [mode,setMode] = React.useState('imageDraft')
+      const [prompt,setPrompt] = React.useState('')
+      const [caption,setCaption] = React.useState('')
+      const [modelId,setModelId] = React.useState('')
+      const [models,setModels] = React.useState()
+      const [modelError,setModelError] = React.useState()
+      const [editingKey,setEditingKey] = React.useState(false)
+      const [reload,setReload] = React.useState(0)
+      const attempt = React.useRef()
+      React.useEffect(() => {
+        const controller = new AbortController()
+        setModels(undefined); setModelError(undefined)
+        request('content/models',undefined,controller.signal).then(value => {
+          if (!Array.isArray(value.imageModels) || !Array.isArray(value.videoModels)) throw Error('AI_SERVICE')
+          if (!controller.signal.aborted) setModels(value)
+        }).catch(e => { if (!controller.signal.aborted) setModelError(e.message==='AI_KEY' ? 'AI_KEY':'AI_SERVICE') })
+        return () => controller.abort()
+      },[connection.configured,reload])
+      const image = mode.startsWith('image')
+      const available = (image ? models?.imageModels : models?.videoModels) || []
+      const idOf = item => image ? item.model : item.name
+      const model = available.find(item=>idOf(item)===modelId) || available[0]
+      const selectParam = (name, label, values, initial) => values?.length > 0 && h('label',null,t(label),
+        h('select',{name,'aria-label':t(label),defaultValue:values.includes(initial) ? initial : values[0]},values.map(value=>h('option',{key:value,value},value))))
+      const connect = e => {
+        e.preventDefault()
+        const form = e.currentTarget
+        const key = new FormData(form).get('key')
+        void run(async () => {await request('content/connect',{key}); form.reset();setEditingKey(false);setReload(n=>n+1)})
+      }
+      const submit = e => {
+        e.preventDefault()
+        const params = Object.fromEntries(new FormData(e.currentTarget))
+        if (params.duration) params.duration = Number(params.duration)
+        if (params.imageCount) params.imageCount = Number(params.imageCount)
+        const input = {...params,mode,model:idOf(model),prompt,caption:mode.endsWith('Draft') ? caption:''}
+        const signature = JSON.stringify(input)
+        if (attempt.current?.signature !== signature) attempt.current = {signature,id:crypto.randomUUID()}
+        const id = attempt.current.id
+        void run(async () => { await request('content/generate',{...input,id});attempt.current=undefined;setPrompt('') })
+      }
+      return h('section',{className:'editor board'},
+        h('header',{className:'row'},h('h2',null,t('editor')),h('button',{type:'button',disabled:busy,'aria-expanded':editingKey,onClick:()=>setEditingKey(!editingKey)},t(connection.configured?'switchKey':'connectService'))),
+        editingKey && h('form',{className:'service-form',onSubmit:connect},h('small',null,connection.endpoint,' · ',t('keyHint')),
+          h('label',null,t('keyLabel'),h('input',{name:'key',type:'password',required:true,autoComplete:'off',maxLength:4096})),h('button',{className:'primary',disabled:busy},t('connectKey'))),
+        h('form',{onSubmit:submit},
+          h('label',{className:'prompt-label'},t('prompt'),h('textarea',{'aria-label':t('prompt'),rows:4,maxLength:2000,required:true,value:prompt,disabled:busy,placeholder:t('promptHint'),onChange:e=>setPrompt(e.target.value)})),
+          mode.endsWith('Draft') && h('details',{className:'caption-prefs'},h('summary',null,t('caption')),h('textarea',{'aria-label':t('caption'),value:caption,maxLength:2000,rows:2,placeholder:t('captionHint'),onChange:e=>setCaption(e.target.value)})),
+          h('div',{className:'editor-tools'},h('label',null,t('genMode'),h('select',{'aria-label':t('genMode'),value:mode,onChange:e=>{setMode(e.target.value);setModelId('')}},
+            generationModes.map(value=>h('option',{key:value,value},t(modeLabel(value)))))),
+            model && h('label',null,t('model'),h('select',{'aria-label':t('model'),value:idOf(model),onChange:e=>setModelId(e.target.value)},available.map(item=>h('option',{key:idOf(item),value:idOf(item)},item.displayName || idOf(item))))),
+            model && h(React.Fragment,{key:mode+idOf(model)},selectParam('ratio','ratio',image?model.supportedAspectRatios:model.aspectRatios,model.defaults?.aspectRatio),
+              selectParam('resolution','resolution',image?model.pricing?.map(p=>p.resolution):model.resolutions,model.defaults?.resolution),
+              image ? selectParam('imageCount','images',[1,2,3,4,5,6,7,8,9],1) : selectParam('duration','duration',model.durations,model.defaults?.duration))),
+          h('div',{className:'editor-submit'},h('small',{role:'status'},!connection.configured ? t('AI_KEY') : modelError ? t(modelError) : !models ? t('loadingModels') : !model ? t('noModels') : ''),
+            modelError && h('button',{type:'button',onClick:()=>setReload(n=>n+1)},t('refresh')),
+            h('button',{className:'primary',type:'submit',disabled:busy || !model || !connection.configured || !prompt.trim()},t('generate'),' ↑'))))
+    }
     function Workbench({t}) {
       const [data,setData] = React.useState()
       const [choices,select] = React.useState({})
@@ -210,7 +333,9 @@ window.__ModuleLoader__.load({
       const [filter,setFilter] = React.useState('all')
       const [chooseSpace,setChooseSpace] = React.useState()
       const [createSpace,setCreateSpace] = React.useState(false)
-      const [tab,setTab] = React.useState('compose')
+      const [tab,setTab] = React.useState('studio')
+      const [libraryFilter,setLibraryFilter] = React.useState('allMedia')
+      const [allTasks,setAllTasks] = React.useState(false)
       const [batch,setBatch] = React.useState(true)
       const [selection,setSelection] = React.useState([])
       const [uploading,setUploading] = React.useState(false)
@@ -228,7 +353,8 @@ window.__ModuleLoader__.load({
         if (n === revision.current && !signal?.aborted) setData(value)
       },[])
       const report = e => setError(Object.hasOwn(labels.en,e.message) ? e.message : 'HOST')
-      const hasWork = data?.plans.some(p => p.confirmed && p.targets.some(x => ['sending','waiting'].includes(x.state)))
+      const hasWork = data?.plans.some(p => p.confirmed && p.targets.some(x => ['sending','waiting'].includes(x.state))) ||
+        (data?.content?.configured && data?.tasks?.some(job => job.issue!=='AI_RECONNECT' && ['submitting','generating'].includes(job.status)))
       React.useEffect(() => {
         const abort = new AbortController()
         const load = () => refresh(abort.signal).catch(e => { if (!abort.signal.aborted) report(e) })
@@ -268,7 +394,7 @@ window.__ModuleLoader__.load({
       const pairs = selected.flatMap(m => assigned(m).map(id => [m.id,id]))
       function pick(id) {
         requestId.current=undefined
-        setSelection(ids => batch ? (ids.includes(id)?ids.filter(i => i!==id):[...ids,id]) : [id])
+        setSelection(ids => batch || tab === 'studio' ? (ids.includes(id)?ids.filter(i => i!==id):[...ids,id]) : [id])
       }
       function assign(id,ids) {
         requestId.current = undefined
@@ -335,19 +461,10 @@ window.__ModuleLoader__.load({
         if (counts(key)) {setChooseSpace(undefined);setFilter(key);return}
         void run(() => open(key))
       }
-      const side = h('aside',{className:'channel-side','aria-label':t('channels')},
-        h('div',{className:'side-body'},
-          h('button',{className:'side-item',type:'button','aria-pressed':filter==='all',disabled:!!ticket,
-            onClick:() => {setFilter('all');setChooseSpace(undefined)}},h('b',{'aria-hidden':true},'▦'),t('all'),h('span',{className:'quantity'},realAccounts.length)),
-          [true,false].map(hasAccounts => {
-            const keys = platformKeys.filter(key => !!counts(key) === hasAccounts)
-            return keys.length > 0 && h('div',{key:String(hasAccounts),className:'side-group'},
-              h('p',null,t(hasAccounts?'myChannels':'available')),
-              keys.map(key => h('button',{key,type:'button',className:'side-item',disabled:busy || !!ticket,
-                'aria-pressed':filter===key,'aria-label':t(key)+(hasAccounts?'':' · '+t('connect')),onClick:() => choosePlatform(key)},
-                h('img',{src:icon(key),alt:''}),t(key),h('span',{className:'quantity'},hasAccounts?counts(key):'+'))))
-          })),
-        h('footer',null,h('button',{className:'outline',disabled:busy || !!ticket,onClick:() => setChooseSpace('default')},'＋ ',t('connectNew'))))
+      const platformBar = h('nav',{className:'platform-bar','aria-label':t('platformFilter')},
+        h('button',{type:'button','aria-pressed':filter==='all',disabled:!!ticket,onClick:()=>{setFilter('all');setChooseSpace(undefined)}},t('all'),h('span',null,realAccounts.length)),
+        platformKeys.map(key=>h('button',{type:'button',key,'aria-pressed':filter===key,disabled:busy || !!ticket,'aria-label':t(key)+(counts(key)?'':' · '+t('connect')),onClick:()=>choosePlatform(key)},
+          h('img',{src:icon(key),alt:''}),h('strong',null,t(key)),h('small',null,counts(key) || '＋'))))
       const picker = chooseSpace && h('section',{className:'sheet'},
         h('div',{className:'row'},h('h2',null,t('choosePlatform')),btn('back',async () => setChooseSpace(undefined))),
         h('div',{className:'grid'},platformKeys.map(key => h('button',{key,type:'button',className:'platform-card',disabled:busy,
@@ -365,9 +482,9 @@ window.__ModuleLoader__.load({
             h('h2',null,h('span',{className:'box-glyph','aria-hidden':true},'◇'),name),
             h('div',{className:'choices'},h('small',null,t('connected'),' · ',members.length),
               h('button',{className:'outline',onClick:() => setChooseSpace(space.id)},'＋ ',t('addChannel')))),
-            members.length?members.map(accountRow):h('p',{className:'empty'},t('noChannels')))
+            members.length?h('div',{className:'account-cards'},members.map(accountRow)):h('p',{className:'empty'},t('noChannels')))
         }))
-      const accountPanel = data && h('div',{className:'workspace'},side,
+      const accountPanel = data && h('div',{className:'account-desk'},platformBar,
         h('div',{className:'channel-content'},loginBox || picker || groups))
       function mediaCard(m) {
         const thumb = (m.kind==='video' && m.media.find(f=>f.mime.startsWith('image/'))) || m.media[0]
@@ -406,20 +523,48 @@ window.__ModuleLoader__.load({
           selected.map(targetsFor),
           h('div',{className:'desk-submit'},h('small',{'aria-live':'polite'},pairs.length,' ',t('targetsCount'),pairs.length>100 && ' · '+t('batchLimit')),
             btn('preview',preview,!selected.length || selected.some(m=>!assigned(m).length) || pairs.length>100,true))))
+      const tasks = data?.tasks || []
+      const drafts = new Set(tasks.filter(job=>job.mode.endsWith('Draft')).map(job=>job.material))
+      const matches = (m,key) => key==='allMedia' || (key==='drafts' ? drafts.has(m.id) : m.kind===(key==='pictures'?'image':'video'))
+      function distribute(ids) {
+        requestId.current=undefined; view(undefined);setBatch(ids.length>1);setSelection(ids);setTab('compose')
+      }
+      const studio = data && h('div',{className:'studio-grid',hidden:tab!=='studio'},
+        h('div',{className:'studio-main'},
+          h(DraftEditor,{t,connection:data.content,run,busy}),
+          tab==='studio' && h('section',{className:'board studio-library'},h('header',{className:'row'},h('h2',null,t('studioLibrary')),
+            h('div',{className:'choices'},h('button',{type:'button',onClick:()=>setUploading(!uploading)},'＋ ',t('add')),
+              h('button',{type:'button',className:'primary',disabled:!selected.length || busy,onClick:()=>distribute(selection)},t(selected.length>1?'batch':'single')))),
+            tab==='studio' && upload,
+            h('div',{className:'library-filters'},['allMedia','drafts','pictures','videos'].map(key=>h('button',{key,type:'button','aria-pressed':libraryFilter===key,onClick:()=>setLibraryFilter(key)},t(key),' ',data.materials.filter(m=>matches(m,key)).length))),
+            data.materials.some(m=>matches(m,libraryFilter)) ? h('div',{className:'media-grid'},data.materials.filter(m=>matches(m,libraryFilter)).map(mediaCard)) : h('p',{className:'empty'},t('emptyFilter')))),
+        tab==='studio' && h('aside',{className:'board task-board'},h('header',{className:'row'},h('h2',null,t('recent')),h('small',null,tasks.length)),
+          !tasks.length && h('p',{className:'empty'},t('emptyTasks')),
+          (allTasks ? tasks : tasks.slice(0,5)).map(job=>h('article',{className:'task-item',key:job.id},
+            h('div',{className:'row'},h('small',null,t(modeLabel(job.mode))),h('span',{className:'task-status','data-state':job.status},t(job.status))),
+            h('strong',null,job.prompt),h('small',null,new Date(job.created).toLocaleString()),
+            job.issue && h('p',null,t(job.issue)),job.issue && job.remote && h('small',null,job.remote),
+            job.material && h('button',{type:'button',onClick:()=>distribute([job.material])},t('usePost')),
+            job.status==='importFailed' && btn('retryImport',()=>request('content/import',{id:job.id}),job.issue==='AI_RECONNECT'))),
+          tasks.length>5 && h('button',{type:'button',onClick:()=>setAllTasks(!allTasks)},t(allTasks?'lessTasks':'moreTasks'))))
+      const sectionTitle = tab==='studio' ? 'studio' : tab==='accounts' ? 'accounts' : tab==='history' ? 'history' : 'desk'
       return h('main',{className:'ym-matrix'},h('div',{className:'wrap'},
         h('header',{className:'desk-head'},h('h1',null,t('title')),
-        h('nav',{className:'tabs','aria-label':t('title')},['compose','accounts','history'].map(key =>
+        h('nav',{className:'tabs','aria-label':t('title')},['studio','compose','accounts','history'].map(key =>
           h('button',{key,type:'button','aria-current':tab===key?'page':undefined,disabled:busy || (!!ticket && key!=='accounts'),
             onClick:() => {setError(undefined);setTab(key);if(key!=='compose') view(undefined)}},t(key==='compose'?'desk':key))))),
         error && h('div',{role:'alert',className:'notice'},t(error),' ',btn('refresh',() => Promise.resolve())),
         busy && h('small',{role:'status'},t('busy')),
         !data ? h('p',{role:'status'},t('loading')) : h(React.Fragment,null,
+        h('section',{className:'studio-hero'},h('div',null,h('h2',null,t(sectionTitle)),h('p',null,t(tab==='studio'?'studioIntro':tab==='accounts'?'accountIntro':tab==='history'?'emptyHistoryNew':batch?'pickBatch':'pickSingle'))),
+          tab==='accounts' && h('button',{type:'button',disabled:busy || !!ticket,onClick:()=>setChooseSpace('default')},'＋ ',t('connectNew')),
+          tab==='studio' && h('button',{type:'button',onClick:()=>setTab('compose')},t('accessDesk'),' →')),
+        studio,
         tab === 'accounts' && accountPanel,
         tab === 'compose' && (plan ? h('section',{className:'sheet review-sheet'},h('h2',null,t(plan.confirmed?'history':'review')),targets(plan),h('div',{className:'choices action'},
           btn('change',async () => view(undefined)),
           !plan.confirmed && btn('confirm',async () => { await request('confirm',{id:plan.id}); select({});setSelection([]);requestId.current=undefined },false,true))) :
-          h(React.Fragment,null,h('div',{className:'desk-intro'},h('div',null,h('h2',null,t(batch?'batch':'single')),
-            h('p',{className:'secondary'},t(batch?'pickBatch':'pickSingle'))),
+          h(React.Fragment,null,h('div',{className:'desk-intro'},h('h2',null,t('assign')),
             h('div',{className:'mode-switch'},[false,true].map(value=>h('button',{key:String(value),type:'button',disabled:busy,'aria-pressed':value===batch,onClick:()=>mode(value)},t(value?'batch':'single'))))),
             mediaBoard)),
         tab === 'history' && h('section',{className:'sheet'},h('h2',null,t('history')),!data.plans.length && h('p',{className:'secondary'},t('emptyHistoryNew')),
