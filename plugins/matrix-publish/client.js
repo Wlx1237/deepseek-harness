@@ -3,8 +3,8 @@ window.__ModuleLoader__.load({
   id: '@yingmeng/matrix-publish',
   meta() {
     return { stylesheets: { 'matrix.css': { text: () => `
-      .ym-matrix { --paper:#faf9f6; --card:#fff; --ink:#24221e; --muted:#6b6861; --line:#e5e2db; --brand:#795823; --wash:#f3eee3; --onbrand:#fff; }
-      [data-ds-dark-theme] .ym-matrix { --paper:#161616; --card:#212120; --ink:#f6f4ef; --muted:#b9b7b1; --line:#393833; --brand:#e4c792; --wash:#332f27; --onbrand:#211e18; }
+      .ym-matrix { --paper:var(--dsw-alias-bg-base,#faf9f6); --card:var(--dsw-alias-bg-layer-2,#fff); --ink:var(--dsw-alias-label-primary,#24221e); --muted:var(--dsw-alias-label-secondary,#6b6861); --line:var(--dsw-alias-border-l2,#e5e2db); --brand:var(--dsw-alias-state-business-primary,#795823); --wash:var(--dsw-alias-interactive-bg-hover,#f3eee3); --onbrand:var(--dsw-alias-label-primary-inverted,#fff); }
+      [data-ds-dark-theme] .ym-matrix { --paper:var(--dsw-alias-bg-base,#161616); --card:var(--dsw-alias-bg-layer-2,#212120); --ink:var(--dsw-alias-label-primary,#f6f4ef); --muted:var(--dsw-alias-label-secondary,#b9b7b1); --line:var(--dsw-alias-border-l2,#393833); --brand:var(--dsw-alias-state-business-primary,#e4c792); --wash:var(--dsw-alias-interactive-bg-hover,#332f27); --onbrand:var(--dsw-alias-label-primary-inverted,#211e18); }
       .ym-matrix { background:var(--paper); height:100%; min-width:0; overflow:auto; color:var(--ink); }
       .ym-matrix .wrap { max-width:1500px; box-sizing:border-box; padding:clamp(14px,2.3vw,32px); margin:auto; }
       .ym-matrix h1 { margin:0; font-size:22px; letter-spacing:-.03em; }
@@ -53,7 +53,7 @@ window.__ModuleLoader__.load({
       .ym-matrix button.side-item { display:flex; width:100%; text-align:start; font-weight:550; border:0; padding:8px 10px; }
       .ym-matrix .side-item b,.ym-matrix .side-item img { width:24px; height:24px; object-fit:contain; border-radius:5px; text-align:center; }
       .ym-matrix .side-item:hover { background:var(--wash); }
-      .ym-matrix .side-item[aria-pressed=true] { background:linear-gradient(100deg,var(--brand),color-mix(in srgb,var(--brand) 85%,#af935e)); color:var(--onbrand); }
+      .ym-matrix .side-item[aria-pressed=true] { background:var(--dsw-alias-button-primary-fill,var(--brand)); color:var(--onbrand); }
       .ym-matrix .quantity { margin-inline-start:auto; border-radius:20px; font-size:12px; padding:1px 8px; background:#8882; }
       .ym-matrix .side-group { margin-top:8px; border-top:1px solid var(--line); }
       .ym-matrix .side-group p { margin:10px 10px 4px; font-size:12px; color:var(--muted); }
@@ -79,6 +79,77 @@ window.__ModuleLoader__.load({
       .ym-matrix .assignment-grid input { grid-column:3; grid-row:1/3; accent-color:var(--brand); }
       .ym-matrix .assignment-grid strong,.ym-matrix .assignment-grid small { grid-column:2; }
       .ym-matrix legend { padding:0 4px; font-size:12px; color:var(--muted); }
+      .ym-matrix .desk-head { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; padding:4px 0 0; }
+      .ym-matrix .desk-head h1 { font-size:clamp(24px,3vw,34px); letter-spacing:-.045em; }
+      .ym-matrix .desk-head .tabs { margin:0; padding:3px; border:1px solid var(--line); border-radius:12px; background:color-mix(in srgb,var(--card) 88%,transparent); }
+      .ym-matrix .desk-head .tabs button { border:0; border-radius:9px; }
+      .ym-matrix .desk-head .tabs button[aria-current=page] { background:var(--ink); color:var(--paper); }
+      .ym-matrix .workspace,.ym-matrix .review-sheet { margin-top:24px; }
+      .ym-matrix .desk-intro { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin:28px 0 16px; }
+      .ym-matrix .desk-intro h2 { font-size:clamp(20px,2.5vw,28px); letter-spacing:-.035em; }
+      .ym-matrix .desk-intro p { max-width:620px; margin:6px 0 0; }
+      .ym-matrix .mode-switch { display:flex; gap:4px; padding:4px; border:1px solid var(--line); border-radius:12px; background:var(--card); box-shadow:0 2px 10px #0000000a; }
+      .ym-matrix .mode-switch button { min-width:112px; border:0; border-radius:8px; color:var(--muted); }
+      .ym-matrix .mode-switch button[aria-pressed=true] { background:var(--wash); color:var(--brand); font-weight:650; }
+      .ym-matrix .desk-layout { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr); gap:16px; align-items:start; }
+      .ym-matrix .board,.ym-matrix .assignment-panel { min-width:0; border:1px solid var(--line); border-radius:16px; background:var(--card); box-shadow:0 8px 28px #0000000a; }
+      .ym-matrix .board { margin:0; padding:18px; }
+      .ym-matrix .board-header { padding-bottom:14px; border-bottom:1px solid var(--line); }
+      .ym-matrix .board-header h2 { display:flex; align-items:baseline; gap:8px; }
+      .ym-matrix .board-header h2 small { color:var(--muted); font-size:12px; font-weight:500; }
+      .ym-matrix .assignment-panel { position:sticky; top:16px; padding:18px; }
+      .ym-matrix .assignment-panel > h2 { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+      .ym-matrix .platform-strip { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding-bottom:14px; border-bottom:1px solid var(--line); }
+      .ym-matrix .platform-strip button { min-height:44px; text-align:start; padding:6px 10px; border-radius:10px; background:var(--paper); }
+      .ym-matrix .platform-strip button:hover { background:var(--wash); }
+      .ym-matrix .platform-strip img { flex:none; width:24px; height:24px; object-fit:contain; }
+      .ym-matrix .media-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px; padding-top:16px; }
+      .ym-matrix .media-card { position:relative; display:flex; flex-direction:column; align-items:stretch; gap:8px; min-width:0; padding:0; overflow:hidden; text-align:start; border-radius:12px; background:var(--paper); }
+      .ym-matrix .media-card[aria-pressed=true] { border-color:var(--brand); box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 28%,transparent); }
+      .ym-matrix .media-card img,.ym-matrix .media-card video { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; background:var(--wash); }
+      .ym-matrix .media-card .media-caption { display:grid; gap:2px; padding:0 10px 10px; }
+      .ym-matrix .media-card .media-caption strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .ym-matrix .media-card .media-caption small { color:var(--muted); }
+      .ym-matrix .media-card > i { position:absolute; top:8px; right:8px; display:grid; width:24px; height:24px; place-items:center; border-radius:50%; background:var(--brand); color:var(--onbrand); font-style:normal; font-weight:700; opacity:0; }
+      .ym-matrix .media-card[aria-pressed=true] > i { opacity:1; }
+      .ym-matrix .empty-media { display:grid; justify-items:center; gap:8px; width:100%; min-height:230px; margin-top:16px; padding:30px; border:1px dashed color-mix(in srgb,var(--brand) 45%,var(--line)); border-radius:14px; color:var(--brand); background:var(--wash); text-align:center; }
+      .ym-matrix .empty-media { align-content:center; background:radial-gradient(circle,var(--line) 1px,transparent 1px) center/14px 14px,var(--paper); }
+      .ym-matrix .empty-media small { color:var(--muted); }
+      .ym-matrix .paper-stack { position:relative; display:block; width:72px; height:58px; }
+      .ym-matrix .paper-stack i { position:absolute; inset:8px 12px; border:1px solid color-mix(in srgb,var(--brand) 50%,transparent); border-radius:8px; background:var(--card); transform:rotate(-8deg); }
+      .ym-matrix .paper-stack i:nth-child(2) { transform:rotate(5deg); }
+      .ym-matrix .paper-stack i:nth-child(3) { display:grid; place-items:center; transform:none; font-style:normal; font-size:20px; }
+      .ym-matrix .assignment-panel fieldset { display:grid; gap:8px; margin:14px 0 0; padding:12px; border-radius:12px; background:var(--paper); }
+      .ym-matrix .assignment-panel fieldset > button { justify-self:start; padding:5px 8px; font-size:12px; }
+      .ym-matrix .account-option { display:grid; grid-template-columns:20px 28px minmax(0,1fr); align-items:center; gap:8px; min-height:44px; padding:6px 8px; border:1px solid transparent; border-radius:9px; cursor:pointer; }
+      .ym-matrix .account-option:hover { background:var(--wash); }
+      .ym-matrix .account-option:has(input:checked) { border-color:color-mix(in srgb,var(--brand) 38%,var(--line)); background:var(--wash); }
+      .ym-matrix .account-option input { accent-color:var(--brand); }
+      .ym-matrix .account-option img { width:26px; height:26px; object-fit:contain; }
+      .ym-matrix .account-option span { display:grid; min-width:0; gap:1px; overflow:hidden; }
+      .ym-matrix .account-option span small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .ym-matrix .desk-submit { display:grid; gap:8px; margin-top:18px; padding-top:14px; border-top:1px solid var(--line); }
+      .ym-matrix .desk-submit button { justify-content:center; min-height:44px; }
+      .ym-matrix .upload-sheet { margin-top:16px; }
+      .ym-matrix .upload-sheet form { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .ym-matrix .upload-sheet form label:nth-child(2),.ym-matrix .upload-sheet form label:nth-child(3) { grid-column:1/-1; }
+      .ym-matrix .upload-sheet form > div { grid-column:1/-1; display:flex; justify-content:flex-end; }
+      .ym-matrix .upload-sheet input[type=file] { padding:8px; }
+      @container (max-width:840px) {
+        .ym-matrix .desk-head,.ym-matrix .desk-intro { align-items:stretch; flex-direction:column; gap:12px; }
+        .ym-matrix .desk-head .tabs { margin-top:4px; }
+        .ym-matrix .desk-layout { grid-template-columns:minmax(0,1fr); }
+        .ym-matrix .assignment-panel { position:static; }
+      }
+      @container (max-width:520px) {
+        .ym-matrix .wrap { padding:14px; }
+        .ym-matrix .desk-head .tabs { overflow:auto; }
+        .ym-matrix .desk-head .tabs button { flex:1 0 auto; }
+        .ym-matrix .mode-switch { box-sizing:border-box; width:100%; }
+        .ym-matrix .mode-switch button { flex:1; min-width:0; }
+        .ym-matrix .upload-sheet form { grid-template-columns:1fr; }
+        .ym-matrix .upload-sheet form label:nth-child(2),.ym-matrix .upload-sheet form label:nth-child(3),.ym-matrix .upload-sheet form > div { grid-column:auto; }
+      }
       @container (max-width:710px) {
         .ym-matrix .workspace { grid-template-columns:minmax(0,1fr); gap:12px; }
         .ym-matrix .channel-side { min-height:0; }
@@ -97,6 +168,8 @@ window.__ModuleLoader__.load({
     const panel = 'yingmeng-matrix'
     const labels = {
       zh: {
+        batchLimit:'每个批次最多可提交 100 项',
+        desk:'发布工作台',single:'一键发布',batch:'批量发布',library:'待发素材',pickSingle:'选择一篇素材，可同时发往多个账号。',pickBatch:'勾选多篇素材，为每篇分别选择发布账号。',firstMedia:'添加第一份发布素材',fileHint:'上传已有图文、视频及封面',toAccounts:'目标账号',noSelection:'选择素材后，在这里分配账号。',chooseAll:'选择全部可用账号',clearAccounts:'清除选择',showLogin:'查看扫码画面',hideLogin:'收起扫码画面',targetsCount:'项待提交',nativeLogin:'请在刚打开的创作者中心登录，再回到这里确认账号。',
         title:'矩阵发布', xhs:'小红书', KWAI:'快手', douyin:'抖音', wxSph:'微信视频号', live:'正式发布',
         accounts:'账号管理',channels:'连接平台',connected:'已连接账号',connect:'登录账号',reconnect:'重新登录', emptyAccounts:'选择上方平台登录，完成后可在这里管理账号。', none:'暂无内容，请添加待发图文或视频。',
         assign:'将内容分配给账号', image:'图文', video:'视频', add:'上传发布素材', name:'标题（最多 20 个字符）', body:'正文', media:'笔记图片或一个视频（总计 48 MiB 以内）',cover:'视频封面（选填）',save:'保存内容',
@@ -107,6 +180,8 @@ window.__ModuleLoader__.load({
         HOST:'执行环境未就绪，请检查连接并刷新。', OWNER:'当前连接没有运营权限。', MEDIA:'请填写标题，选择 1–9 张图片或一个视频，封面仅用于视频。', SIZE:'素材总量超过 48 MiB。',IDENTITY:'登录账号与所选账号不一致。',DUPLICATE:'这个平台账号已经绑定，请在已有账号旁重新登录。',LOGIN:'官网尚未确认登录，请先完成扫码。',SESSION:'登录窗口已过期，请重新连接。',BUSY:'该账号正在使用，请稍后再试。',OFFICIAL:'官方验证页暂不支持在此显示。',PLAN:'未找到批次。',SELECTION:'账号或素材选择已变更，请刷新。',CONFLICT:'批次内容发生冲突，请返回重新预览。',FORMAT:'请求内容无效。', ROUTE:'插件服务不可用，请刷新。'
       },
       en: {
+        batchLimit:'A batch can include up to 100 targets',
+        desk:'Publishing desk',single:'One-click publish',batch:'Bulk publish',library:'Media library',pickSingle:'Choose one post to send to one or more accounts.',pickBatch:'Choose several posts, then select accounts for each.',firstMedia:'Add your first post',fileHint:'Upload existing images, videos and covers',toAccounts:'Target accounts',noSelection:'Select media to assign accounts here.',chooseAll:'Select all available accounts',clearAccounts:'Clear selection',showLogin:'Show sign-in preview',hideLogin:'Hide preview',targetsCount:'targets to submit',nativeLogin:'Sign in in the creator window that just opened, then return here to verify your account.',
         title:'Matrix publishing', xhs:'Xiaohongshu', KWAI:'Kuaishou', douyin:'Douyin', wxSph:'WeChat Channels', live:'Live publishing',
         accounts:'Accounts',channels:'Connect a platform',connected:'Connected accounts',connect:'Sign in',reconnect:'Sign in again',emptyAccounts:'Choose a platform above to connect your first account.',none:'Add images or a video to start.',
         assign:'Assign content to accounts',image:'Images',video:'Video',add:'Upload media',name:'Title (up to 20 characters)',body:'Post text',media:'Images or one video (48 MiB total)',cover:'Video cover (optional)',save:'Save content',
@@ -135,7 +210,11 @@ window.__ModuleLoader__.load({
       const [filter,setFilter] = React.useState('all')
       const [chooseSpace,setChooseSpace] = React.useState()
       const [createSpace,setCreateSpace] = React.useState(false)
-      const [tab,setTab] = React.useState('accounts')
+      const [tab,setTab] = React.useState('compose')
+      const [batch,setBatch] = React.useState(true)
+      const [selection,setSelection] = React.useState([])
+      const [uploading,setUploading] = React.useState(false)
+      const [showLoginView,setShowLoginView] = React.useState(false)
       const [removeId,setRemoveId] = React.useState()
       const [shot,setShot] = React.useState()
       const [busy,setBusy] = React.useState(false)
@@ -179,11 +258,27 @@ window.__ModuleLoader__.load({
         if (!mounted.current) { await request('login/cancel',{ticket:result.ticket}); return }
         ticketRef.current = result.ticket
         setChooseSpace(undefined); setShot(undefined); setTicket({platform,token:result.ticket})
-        await scan(result.ticket)
+        setShowLoginView(false)
       }
       const close = () => { ticketRef.current = undefined; setTicket(undefined); setShot(undefined) }
       const icon = platform => new URL('api/yingmeng-matrix/icons/'+data.platforms[platform].icon+'.svg',document.baseURI).href
-      const pairs = Object.entries(choices).flatMap(([m,ids]) => ids.map(a => [m,a]))
+      const selected = data?.materials.filter(m => selection.includes(m.id)) ?? []
+      const eligible = (m,a) => data.platforms[a.platform].kinds.includes(m.kind) && (a.platform==='xhs' || m.bytes<=45*1024*1024)
+      const assigned = m => data.accounts.filter(a => eligible(m,a) && choices[m.id]?.includes(a.id)).map(a => a.id)
+      const pairs = selected.flatMap(m => assigned(m).map(id => [m.id,id]))
+      function pick(id) {
+        requestId.current=undefined
+        setSelection(ids => batch ? (ids.includes(id)?ids.filter(i => i!==id):[...ids,id]) : [id])
+      }
+      function assign(id,ids) {
+        requestId.current = undefined
+        select(old => ({ ...old, [id]:ids }))
+      }
+      function mode(multi) {
+        setBatch(multi)
+        requestId.current = undefined
+        if (!multi) setSelection(ids => ids.slice(0,1))
+      }
       const preview = async () => {
         requestId.current ??= crypto.randomUUID()
         const p = await request('prepare',{id:requestId.current,pairs}); view(p.id)
@@ -205,21 +300,22 @@ window.__ModuleLoader__.load({
           h('span',null,t(p.confirmed || x.state === 'removed' ? x.state : 'pending'),x.message && h('p',null,h('small',null,x.message))),
           x.work && x.platform === 'xhs' && h('a',{href:'https://www.xiaohongshu.com/explore/'+encodeURIComponent(x.work),target:'_blank',rel:'noreferrer'},t('link')), x.work && x.platform !== 'xhs' && h('small',null,x.work)))
       }
-      const upload = h('details',null,h('summary',null,t('add')),h('form',{onSubmit:e => {
+      const upload = uploading && h('div',{className:'sheet upload-sheet'},h('div',{className:'row'},h('h2',null,t('add')),btn('stop',async () => setUploading(false))),h('form',{onSubmit:e => {
         e.preventDefault(); const form = e.currentTarget
         const payload = new FormData(form); if (!payload.get('cover')?.size) payload.delete('cover')
-        void run(async () => { await request('materials',payload); form.reset(); form.closest('details').open=false })
+        void run(async () => {const {id}=await request('materials',payload); requestId.current=undefined;setSelection(ids => batch?[...ids,id]:[id]);setUploading(false)})
       }},h('label',null,t('name'),h('input',{name:'title',required:true,maxLength:20})),
       h('label',null,t('body'),h('textarea',{name:'body',maxLength:1000,rows:3})),
       h('label',null,t('media'),h('input',{type:'file',name:'media',multiple:true,required:true,accept:'image/jpeg,image/png,image/webp,video/mp4,video/quicktime'})),
       h('label',null,t('cover'),h('input',{type:'file',name:'cover',accept:'image/jpeg,image/png,image/webp'})),
-      h('div',null,h('button',{disabled:busy},t('save')))))
+      h('div',null,h('button',{className:'primary',disabled:busy},t('save')))))
       const realAccounts = data?.accounts ?? []
       const loginBox = ticket && h('div',{className:'note',role:'region','aria-label':t(ticket.platform)},
-        h('h2',null,t(ticket.platform),' · ',t('connect')),h('p',null,t('scan')),
-        shot && h('img',{className:'login-img',src:shot,alt:t('scanImage')}),
+        h('h2',null,t(ticket.platform),' · ',t('connect')),h('p',null,t('nativeLogin')),
+        showLoginView && shot && h('img',{className:'login-img',src:shot,alt:t('scanImage')}),
         h('div',{className:'choices'},btn('bind',async () => { await request('login/bind',{ticket:ticket.token}); close() },false,true),
-          btn('refreshImage',() => scan(ticket.token)),btn('cancel',async () => { try { await request('login/cancel',{ticket:ticket.token}) } finally { close() } })))
+          btn(showLoginView?'hideLogin':'showLogin',async () => {if(!showLoginView) await scan(ticket.token);setShowLoginView(!showLoginView)}),
+          showLoginView && btn('refreshImage',() => scan(ticket.token)),btn('cancel',async () => { try { await request('login/cancel',{ticket:ticket.token}) } finally { close() } })))
       const platformKeys = Object.keys(data?.platforms ?? {})
       const counts = key => realAccounts.filter(a => a.platform === key).length
       const accountRow = a => h('div',{key:a.id,className:'account-row'},
@@ -273,27 +369,59 @@ window.__ModuleLoader__.load({
         }))
       const accountPanel = data && h('div',{className:'workspace'},side,
         h('div',{className:'channel-content'},loginBox || picker || groups))
+      function mediaCard(m) {
+        const thumb = (m.kind==='video' && m.media.find(f=>f.mime.startsWith('image/'))) || m.media[0]
+        const src = thumb && new URL('api/yingmeng-matrix/assets/'+m.id+'/'+thumb.position,document.baseURI).href
+        return h('button',{className:'media-card',key:m.id,type:'button',disabled:busy,'aria-pressed':selection.includes(m.id),onClick:() => pick(m.id)},
+          src && (thumb.mime.startsWith('video/') ? h('video',{src,preload:'metadata',muted:true}) : h('img',{src,alt:'',loading:'lazy'})),
+          h('span',{className:'media-caption'},h('strong',null,m.title),h('small',null,t(m.kind))),
+          h('i',{'aria-hidden':true},selection.includes(m.id)?'✓':''))
+      }
+      function targetsFor(m) {
+        const ids=assigned(m)
+        const allowed=data.accounts.filter(a=>eligible(m,a))
+        const all=allowed.length>0 && ids.length===allowed.length
+        return h('fieldset',{key:m.id},h('legend',null,m.title),
+          allowed.length>0 && h('button',{type:'button',disabled:busy,onClick:()=>assign(m.id,all?[]:allowed.map(a=>a.id))},t(all?'clearAccounts':'chooseAll')),
+          data.accounts.map(a=>h('label',{className:'account-option',key:a.id},
+            h('input',{type:'checkbox',disabled:busy || !eligible(m,a),checked:ids.includes(a.id),onChange:e=>assign(m.id,e.target.checked?[...ids,a.id]:ids.filter(i=>i!==a.id))}),
+            h('img',{src:icon(a.platform),alt:''}),h('span',null,a.name,h('small',null,t(a.platform),' · ',a.uid,' · ',t(a.status),
+              !eligible(m,a) && ' · '+t(data.platforms[a.platform].kinds.includes(m.kind)?'sizeHint':'KIND'))))))
+      }
+      const mediaBoard = data && h('div',{className:'desk-layout'},
+        h('section',{className:'board'},
+          h('div',{className:'row board-header'},h('h2',null,t('library'),' ',h('small',null,data.materials.length)),
+            h('button',{type:'button',className:'outline',onClick:() => setUploading(true)},'＋ ',t('add'))),
+          upload,
+          data.materials.length ? h('div',{className:'media-grid'},data.materials.map(mediaCard)) : !uploading &&
+            h('button',{type:'button',className:'empty-media',onClick:() => setUploading(true)},
+              h('span',{className:'paper-stack','aria-hidden':true},h('i'),h('i'),h('i',null,'＋')),
+              h('strong',null,t('firstMedia')),h('small',null,t('fileHint')))),
+        h('aside',{className:'assignment-panel'},h('h2',null,t('toAccounts')),
+          h('div',{className:'platform-strip'},platformKeys.map(key =>
+            h('button',{type:'button',key,disabled:busy,'aria-label':t(key)+' · '+t(counts(key)?'accounts':'connect'),
+              onClick:()=>{setTab('accounts');setFilter(key);choosePlatform(key)}},h('img',{src:icon(key),alt:''}),t(key)))),
+          !selected.length && h('p',{className:'secondary'},t('noSelection')),
+          !data.accounts.length && btn('connectNew',async () => {setTab('accounts');setChooseSpace('default')}),
+          selected.map(targetsFor),
+          h('div',{className:'desk-submit'},h('small',{'aria-live':'polite'},pairs.length,' ',t('targetsCount'),pairs.length>100 && ' · '+t('batchLimit')),
+            btn('preview',preview,!selected.length || selected.some(m=>!assigned(m).length) || pairs.length>100,true))))
       return h('main',{className:'ym-matrix'},h('div',{className:'wrap'},
-        h('header',{className:'row'},h('h1',null,t('title'))),
-        h('nav',{className:'tabs','aria-label':t('title')},['accounts','compose','history'].map(key =>
+        h('header',{className:'desk-head'},h('h1',null,t('title')),
+        h('nav',{className:'tabs','aria-label':t('title')},['compose','accounts','history'].map(key =>
           h('button',{key,type:'button','aria-current':tab===key?'page':undefined,disabled:busy || (!!ticket && key!=='accounts'),
-            onClick:() => {setError(undefined);setTab(key);if(key!=='compose') view(undefined)}},t(key)))),
+            onClick:() => {setError(undefined);setTab(key);if(key!=='compose') view(undefined)}},t(key==='compose'?'desk':key))))),
         error && h('div',{role:'alert',className:'notice'},t(error),' ',btn('refresh',() => Promise.resolve())),
         busy && h('small',{role:'status'},t('busy')),
         !data ? h('p',{role:'status'},t('loading')) : h(React.Fragment,null,
         tab === 'accounts' && accountPanel,
-        tab === 'compose' && (plan ? h('section',null,h('h2',null,t('review')),targets(plan),h('div',{className:'choices action'},
+        tab === 'compose' && (plan ? h('section',{className:'sheet review-sheet'},h('h2',null,t(plan.confirmed?'history':'review')),targets(plan),h('div',{className:'choices action'},
           btn('change',async () => view(undefined)),
-          !plan.confirmed && btn('confirm',async () => { await request('confirm',{id:plan.id}); select({}); requestId.current=undefined },false,true))) :
-        h('section',{className:'sheet'},h('h2',null,t('assign')),h('p',{className:'secondary'},t('importHint')),upload,
-          !data.materials.length && h('p',null,t('none')),
-          data.materials.map(m => h('fieldset',{key:m.id},h('legend',null,t(m.kind),' · ',t('picked'),' ',(choices[m.id] || []).length),h('strong',null,m.title),h('p',null,m.body),
-            h('div',{className:'assignment-grid'},data.accounts.map(a => h('label',{className:'choice',key:a.id},
-              h('input',{type:'checkbox',checked:(choices[m.id] || []).includes(a.id),disabled:busy || !data.platforms[a.platform].kinds.includes(m.kind) || (a.platform!=='xhs' && m.bytes>45*1024*1024),onChange:e => {
-                const checked=e.target.checked; requestId.current=undefined
-                select(s => ({...s,[m.id]:checked ? [...(s[m.id]||[]),a.id] : (s[m.id]||[]).filter(id => id!==a.id)}))
-              }}),h('img',{alt:'',src:icon(a.platform)}),h('strong',null,a.name),h('small',null,t(a.platform),' · '+a.uid,!data.platforms[a.platform].kinds.includes(m.kind) ? ' · '+t('videoOnly') : '',a.platform!=='xhs' && m.bytes>45*1024*1024 ? ' · '+t('sizeHint') : '')))))),
-          h('div',{className:'row'},h('span',null,t('count'),' · ',pairs.length),btn('preview',preview,!pairs.length,true)))),
+          !plan.confirmed && btn('confirm',async () => { await request('confirm',{id:plan.id}); select({});setSelection([]);requestId.current=undefined },false,true))) :
+          h(React.Fragment,null,h('div',{className:'desk-intro'},h('div',null,h('h2',null,t(batch?'batch':'single')),
+            h('p',{className:'secondary'},t(batch?'pickBatch':'pickSingle'))),
+            h('div',{className:'mode-switch'},[false,true].map(value=>h('button',{key:String(value),type:'button',disabled:busy,'aria-pressed':value===batch,onClick:()=>mode(value)},t(value?'batch':'single'))))),
+            mediaBoard)),
         tab === 'history' && h('section',{className:'sheet'},h('h2',null,t('history')),!data.plans.length && h('p',{className:'secondary'},t('emptyHistoryNew')),
           data.plans.map(p => h('div',{className:'result',key:p.id},h('span',null,t('historyPlan'),' ',p.id.slice(0,8),' · ',p.targets.length,' ',t('batches')),
             !p.confirmed && h('small',null,t('pending')),btn('reviewPlan',async () => { view(p.id);setTab('compose') })))))))
