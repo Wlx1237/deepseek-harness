@@ -1,0 +1,9 @@
+{
+  "name": "@yingmeng/media-library",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./library.js",
+    "./http": "./http.js"
+  }
+}

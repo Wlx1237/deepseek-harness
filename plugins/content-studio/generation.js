@@ -80,7 +80,7 @@ export function generationQueue(db, provider, save, signal, limit) {
     }
     for (const url of urls) await append(url,'media',video ? 'video':'image')
     if (video && result.coverUrl) await append(result.coverUrl,'cover','image')
-    await save(form, row.id)
+    await save(form,row.id,row.mode)
   }
   async function refresh() {
     const owner = provider.identity()

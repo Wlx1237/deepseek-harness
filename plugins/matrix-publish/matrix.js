@@ -1,28 +1,13 @@
 import { randomUUID } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { DatabaseSync } from 'node:sqlite'
+import { openLibrary,uploadLimit } from '@yingmeng/media-library'
 import { platforms, requirePlatform } from './platforms.js'
-import { contentProvider } from './content-service.js'
-import { generationQueue } from './generation.js'
-
-export const uploadLimit = 48 * 1024 * 1024
+export { uploadLimit }
 const uuid = /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i
-const types = new Map([['image/jpeg', 'jpg'], ['image/png', 'png'], ['image/webp', 'webp'], ['video/mp4', 'mp4'], ['video/quicktime', 'mov']])
-
-/** A profile owns one durable queue. An exclusive SQLite lock prevents a second Host from recovering live tasks. */
-export function createMatrix(directory, submit, provider) {
-  mkdirSync(directory, { recursive: true, mode: 0o700 })
-  if (!provider) {
-    const settings = join(directory,'model-source.json')
-    const agentFile = existsSync(settings) && JSON.parse(readFileSync(settings,'utf8')).agentEnvFile
-    provider = contentProvider({...process.env,YM_AGENT_ENV_FILE:process.env.YM_AGENT_ENV_FILE || agentFile})
-  }
-  const lock = new DatabaseSync(join(directory, 'host.lock.sqlite'))
-  let db
+/** The publishing worker owns recovery for account targets in this profile. */
+export function createMatrix(directory, submit) {
+  const library=openLibrary(directory,'host.lock.sqlite')
+  const {db,transaction,materials}=library
   try {
-    lock.exec('BEGIN EXCLUSIVE')
-    db = new DatabaseSync(join(directory, 'matrix.sqlite'))
     // Rebuild the original UID-only table before enabling foreign keys on this connection.
     const columns = db.prepare('PRAGMA table_info(account)').all()
     db.exec('PRAGMA foreign_keys=OFF; BEGIN IMMEDIATE')
@@ -43,8 +28,6 @@ export function createMatrix(directory, submit, provider) {
       PRAGMA foreign_keys=ON;
       CREATE TABLE IF NOT EXISTS space(id TEXT PRIMARY KEY, name TEXT NOT NULL UNIQUE);
       INSERT OR IGNORE INTO space VALUES ('default','');
-      CREATE TABLE IF NOT EXISTS material(id TEXT PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL, kind TEXT NOT NULL);
-      CREATE TABLE IF NOT EXISTS asset(material TEXT REFERENCES material(id), position INTEGER, mime TEXT, name TEXT, bytes BLOB, PRIMARY KEY(material,position));
       CREATE TABLE IF NOT EXISTS plan(id TEXT PRIMARY KEY, confirmed INTEGER NOT NULL DEFAULT 0);
       CREATE TABLE IF NOT EXISTS target(plan TEXT REFERENCES plan(id), material TEXT REFERENCES material(id), account TEXT REFERENCES account(id),
         state TEXT NOT NULL, work TEXT, PRIMARY KEY(plan, material, account));
@@ -53,7 +36,6 @@ export function createMatrix(directory, submit, provider) {
     if (!db.prepare('PRAGMA table_info(account)').all().some(c => c.name === 'space')) {
       db.exec("ALTER TABLE account ADD COLUMN space TEXT NOT NULL DEFAULT 'default'")
     }
-    if (!db.prepare('PRAGMA table_info(material)').all().some(field=>field.name==='created')) db.exec('ALTER TABLE material ADD COLUMN created INTEGER')
     if (!db.prepare('PRAGMA table_info(plan)').all().some(field=>field.name==='created')) db.exec('ALTER TABLE plan ADD COLUMN created INTEGER')
     const accountFields = db.prepare('PRAGMA table_info(account)').all().map(c => c.name)
     if (!accountFields.includes('avatar')) db.exec('ALTER TABLE account ADD COLUMN avatar TEXT')
@@ -66,10 +48,6 @@ export function createMatrix(directory, submit, provider) {
     }
     db.exec(`CREATE TABLE IF NOT EXISTS plan_copy(plan TEXT REFERENCES plan(id),material TEXT REFERENCES material(id),
       title TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(plan,material))`)
-    if (!db.prepare('PRAGMA table_info(material)').all().some(c=>c.name==='cover_position')) {
-      db.exec(`BEGIN; ALTER TABLE material ADD COLUMN cover_position INTEGER;
-        UPDATE material SET cover_position=(SELECT min(position) FROM asset WHERE asset.material=material.id AND mime LIKE 'image/%') WHERE kind='video'; COMMIT`)
-    }
     if (!db.prepare('PRAGMA table_info(plan_copy)').all().some(c=>c.name==='cover_position')) {
       db.exec(`BEGIN; ALTER TABLE plan_copy ADD COLUMN cover_position INTEGER;
         UPDATE plan_copy SET cover_position=(SELECT cover_position FROM material WHERE id=plan_copy.material); COMMIT`)
@@ -77,34 +55,19 @@ export function createMatrix(directory, submit, provider) {
     db.exec(`INSERT OR IGNORE INTO plan_copy(plan,material,title,body,cover_position)
       SELECT DISTINCT t.plan,m.id,m.title,m.body,m.cover_position FROM target t JOIN material m ON m.id=t.material`)
   } catch (error) {
-    db?.close()
-    lock.close()
+    library.close()
     throw error
   }
   const lifetime = new AbortController()
   let running
   const accounts = () => db.prepare('SELECT id,uid,name,platform,status,space,avatar,fans FROM account WHERE active=1 ORDER BY rowid').all()
   const spaces = () => db.prepare('SELECT * FROM space ORDER BY rowid').all()
-  const materials = () => {
-    const rows = db.prepare('SELECT id,title,body,kind,created,cover_position AS coverPosition FROM material ORDER BY rowid DESC').all()
-    const assets = db.prepare('SELECT position,mime,length(bytes) AS size FROM asset WHERE material=? AND (?=\'image\' OR position=0 OR position=?) ORDER BY position')
-    return rows.map(row=>{
-      const media=assets.all(row.id,row.kind,row.coverPosition)
-      return {...row,media,bytes:media.reduce((sum,item)=>sum+item.size,0)}
-    })
-  }
   function detail(id) {
     const plan = db.prepare('SELECT id,confirmed,created FROM plan WHERE id=?').get(id)
     if (!plan) throw new RangeError('PLAN')
     return { ...plan, targets: db.prepare(`SELECT m.id AS material,c.title,c.body,m.kind,c.cover_position AS coverPosition,a.id AS account,a.platform,a.name,a.uid,t.state,t.work,t.message,t.attempt FROM target t
       JOIN plan_copy c ON c.plan=t.plan AND c.material=t.material
       JOIN account a ON a.id=t.account JOIN material m ON m.id=t.material WHERE t.plan=? ORDER BY t.rowid`).all(id) }
-  }
-  function transaction(fn) {
-    if (db.isTransaction) return fn()
-    db.exec('BEGIN IMMEDIATE')
-    try { const result = fn(); db.exec('COMMIT'); return result }
-    catch (error) { db.exec('ROLLBACK'); throw error }
   }
   async function drain() {
     while (!lifetime.signal.aborted) {
@@ -167,36 +130,8 @@ export function createMatrix(directory, submit, provider) {
     })
     return detail(id)
   }
-  const generations = generationQueue(db, provider, (form, job) => service.addMaterial(form, job), lifetime.signal, uploadLimit)
-  db.exec('CREATE TABLE IF NOT EXISTS studio_chat(id TEXT PRIMARY KEY, thread TEXT NOT NULL, question TEXT NOT NULL, answer TEXT NOT NULL)')
-  if (!db.prepare('PRAGMA table_info(studio_chat)').all().some(c=>c.name==='created')) db.exec('ALTER TABLE studio_chat ADD COLUMN created INTEGER')
-  const chatRows = () => db.prepare('SELECT * FROM studio_chat ORDER BY rowid DESC LIMIT 40').all().reverse()
-  const replying = new Set()
   const service = {
-    generations,
-    models: () => provider.models(lifetime.signal),
-    connectContent: key => provider.connect(key,lifetime.signal),
-    async chat({id,thread,question}) {
-      if (!uuid.test(id) || !uuid.test(thread) || typeof question!=='string' || !question.trim() || question.length>2000) throw new RangeError('AI_INPUT')
-      const existing=db.prepare('SELECT * FROM studio_chat WHERE id=?').get(id)
-      if (existing) {
-        if (existing.thread!==thread || existing.question!==question) throw new RangeError('CONFLICT')
-        return {answer:existing.answer}
-      }
-      if (!provider.chat) throw new RangeError('AI_CHAT_CONFIG')
-      if (replying.has(thread)) throw new RangeError('BUSY')
-      const created=Date.now()
-      replying.add(thread)
-      try {
-        const previous=db.prepare('SELECT question,answer FROM studio_chat WHERE thread=? ORDER BY rowid DESC LIMIT 8').all(thread).reverse()
-        const messages=previous.flatMap(row=>[{role:'user',content:row.question},{role:'assistant',content:row.answer}])
-        const answer=await provider.chat([...messages,{role:'user',content:question}],lifetime.signal)
-        lifetime.signal.throwIfAborted()
-        db.prepare('INSERT INTO studio_chat(id,thread,question,answer,created) VALUES(?,?,?,?,?)').run(id,thread,question,answer,created)
-        return {answer}
-      } finally { replying.delete(thread) }
-    },
-    state: () => ({ platforms, content:provider.info(), chats:chatRows(), tasks:generations.list(), spaces:spaces(), accounts: accounts(), materials: materials(), plans: db.prepare('SELECT id FROM plan ORDER BY rowid DESC').all().map(p => detail(p.id)) }),
+    state: () => ({platforms,spaces:spaces(),accounts:accounts(),materials:materials(),plans:db.prepare('SELECT id FROM plan ORDER BY rowid DESC').all().map(p=>detail(p.id))}),
     createSpace(name) {
       if (typeof name !== 'string' || !name.trim() || name.trim().length > 48) throw new RangeError('SPACE')
       if (db.prepare('SELECT id FROM space WHERE name=?').get(name.trim())) throw new RangeError('SPACE')
@@ -208,7 +143,7 @@ export function createMatrix(directory, submit, provider) {
       if (typeof id !== 'string' || !db.prepare('SELECT id FROM space WHERE id=?').get(id)) throw new RangeError('SPACE')
       return id
     },
-    asset: (id, index) => db.prepare('SELECT mime,bytes FROM asset WHERE material=? AND position=?').get(id, index),
+    asset: library.asset,
     account: id => db.prepare('SELECT * FROM account WHERE id=? AND active=1').get(id),
     saveAccount(platform, id, uid, name, space='default', profile={}) {
       requirePlatform(platform)
@@ -236,27 +171,7 @@ export function createMatrix(directory, submit, provider) {
         db.prepare("UPDATE target SET state='removed' WHERE account=? AND state IN ('waiting','login','unsent')").run(id)
       })
     },
-    async addMaterial(form, job) {
-      const title = form.get('title')?.trim?.()
-      const body = form.get('body')?.trim?.()
-      const files = form.getAll('media')
-      const cover = form.get('cover')
-      const video = files.length === 1 && files[0].type?.startsWith('video/')
-      if (!title || title.length > 20 || typeof body !== 'string' || body.length > 1000 || !files.length || files.length > 9 ||
-        files.some(f => !types.has(f.type) || !f.size || (!video && !f.type.startsWith('image/'))) ||
-        (cover && (!video || !types.has(cover.type) || !cover.type.startsWith('image/') || !cover.size))) throw new RangeError('MEDIA')
-      const all = cover ? [...files, cover] : files
-      if (all.reduce((size,f) => size + f.size, 0) > uploadLimit) throw new RangeError('SIZE')
-      const bytes = await Promise.all(all.map(f => f.arrayBuffer()))
-      const id = randomUUID()
-      transaction(() => {
-        db.prepare('INSERT INTO material(id,title,body,kind,cover_position,created) VALUES (?,?,?,?,?,?)').run(id,title,body,video ? 'video' : 'image',cover?1:null,Date.now())
-        const put = db.prepare('INSERT INTO asset VALUES (?,?,?,?,?)')
-        all.forEach((f,i) => put.run(id,i,f.type,'media-' + i + '.' + types.get(f.type),new Uint8Array(bytes[i])))
-        if (job && !db.prepare("UPDATE generation SET material=?,status='ready',issue=NULL WHERE id=? AND status='generating' AND material IS NULL").run(id,job).changes) throw new RangeError('CONFLICT')
-      })
-      return id
-    },
+    addMaterial: library.addMaterial,
     catalog: () => ({accounts:accounts(),materials:materials()}),
     prepare,
     detail,
@@ -322,8 +237,8 @@ export function createMatrix(directory, submit, provider) {
       if (!changed) throw new RangeError('CONFLICT')
       return kick()
     },
-    start: () => Promise.all([kick(),generations.start()]),
-    async close() { lifetime.abort(); try { await Promise.allSettled([running,generations.close()]) } finally { db.close(); lock.close() } },
+    start: kick,
+    async close() { lifetime.abort(); try { await Promise.allSettled([running]) } finally { library.close() } },
   }
   return service
 }

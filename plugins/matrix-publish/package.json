@@ -21,6 +21,7 @@
     }
   },
   "dependencies": {
-    "playwright": "1.61.1"
+    "playwright": "1.61.1",
+    "@yingmeng/media-library": "workspace:*"
   }
 }

@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { setImmediate } from 'node:timers/promises'
 import { contentProvider } from './content-service.js'
-import { createMatrix } from './matrix.js'
+import { createStudio } from './studio.js'
 
 test('Yingmeng chat remembers prior turns and uses its own image, caption and video models',async t=>{
   const root=await mkdtemp(join(tmpdir(),'ym-models-'))
@@ -39,7 +39,7 @@ test('Yingmeng chat remembers prior turns and uses its own image, caption and vi
     assert.equal(path,'/api/v1/tasks/provider-id')
     return Response.json({output:{task_status:'SUCCEEDED',video_url:'https://output.oss-cn-beijing.aliyuncs.com/file.mp4'}})
   })
-  let db=createMatrix(root,async()=>{},provider)
+  let db=createStudio(root,provider)
   t.after(async()=>{await db.close();await rm(root,{recursive:true,force:true,maxRetries:3})})
   const thread=randomUUID()
   const first={thread,id:randomUUID(),question:'写一版竹林文案'}
@@ -53,7 +53,7 @@ test('Yingmeng chat remembers prior turns and uses its own image, caption and vi
   }
   await setImmediate()
   await db.close()
-  db=createMatrix(root,async()=>{},provider)
+  db=createStudio(root,provider)
   await db.generations.sync()
   assert.equal(db.state().chats.length,2)
   assert.equal(db.state().materials.length,4)

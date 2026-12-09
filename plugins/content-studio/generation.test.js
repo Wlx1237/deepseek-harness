@@ -7,7 +7,8 @@ import { tmpdir } from 'node:os'
 import { setImmediate } from 'node:timers/promises'
 import { DatabaseSync } from 'node:sqlite'
 import { contentProvider, draftRequest } from './content-service.js'
-import { createMatrix } from './matrix.js'
+import { createMatrix } from '../matrix-publish/matrix.js'
+import { createStudio } from './studio.js'
 
 const env = { YM_CONTENT_API_URL:'https://studio.example/api', YM_CONTENT_API_KEY:'fixture' }
 const controller = new AbortController()
@@ -42,7 +43,7 @@ test('four editor modes import original draft responses exactly once and enter t
       ...(args.imageModel ? {imageUrls:['/files/p.png']} : {videoUrl:'/files/f.mp4',coverUrl:'/files/p.png'}),
     }})
   })
-  let service = createMatrix(root,async target=>{sent.push(target.id);return {success:true,workId:'receipt'}},provider)
+  let service = createStudio(root,provider)
   t.after(async()=>{await service.close();await rm(root,{recursive:true,force:true,maxRetries:3})})
   const thread=randomUUID()
   for (const mode of ['imageDraft','imageOnly','videoDraft','videoOnly']) {
@@ -55,7 +56,7 @@ test('four editor modes import original draft responses exactly once and enter t
   await setImmediate()
   assert.equal(remote.size,4)
   await service.close()
-  service = createMatrix(root,async target=>{sent.push(target.id);return {success:true,workId:'receipt'}},provider)
+  service = createStudio(root,provider)
   await Promise.all([service.generations.sync(),service.generations.sync()])
   await service.generations.sync()
   const {materials,tasks}=service.state()
@@ -69,11 +70,15 @@ test('four editor modes import original draft responses exactly once and enter t
     assert.equal(post.body,job.mode.endsWith('Draft')?'正文\n#竹林':'')
     assert.equal(post.media.length,job.mode.startsWith('image')?1:2)
   }
+  const publisher=createMatrix(root,async target=>{sent.push(target.id);return {success:true,workId:'receipt'}})
+  assert.equal(publisher.state().materials.length,4)
+  assert.ok(publisher.state().materials.every(m=>m.sourceMode && publisher.asset(m.id,0)))
   const account=randomUUID()
-  service.saveAccount('xhs',account,'fixture','运营账号')
-  const plan=service.prepare(randomUUID(),[[materials[0].id,account]])
+  publisher.saveAccount('xhs',account,'fixture','运营账号')
+  const plan=publisher.prepare(randomUUID(),[[materials[0].id,account]])
   assert.deepEqual(sent,[])
-  await service.confirm(plan.id)
+  await publisher.confirm(plan.id)
+  await publisher.close()
   assert.deepEqual(sent,[account])
 })
 
@@ -86,7 +91,7 @@ test('uncertain receipts never recreate a task and failed downloads retry the or
     if (new URL(url).pathname==='/image') return new Response(Buffer.from('ffd8ff','hex'),{headers:{'content-type':'image/jpeg'}})
     return json({id:remote,status:'success',response:{imageUrls:[allow?'/image':'https://unrelated.example/image']}})
   })
-  let db=createMatrix(root,async()=>{},provider)
+  let db=createStudio(root,provider)
   t.after(async()=>{await db.close();await rm(root,{recursive:true,force:true,maxRetries:3})})
   const uncertain=sample('imageDraft')
   db.generations.create(uncertain)
@@ -107,7 +112,7 @@ test('uncertain receipts never recreate a task and failed downloads retry the or
   const raw=new DatabaseSync(join(root,'matrix.sqlite'))
   raw.prepare("UPDATE generation SET status='submitting' WHERE id=?").run(uncertain.id)
   raw.close()
-  db=createMatrix(root,async()=>{},provider)
+  db=createStudio(root,provider)
   db.generations.create(uncertain)
   await db.generations.sync()
   assert.equal(db.state().tasks.find(j=>j.id===uncertain.id).status,'uncertain')
@@ -127,4 +132,24 @@ test('public catalog supports both video schemas, while service authentication a
   await assert.rejects(provider.create(draftRequest(sample('videoDraft')),controller.signal),/AI_KEY/)
   await assert.rejects(provider.file('https://outside.example/file',100,controller.signal),/AI_ORIGIN/)
   assert.throws(()=>draftRequest({...sample('imageDraft'),imageCount:10}),/AI_INPUT/)
+})
+
+test('publishing alone migrates existing drafts and local media without loading content generation',async t=>{
+  const root=await mkdtemp(join(tmpdir(),'matrix-shared-upgrade-'))
+  t.after(()=>rm(root,{recursive:true,force:true,maxRetries:3}))
+  const draft=randomUUID(),local=randomUUID()
+  const legacy=new DatabaseSync(join(root,'matrix.sqlite'))
+  legacy.exec(`CREATE TABLE material(id TEXT PRIMARY KEY,title TEXT NOT NULL,body TEXT NOT NULL,kind TEXT NOT NULL);
+    CREATE TABLE generation(id TEXT PRIMARY KEY,mode TEXT,material TEXT);`)
+  const put=legacy.prepare("INSERT INTO material VALUES(?,?,'发布文案','image')")
+  put.run(draft,'同名作品');put.run(local,'同名作品')
+  legacy.prepare("INSERT INTO generation VALUES(?,'imageDraft',?)").run(randomUUID(),draft)
+  legacy.close()
+  const publisher=createMatrix(root,async()=>{})
+  try {
+    const items=publisher.state().materials
+    assert.equal(items.length,2)
+    assert.equal(items.find(m=>m.id===draft).sourceMode,'imageDraft')
+    assert.equal(items.find(m=>m.id===local).sourceMode,null)
+  } finally { await publisher.close() }
 })

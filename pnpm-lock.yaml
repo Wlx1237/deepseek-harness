@@ -20562,11 +20562,22 @@ importers:
         specifier: workspace:*
         version: link:../../typert/protocol
 
+  plugins/content-studio:
+    dependencies:
+      '@yingmeng/media-library':
+        specifier: workspace:*
+        version: link:../media-library
+
   plugins/matrix-publish:
     dependencies:
+      '@yingmeng/media-library':
+        specifier: workspace:*
+        version: link:../media-library
       playwright:
         specifier: 1.61.1
         version: 1.61.1
+
+  plugins/media-library: {}
 
   python/sdk-runtime:
     dependencies:
