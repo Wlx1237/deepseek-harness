@@ -13,12 +13,15 @@ export function generationQueue(db, provider, save, signal, limit) {
   const columns = db.prepare('PRAGMA table_info(generation)').all().map(column=>column.name)
   if (!columns.includes('thread')) db.exec('ALTER TABLE generation ADD COLUMN thread TEXT')
   if (!columns.includes('provider_result')) db.exec('ALTER TABLE generation ADD COLUMN provider_result TEXT')
+  if (!columns.includes('phase')) db.exec('ALTER TABLE generation ADD COLUMN phase TEXT')
   let poll
   let timer
   const status = db.prepare('UPDATE generation SET status=?,issue=? WHERE id=?')
   function list() {
     const owner = provider.identity() || ''
-    return db.prepare(`SELECT id,thread,mode,prompt,created,status,material,remote,
+    return db.prepare(`SELECT id,thread,mode,prompt,created,status,material,remote,phase,
+      substr(json_extract(provider_result,'$.title'),1,120) AS copyTitle,
+      substr(json_extract(provider_result,'$.description'),1,1000) AS copyBody,
       CASE WHEN owner<>? AND status IN ('generating','importFailed') THEN 'AI_RECONNECT' ELSE issue END AS issue
       FROM generation ORDER BY rowid DESC`).all(owner)
   }
@@ -44,7 +47,11 @@ export function generationQueue(db, provider, save, signal, limit) {
   }
   async function submit(id, request) {
     try {
-      const reply = await provider.create(request, signal)
+      const report = (phase,copy) => {
+        db.prepare("UPDATE generation SET phase=?,provider_result=? WHERE id=? AND status='submitting'")
+          .run(phase,copy ? JSON.stringify({title:copy.title,description:copy.description}) : null,id)
+      }
+      const reply = await provider.create(request, signal, report)
       const remote = typeof reply==='string' ? reply : reply.remote || id
       db.prepare("UPDATE generation SET remote=?,provider_result=?,status='generating' WHERE id=?").run(remote,reply.result ? JSON.stringify(reply.result) : null,id)
     } catch (error) {
@@ -86,7 +93,10 @@ export function generationQueue(db, provider, save, signal, limit) {
         if (task?.id !== row.remote) throw new RangeError('AI_SERVICE')
         if (task.status === 'failed') status.run('failed','AI_GENERATION',row.id)
         else if (task.status === 'success') {
-          try { await importMedia(row,task.response) }
+          try {
+            db.prepare("UPDATE generation SET phase='importing' WHERE id=?").run(row.id)
+            await importMedia(row,task.response)
+          }
           catch (e) {
             if (!signal.aborted) status.run('importFailed',['SIZE','AI_ORIGIN'].includes(e.message) ? e.message:'AI_MEDIA',row.id)
           }

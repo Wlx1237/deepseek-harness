@@ -48,7 +48,7 @@ export function yingmengProvider(env, fetcher) {
         videoModels:[{name:videoModel,aspectRatios:['9:16','16:9'],resolutions:['720P'],durations,defaults:{duration:8,aspectRatio:'9:16',resolution:'720P'}}]}
     },
     chat: (messages,signal)=>chat([{role:'system',content:'你是影萌内容工作台的创作搭档。根据多轮上下文，用用户的语言协作构思或修改图文与视频方案，给出可直接用于生成的具体画面描述。只提供创作内容，媒体生成与发布由运营确认。'},...messages],signal),
-    async create({args},signal) {
+    async create({args},signal,report) {
       const candidate=key
       const image = Boolean(args.imageModel)
       const ratio=args.aspectRatio || (image?'1:1':'9:16')
@@ -56,11 +56,13 @@ export function yingmengProvider(env, fetcher) {
         (args.model!==videoModel || !['9:16','16:9'].includes(ratio) || !durations.includes(args.duration || 8) || (args.resolution && args.resolution!=='720P'))) throw new RangeError('AI_REJECTED')
       let copy = {}
       if (args.draftType==='draft') {
+        report?.('caption')
         const raw = await chat([{role:'system',content:'根据创作要求返回 JSON 对象。title 为不超过20个字符的标题，description 为不超过900个字符的正文，topics 为短话题字符串数组。'}, {role:'user',content:args.prompt+'\n'+(args.captionPrompt || '')}],signal,true,candidate)
         const parsed = JSON.parse(raw)
         if (typeof parsed.title!=='string' || typeof parsed.description!=='string') throw new RangeError('AI_REJECTED')
         copy={title:parsed.title,description:parsed.description,topics:Array.isArray(parsed.topics)?parsed.topics:[]}
       }
+      report?.('media',copy)
       if (!image) {
         const submitted=await api('/api/v1/services/aigc/video-generation/video-synthesis',{model:videoModel,input:{prompt:args.prompt},
           parameters:{duration:args.duration || 8,size:ratio==='16:9'?'1280*720':'720*1280'}},signal,{asyncTask:true,candidate})

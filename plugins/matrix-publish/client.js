@@ -594,6 +594,34 @@ window.__ModuleLoader__.load({
       .ym-matrix .canvas-layout .content-library footer { position:absolute; z-index:3; width:auto; top:60px; bottom:auto; left:16px; margin:0; }
       .ym-matrix .canvas-layout .desk-body>.notice { position:absolute; top:60px; inset-inline-end:12px; z-index:4; }
       .ym-matrix .canvas-layout .desk-body>small[role=status] { position:absolute; top:64px; right:16px; z-index:3; color:var(--ink); }
+      .ym-matrix .studio-canvas { container-type:size; }
+      .ym-matrix .canvas-view { position:absolute; inset-inline-start:16px; top:58px; }
+      .ym-matrix .flow-layout .canvas-view { top:14px; }
+      .ym-matrix .flow-layout :is(.content-library>.library-tools,.content-library>.collection-tools,.content-library>footer,.board-header>.import-media) { display:none; }
+      .ym-matrix .creation-flow { --link:24px; position:absolute; width:min(820px,calc(100cqw - 48px)); margin:0; padding:0; transform:translate(-50%,-50%); display:flex; align-items:center; justify-content:center; gap:var(--link); list-style:none; }
+      .ym-matrix .flow-node { flex:1; position:relative; min-width:0; max-width:272px; padding:14px; border-radius:14px; border:1px solid var(--line); background:var(--card); box-shadow:0 6px 18px var(--canvas-card-shadow); }
+      .ym-matrix .flow-node+.flow-node::before { content:''; position:absolute; right:100%; top:50%; width:var(--link); height:2px; background:var(--brand); }
+      @media(prefers-reduced-motion:no-preference) {
+        .ym-matrix .flow-node,.ym-matrix .flow-result { animation:ym-card-arrive .22s ease-out; }
+      }
+      .ym-matrix .flow-node[data-active=true] { border-color:var(--brand); }
+      .ym-matrix .flow-node-head,.ym-matrix .flow-status { display:flex; align-items:center; gap:7px; }
+      .ym-matrix .flow-node-head { margin-bottom:8px; color:var(--brand); }
+      .ym-matrix .flow-node-head h3 { font-size:13px; font-weight:600; }
+      .ym-matrix .flow-text { user-select:text; cursor:text; max-height:min(26cqh,170px); overflow:auto; overscroll-behavior:contain; white-space:pre-wrap; word-break:break-word; }
+      .ym-matrix .flow-text strong { display:block; margin-bottom:4px; }
+      .ym-matrix .flow-node .flow-result { display:grid; width:100%; gap:5px; margin-top:8px; padding:6px; text-align:start; justify-content:stretch; }
+      .ym-matrix .flow-result .cover { height:min(18cqh,130px); border-radius:5px; }
+      .ym-matrix .flow-result .cover :is(img,video) { position:absolute; inset:0; object-fit:contain; }
+      .ym-matrix .flow-result small,.ym-matrix .generation-receipt button.flow-link { color:var(--brand); }
+      .ym-matrix .generation-receipt button.flow-link { justify-self:start; min-height:27px; padding:2px 6px; }
+      @container(max-width:620px) {
+        .ym-matrix .creation-flow { --link:14px; width:min(360px,calc(100cqw - 32px)); flex-direction:column; align-items:stretch; }
+        .ym-matrix .flow-node { max-width:none; padding:9px 12px; }
+        .ym-matrix .flow-node+.flow-node::before { top:auto; bottom:100%; right:50%; height:var(--link); width:2px; }
+        .ym-matrix .flow-text { max-height:min(12cqh,86px); }
+        .ym-matrix .flow-result .cover { height:min(13cqh,90px); }
+      }
       @container(max-width:600px) {
         .ym-matrix .canvas-layout .library-tools { bottom:62px; }
         .ym-matrix .canvas-layout .collection-tools input { width:134px; }
@@ -622,6 +650,7 @@ window.__ModuleLoader__.load({
         generationOptions:'生成设置',selection:'已选素材',accountId:'账号 ID',detailsTitle:'发布详情',backHistory:'返回批次记录',workId:'作品编号',
         manualCheck:'打开这个账号的创作者中心，在作品列表中核对标题。当前记录没有发布回执。',loginHelp:'此账号需要重新登录。确认账号后，会继续该账号所有等待登录的发布项。',
         waitingApproval:'核对素材与目标账号后，确认提交本批次。',checkAccount:'登录状态未能核实，本次尚未提交作品。请在账号管理中校验登录。',
+        flowTitle:'创作流程',flowRequest:'创作要求',flowCopy:'生成的文案',flowOutput:'作品',viewFlow:'在画布查看',flowBack:'返回素材画布',recentFlow:'最近创作流程',flowWriting:'正在生成文案',flowImporting:'正在保存作品',makingVideo:'正在生成视频',makingImage:'正在生成图片',flowNoCopy:'尚无文案',flowPending:'等待文案',
         replying:'正在回复…',workReady:'生成完成',viewWork:'查看作品',syncPaused:'等待同步',lastGeneration:'最近一次生成',latestWork:'最近生成',
         conversation:'创作对话',newThread:'新对话',sendMessage:'发送消息',generateWork:'生成作品',useReply:'用这段回复生成',chatHint:'描述你想做的内容，或继续告诉我怎么改…',chatEmpty:'今天想创作什么？',chatIntro:'聊聊选题、改一版文案，或直接生成图文和视频。',brief:'创作方案',modelKey:'百炼 API Key',nativeKeyHint:'连接影萌项目使用的百炼账号。',nativeKeyRequired:'请连接影萌的百炼账号。',AI_CHAT_CONFIG:'此服务未配置对话模型。',myMessage:'我',assistantName:'影萌',attachments:'导入本地素材',fileSelect:'选择媒体文件',recentActivity:'任务动态',
         AI_RECONNECT:'请使用创建此任务时的生成服务 Key 重新连接，以继续同步。',
@@ -649,6 +678,7 @@ window.__ModuleLoader__.load({
         generationOptions:'Generation settings',selection:'Selected media',accountId:'Account ID',detailsTitle:'Publishing details',backHistory:'Back to batch history',workId:'Post ID',
         manualCheck:'Check the title in this account’s creator center. This entry has no publishing receipt.',loginHelp:'Sign in again. Verifying this account resumes all its posts waiting for sign-in.',
         waitingApproval:'Review the media and accounts before confirming this batch.',checkAccount:'Sign-in could not be verified. This post was not submitted. Check sign-in under Accounts.',
+        flowTitle:'Creation flow',flowRequest:'Creative brief',flowCopy:'Generated copy',flowOutput:'Work',viewFlow:'View on canvas',flowBack:'Back to library canvas',recentFlow:'Latest creation flow',flowWriting:'Writing copy',flowImporting:'Saving work',makingVideo:'Generating video',makingImage:'Generating images',flowNoCopy:'No copy yet',flowPending:'Waiting for copy',
         replying:'Writing a reply…',workReady:'Ready',viewWork:'View work',syncPaused:'Awaiting sync',lastGeneration:'Last generation',latestWork:'Latest work',
         conversation:'Creative chat',newThread:'New chat',sendMessage:'Send message',generateWork:'Generate work',useReply:'Generate from this reply',chatHint:'Describe your idea or tell me what to change…',chatEmpty:'What would you like to create?',chatIntro:'Explore an idea, refine a caption or generate images and video.',brief:'Creative brief',modelKey:'Bailian API key',nativeKeyHint:'Connect the Bailian account used by your Yingmeng project.',nativeKeyRequired:'Connect your Yingmeng Bailian account.',AI_CHAT_CONFIG:'Chat is unavailable for this content service.',myMessage:'You',assistantName:'Yingmeng',attachments:'Import local media',fileSelect:'Select media files',recentActivity:'Task activity',
         AI_RECONNECT:'Reconnect with the original content service key to resume this task.',
@@ -678,19 +708,20 @@ window.__ModuleLoader__.load({
     }
     const generationModes = ['imageDraft','videoDraft','imageOnly','videoOnly']
     const modeLabel = mode => mode === 'videoOnly' ? 'videoOnlyMode' : mode
-    function GenerationReceipt({job,material,t,cover,onPreview,retry,openSettings,busy}) {
+    function GenerationReceipt({job,material,t,cover,onPreview,onFlow,retry,openSettings,busy}) {
       const active=['submitting','generating'].includes(job.status) && !job.issue
       return h('article',{className:'generation-receipt','data-job':job.id,'data-state':job.status},
         h('div',{className:'receipt-heading'},h('span',{className:'receipt-kind'},t(modeLabel(job.mode))),
           h('span',{className:'task-status','data-state':job.issue && job.status==='generating'?'check':job.status},
             active && h('i',{className:'activity-dot','aria-hidden':true}),t(job.issue && job.status==='generating'?'syncPaused':job.status==='ready'?'workReady':job.status))),
+        h('button',{className:'flow-link',type:'button',onClick:()=>onFlow(job)},h(IconLayersOutlineRegular,{size:14}),t('viewFlow')),
         job.issue && h('p',{className:'receipt-issue'},t(job.issue)),
         material && h('button',{className:'receipt-work',type:'button',onClick:()=>onPreview(material.id)},
           cover(material),h('span',null,h('strong',null,material.title),h('small',null,t('viewWork'))),h(IconChevronRightOutlineRegular,{size:16})),
         ['AI_RECONNECT','AI_KEY'].includes(job.issue) && h('button',{type:'button',disabled:busy,onClick:openSettings},t('openSettings')),
         job.status==='importFailed' && job.issue!=='AI_RECONNECT' && h('button',{type:'button',disabled:busy,onClick:()=>retry(job.id)},t('retryImport')))
     }
-    function DraftEditor({t,connection,connectionVersion,openSettings,run,busy,chats,tasks,materials,cover,onPreview,opened,onDismiss,error}) {
+    function DraftEditor({t,connection,connectionVersion,openSettings,run,busy,chats,tasks,materials,cover,onPreview,onFlow,onGeneration,opened,onDismiss,error}) {
       const drawer=React.useRef()
       const input=React.useRef()
       React.useLayoutEffect(()=>{
@@ -786,15 +817,16 @@ window.__ModuleLoader__.load({
         const id = attempt.current.id
         void run(async()=>{
           follow.current=true
-          setOptimistic({id,thread,mode,prompt:input.prompt,created:Date.now(),status:'submitting'})
+          const job={id,thread,mode,prompt:input.prompt,created:Date.now(),status:'submitting'}
+          setOptimistic(job);onGeneration(job)
           try {
             await request('content/generate',{...input,id})
             attempt.current=undefined;setPrompt('');setReplySource('')
-          } catch(e) {setOptimistic(undefined);throw e}
+          } catch(e) {setOptimistic(undefined);onGeneration({...job,status:'uncertain',issue:Object.hasOwn(labels.en,e.message)?e.message:'AI_RECEIPT'});throw e}
         })
       }
       function receipt(job) {
-        return h(GenerationReceipt,{job,t,material:materials.find(m=>m.id===job.material),cover,onPreview,openSettings,busy,
+        return h(GenerationReceipt,{job,t,material:materials.find(m=>m.id===job.material),cover,onPreview,onFlow,openSettings,busy,
           retry:id=>run(()=>request('content/import',{id}))})
       }
       return h('dialog',{ref:drawer,id:'ym-creative-assistant',className:'assistant-drawer editor','aria-label':t('assistant'),
@@ -881,7 +913,33 @@ window.__ModuleLoader__.load({
       }
       return result
     }
-    function StudioCanvas({t,items,card,onAssistant,positions}) {
+    function CreationFlow({t,job,material,cover,onPreview}) {
+      const draft=job.mode.endsWith('Draft')
+      const title=job.copyTitle || (draft && material?.title)
+      const body=job.copyBody || (draft && material?.body)
+      const working=['submitting','generating'].includes(job.status) && !job.issue
+      let status=job.status
+      if(job.status==='ready')status='workReady'
+      else if(job.issue && job.status==='generating')status='syncPaused'
+      else if(working && job.phase==='caption')status='flowPending'
+      else if(working && job.phase==='importing')status='flowImporting'
+      else if(working && job.phase==='media')status=job.mode.startsWith('video')?'makingVideo':'makingImage'
+      function node(label,Icon,content,active=false) {
+        return h('li',{className:'flow-node','data-active':active},h('div',{className:'flow-node-head'},
+          h(Icon,{size:17}),h('h3',null,t(label))),content)
+      }
+      return h('ol',{className:'creation-flow','aria-label':t('flowTitle'),'data-job':job.id},
+        node('flowRequest',IconEditOutlineRegular,h('p',{className:'flow-text',tabIndex:0},job.prompt)),
+        draft && (title || body || job.phase==='caption') && node('flowCopy',IconLayersOutlineRegular,
+          title || body ? h('div',{className:'flow-text',tabIndex:0},title && h('strong',null,title),body && h('p',null,body))
+            : h('small',null,t(working?'flowWriting':'flowNoCopy')),working && job.phase==='caption'),
+        node('flowOutput',job.mode.startsWith('video')?IconPlayOutlineRegular:IconLayersOutlineRegular,
+          h(React.Fragment,null,h('small',{className:'flow-status',role:'status'},working && job.phase!=='caption' && h('i',{className:'activity-dot','aria-hidden':true}),t(status)),
+            job.issue && h('p',{className:'receipt-issue'},t(job.issue)),
+            material && h('button',{className:'flow-result',type:'button',onClick:()=>onPreview(material.id)},
+              cover(material),h('strong',null,material.title),h('small',null,t('viewWork')))),working && job.phase!=='caption'))
+    }
+    function StudioCanvas({t,items,card,onAssistant,positions,job,material,cover,onPreview,onOverview,onRecent}) {
       const viewport=React.useRef(),gesture=React.useRef(),ignoreClick=React.useRef(false)
       const [camera,setCamera]=React.useState({x:0,y:0,zoom:1})
       const [fit,setFit]=React.useState(1)
@@ -889,7 +947,8 @@ window.__ModuleLoader__.load({
       const [,redraw]=React.useReducer(n=>n+1,0)
       const reset=()=>{positions.current.clear();setCamera({x:0,y:0,zoom:1})}
       const zoom=step=>setCamera(c=>({...c,zoom:Math.max(.5,Math.min(2,c.zoom+step))}))
-      const scale=fit*camera.zoom
+      const scale=(job?1:fit)*camera.zoom
+      React.useLayoutEffect(()=>{setCamera({x:0,y:0,zoom:1})},[job?.id])
       React.useLayoutEffect(()=>{
         const box=viewport.current
         const measure=()=>{if(box.clientWidth)setFit(Math.min(1,Math.max(.48,box.clientWidth/790)))}
@@ -903,7 +962,7 @@ window.__ModuleLoader__.load({
       }
       function start(e) {
         ignoreClick.current=false
-        if(e.button!==0 || !e.isPrimary || e.target.closest('.map-controls,.canvas-intro')) return
+        if(e.button!==0 || !e.isPrimary || e.target.closest('.map-controls,.canvas-intro,.canvas-view,.flow-text,.flow-result')) return
         const node=e.target.closest('[data-node]')
         const at=node ? place(node.dataset.node,Number(node.dataset.index)) : camera
         gesture.current={id:node?.dataset.node,pointer:e.pointerId,x:e.clientX,y:e.clientY,at}
@@ -936,11 +995,12 @@ window.__ModuleLoader__.load({
         onDragStart:e=>e.preventDefault(),onClickCapture:e=>{if(ignoreClick.current){ignoreClick.current=false;e.preventDefault();e.stopPropagation()}},
         style:{backgroundPosition:camera.x+'px '+camera.y+'px',backgroundSize:24*scale+'px '+24*scale+'px'}},
         h('div',{className:'canvas-camera',style:{transform:'translate('+camera.x+'px,'+camera.y+'px) scale('+scale+')'}},
-          h('div',{className:'canvas-intro'},
+          job ? h(CreationFlow,{t,job,material,cover,onPreview}) : h(React.Fragment,null,h('div',{className:'canvas-intro'},
             h('small',null,t('studioLibrary')),h('div',null,h('strong',null,items.length),' ',t('mediaCount')),
             h('button',{type:'button',onClick:onAssistant},h(IconSparkleRegular,{size:15}),t('canvasStart'))),
           items.map((m,i)=>{const pos=place(m.id,i);return h('div',{key:m.id,className:'canvas-node','data-node':m.id,'data-index':i,
-            style:{left:pos.x,top:pos.y,'--tilt':(i%2?3:-3)+'deg'}},card(m))})),
+            style:{left:pos.x,top:pos.y,'--tilt':(i%2?3:-3)+'deg'}},card(m))}))),
+        (job || onRecent) && h('button',{type:'button',className:'canvas-view',onClick:job?onOverview:onRecent},h(job?IconChevronLeftOutlineRegular:IconLayersOutlineRegular,{size:16}),t(job?'flowBack':'recentFlow')),
         h('div',{className:'map-controls'},h('button',{type:'button','aria-label':t('zoomOut'),title:t('zoomOut'),disabled:camera.zoom<=.5,onClick:()=>zoom(-.25)},'−'),
           h('button',{type:'button','aria-label':t('recenter'),title:t('recenter'),onClick:reset},Math.round(100*camera.zoom)+'%'),
           h('button',{type:'button','aria-label':t('zoomIn'),title:t('zoomIn'),disabled:camera.zoom>=2,onClick:()=>zoom(.25)},'＋')))
@@ -1046,6 +1106,8 @@ window.__ModuleLoader__.load({
       const [connectionVersion,setConnectionVersion]=React.useState(0)
       const [previewId,setPreviewId]=React.useState()
       const previewMaterial=data?.materials.find(m=>m.id===previewId)
+      const [focusedJob,setFocusedJob]=React.useState()
+      const [followActive,setFollowActive]=React.useState(true)
       const [studioView,setStudioView]=React.useState('boardView')
       const [studioQuery,setStudioQuery]=React.useState('')
       const canvasPositions=React.useRef(new Map())
@@ -1409,6 +1471,15 @@ window.__ModuleLoader__.load({
             btn('preview',preview,!selected.length || selected.some(m=>!assigned(m).length) || pairs.length>100,true)))
       const tasks = data?.tasks || []
       const runningJobs=tasks.filter(job=>['submitting','generating'].includes(job.status))
+      const flowJob=tasks.find(job=>job.id===focusedJob?.id) || focusedJob || (followActive && runningJobs[0])
+      React.useEffect(()=>{
+        if(followActive && !focusedJob && runningJobs[0])setFocusedJob(runningJobs[0])
+      },[followActive,focusedJob,runningJobs[0]?.id])
+      function selectFlow(job) {
+        setFollowActive(false);setFocusedJob(job)
+        navigate('studio')
+        if(document.querySelector('#ym-creative-assistant:modal'))closeAssistant()
+      }
       const newestWork=tasks.find(job=>job.status==='ready' && job.material)?.material
       const drafts = new Set(tasks.filter(job=>job.mode.endsWith('Draft')).map(job=>job.material))
       const matches = (m,key) => key==='allMedia' || (key==='drafts' ? drafts.has(m.id) : m.kind===(key==='pictures'?'image':'video'))
@@ -1448,7 +1519,9 @@ window.__ModuleLoader__.load({
       const materials=(data?.materials || []).filter(m=>matches(m,libraryFilter) && (!inLibrary ||
         (m.title+' '+(m.body || '')).toLowerCase().includes(studioQuery.trim().toLowerCase())))
       function studioCollection() {
-        if(canvasHome) return h(StudioCanvas,{t,items:materials,positions:canvasPositions,card:mediaCard,onAssistant:()=>setAssistantOpen(true)})
+        if(canvasHome) return h(StudioCanvas,{t,items:materials,positions:canvasPositions,card:mediaCard,onAssistant:()=>setAssistantOpen(true),
+          job:flowJob,material:data.materials.find(m=>m.id===flowJob?.material),cover,onPreview:setPreviewId,
+          onOverview:()=>{setFocusedJob(undefined);setFollowActive(false)},onRecent:tasks[0] && (()=>selectFlow(tasks[0]))})
         if(studioView==='boardView') return h('div',{className:'work-board'},stages.map(stage=>{
           const lane=materials.filter(m=>stageOf(m)===stage)
           if(!lane.length)return null
@@ -1487,7 +1560,7 @@ window.__ModuleLoader__.load({
           job.issue && h('p',null,t(job.issue)),job.issue && job.remote && h('small',null,job.remote),
           job.status==='importFailed' && btn('retryImport',()=>request('content/import',{id:job.id}),job.issue==='AI_RECONNECT'))),
         tasks.length>3 && h('button',{type:'button',onClick:()=>setAllTasks(!allTasks)},t(allTasks?'lessTasks':'moreTasks')))
-      return h('main',{className:'ym-matrix'},h('div',{className:'wrap'+(canvasHome?' canvas-layout':'')+(editing?' editing-layout':'')+(assistantOpen?' assistant-open':'')},
+      return h('main',{className:'ym-matrix'},h('div',{className:'wrap'+(canvasHome?' canvas-layout':'')+(canvasHome && flowJob?' flow-layout':'')+(editing?' editing-layout':'')+(assistantOpen?' assistant-open':'')},
         h('header',{className:'desk-head'},h('div',{className:'nav-lockup'},h('span',{className:'nav-mark','aria-hidden':true},h(IconLayersOutlineRegular,{size:21})),h('strong',null,t('title'))),
           h('nav',{className:'tabs','aria-label':t('title')},Object.keys(icons).map(key=>
             h('button',{key,type:'button','aria-current':navKey===key?'page':undefined,disabled:busy || (!!ticket && (ticket.inspection || key!=='accounts')),
@@ -1516,7 +1589,7 @@ window.__ModuleLoader__.load({
               targets(plan),!plan.confirmed && h('footer',{className:'choices action'},btn('change',async()=>changeAssignments(plan)),
                 btn('confirm',async()=>{await request('confirm',{id:plan.id});select({});setSelection([]);requestId.current=undefined},plan.targets.every(x=>x.state!=='waiting'),true))),
             tab==='history' && batchHistory())),
-        data && h(DraftEditor,{t,connection:data.content,connectionVersion,run,busy,chats:data.chats || [],tasks,materials:data.materials,cover,onPreview:setPreviewId,opened:assistantOpen,onDismiss:closeAssistant,error:assistantOpen && error,
+        data && h(DraftEditor,{t,connection:data.content,connectionVersion,run,busy,chats:data.chats || [],tasks,materials:data.materials,cover,onPreview:setPreviewId,onFlow:selectFlow,onGeneration:setFocusedJob,opened:assistantOpen,onDismiss:closeAssistant,error:assistantOpen && error,
           openSettings:()=>{closeAssistant();navigate('settings')}})))
     }
     return { inject:['slots','locale'], apply(ctx) {
