@@ -10,6 +10,7 @@ export function generationQueue(db, provider, save, signal, limit) {
     material TEXT REFERENCES material(id), issue TEXT);
     UPDATE generation SET status='uncertain',issue='AI_RECEIPT' WHERE status='submitting';`)
   const active = new Set()
+  if (!db.prepare('PRAGMA table_info(generation)').all().some(c=>c.name==='provider_result')) db.exec('ALTER TABLE generation ADD COLUMN provider_result TEXT')
   let poll
   let timer
   const status = db.prepare('UPDATE generation SET status=?,issue=? WHERE id=?')
@@ -40,8 +41,9 @@ export function generationQueue(db, provider, save, signal, limit) {
   }
   async function submit(id, request) {
     try {
-      const remote = await provider.create(request, signal)
-      db.prepare("UPDATE generation SET remote=?,status='generating' WHERE id=?").run(remote,id)
+      const reply = await provider.create(request, signal)
+      const remote = typeof reply==='string' ? reply : reply.remote || id
+      db.prepare("UPDATE generation SET remote=?,provider_result=?,status='generating' WHERE id=?").run(remote,reply.result ? JSON.stringify(reply.result) : null,id)
     } catch (error) {
       const rejected = ['AI_KEY','AI_REJECTED'].includes(error.message)
       status.run(rejected ? 'failed':'uncertain', rejected ? error.message:'AI_RECEIPT',id)
@@ -77,7 +79,7 @@ export function generationQueue(db, provider, save, signal, limit) {
     for (const row of rows) {
       if (signal.aborted || !owned(row)) return
       try {
-        const task = await provider.task(row.remote,signal)
+        const task = await provider.task(row.remote,signal,row.provider_result && JSON.parse(row.provider_result))
         if (task?.id !== row.remote) throw new RangeError('AI_SERVICE')
         if (task.status === 'failed') status.run('failed','AI_GENERATION',row.id)
         else if (task.status === 'success') {

@@ -1,15 +1,11 @@
 import { createHash } from 'node:crypto'
+import { yingmengProvider } from './yingmeng-models.js'
+import { mediaReader, serviceUrl } from './generated-media.js'
 
 const imageModes = new Set(['imageDraft', 'imageOnly'])
 const modes = new Set([...imageModes, 'videoDraft', 'videoOnly'])
 const fail = code => new RangeError(code)
 
-function serviceUrl(value) {
-  const url = new URL(value)
-  const local = ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)
-  if (url.username || url.password || url.search || url.hash || !(url.protocol === 'https:' || (local && url.protocol === 'http:'))) throw fail('AI_CONFIG')
-  return url
-}
 
 /** Convert the four editor modes to the original AiToEarn draft-generation DTOs. */
 export function draftRequest(input) {
@@ -41,6 +37,7 @@ export function draftRequest(input) {
 
 /** Connect one desktop profile to its administrator-selected content service. Credentials never leave this origin. */
 export function contentProvider(env = process.env, fetcher = fetch) {
+  if (!env.YM_CONTENT_API_URL && !env.YM_CONTENT_API_KEY) return yingmengProvider(env,fetcher)
   const base = serviceUrl(env.YM_CONTENT_API_URL || 'https://aitoearn.cn/api').href.replace(/\/$/u, '')
   let key = env.YM_CONTENT_API_KEY?.trim()
   const origins = new Set([new URL(base).origin, ...(env.YM_CONTENT_MEDIA_ORIGINS || '').split(',').filter(Boolean).map(x => serviceUrl(x.trim()).origin)])
@@ -90,31 +87,6 @@ export function contentProvider(env = process.env, fetcher = fetch) {
       return taskIds[0]
     },
     task: (remote, signal) => api(encodeURIComponent(remote), undefined, signal),
-    async file(value, remaining, signal) {
-      if (typeof value !== 'string' || !value) throw fail('AI_MEDIA')
-      const url = serviceUrl(new URL(value, base + '/').origin)
-      const media = new URL(value, base + '/')
-      if (media.username || media.password || !(origins.has(url.origin) || (suffix && url.protocol === 'https:' && url.port === '' && url.hostname.endsWith('.' + suffix)))) throw fail('AI_ORIGIN')
-      const res = await fetcher(media, { redirect:'error', signal: AbortSignal.any([signal, AbortSignal.timeout(90000)]) })
-      if (!res.ok || !res.body) throw fail('AI_MEDIA')
-      const mime = res.headers.get('content-type')?.split(';')[0].toLowerCase()
-      if (!['image/png','image/jpeg','image/webp','video/mp4','video/quicktime','application/octet-stream'].includes(mime)) throw fail('AI_MEDIA')
-      if (Number(res.headers.get('content-length')) > remaining) { await res.body.cancel(); throw fail('SIZE') }
-      const chunks = []
-      let size = 0
-      for await (const chunk of res.body) {
-        size += chunk.length
-        if (size > remaining) throw fail('SIZE')
-        chunks.push(chunk)
-      }
-      const bytes = Buffer.concat(chunks)
-      let type
-      if (bytes.subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex'))) type = 'image/png'
-      else if (bytes.subarray(0,3).equals(Buffer.from('ffd8ff','hex'))) type = 'image/jpeg'
-      else if (bytes.toString('ascii',0,4)==='RIFF' && bytes.toString('ascii',8,12)==='WEBP') type='image/webp'
-      else if (bytes.toString('ascii',4,8)==='ftyp') type=bytes.toString('ascii',8,12).startsWith('qt') ? 'video/quicktime' : 'video/mp4'
-      if (!type) throw fail('AI_MEDIA')
-      return new Blob([bytes], {type})
-    },
+    file: mediaReader(base, origins, suffix && [suffix], fetcher),
   }
 }

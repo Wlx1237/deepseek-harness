@@ -112,7 +112,7 @@ test('uncertain receipts never recreate a task and failed downloads retry the or
 })
 
 test('public catalog supports both video schemas, while service authentication and media destinations stay separate',async()=>{
-  const provider=contentProvider({},async (url,opt)=>{
+  const provider=contentProvider({YM_CONTENT_API_URL:'https://studio.example/api'},async (url,opt)=>{
     assert.equal(opt.headers['x-api-key'],undefined)
     return json({imageModels:[{model:'a'},{model:'b',status:'disabled'}],videoModels:[
       {name:'local',durations:[4],aspectRatios:['16:9']},{id:'cloud',label:'Cloud',output:{durations:[5,30],aspectRatios:['9:16','adaptive']}},

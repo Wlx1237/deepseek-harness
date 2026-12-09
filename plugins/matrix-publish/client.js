@@ -214,6 +214,40 @@ window.__ModuleLoader__.load({
       @container(max-width:840px) { .ym-matrix .desk-head { align-items:start; } }
       @container(max-width:690px) { .ym-matrix .studio-grid { grid-template-columns:minmax(0,1fr); } .ym-matrix .studio-hero { min-height:116px; } }
       @container(max-width:520px) { .ym-matrix .desk-head .tabs { max-width:100%; flex-wrap:wrap; } .ym-matrix .desk-head .tabs button { padding:6px 8px; } }
+      .ym-matrix { --accent:#805b31; --accent-ink:#fff; }
+      [data-ds-dark-theme] .ym-matrix { --accent:#d5ae79; --accent-ink:#251c11; }
+      .ym-matrix .wrap { max-width:1520px; }
+      .ym-matrix .desk-head { border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:18px; }
+      .ym-matrix .studio-grid { grid-template-columns:minmax(0,2.4fr) minmax(255px,1fr); }
+      .ym-matrix .studio-rail { display:grid; align-content:start; gap:14px; min-width:0; }
+      .ym-matrix .studio-rail .assignment-panel { position:static; }
+      .ym-matrix .studio-grid .board,.ym-matrix .studio-grid .assignment-panel { border-radius:13px; box-shadow:0 2px 9px #21190e08; }
+      .ym-matrix .chat-title { display:flex; align-items:center; gap:9px; }
+      .ym-matrix .chat-mark { display:grid; place-items:center; width:32px; height:32px; border-radius:9px; color:#f9dc9c; background:#332519; font-size:18px; }
+      .ym-matrix .chat-title small { font-size:12px; }
+      .ym-matrix .chat-head button { padding:4px 9px; font-size:12px; }
+      .ym-matrix .chat-feed { display:grid; align-content:start; gap:9px; max-height:310px; overflow:auto; margin-top:12px; padding:10px 3px; }
+      .ym-matrix .chat-user { justify-self:end; max-width:88%; padding:7px 13px; margin:0; border-radius:12px 12px 3px 12px; background:var(--wash); }
+      .ym-matrix .chat-reply { max-width:95%; padding:4px 0; }
+      .ym-matrix .chat-reply p { margin:4px 0 8px; line-height:1.65; }
+      .ym-matrix .chat-reply button { padding:3px 8px; font-size:12px; color:var(--accent); }
+      .ym-matrix .editor .composer { display:grid; gap:8px; padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--card); }
+      .ym-matrix .composer:focus-within { border-color:color-mix(in srgb,var(--accent) 52%,var(--line)); }
+      .ym-matrix .editor .prompt-label textarea { padding:4px; border:0; background:transparent; min-height:76px; outline:0; font-size:15px; }
+      .ym-matrix .editor-tools { border-top:0; padding:0; gap:6px; }
+      .ym-matrix .editor-tools label { font-size:0; gap:0; }
+      .ym-matrix .editor-tools select { font-size:12px; padding:5px 6px; border-radius:7px; background:var(--paper); }
+      .ym-matrix .editor .caption-prefs { font-size:12px; }
+      .ym-matrix .editor-submit { border-top:1px solid var(--line); padding-top:8px; }
+      .ym-matrix .primary,.ym-matrix .outline { --brand:var(--accent); --onbrand:var(--accent-ink); }
+      .ym-matrix .editor-submit .primary { color:var(--paper); background:var(--ink); }
+      .ym-matrix .editor-submit button { min-height:32px; font-size:13px; padding:5px 12px; }
+      .ym-matrix .studio-library .mode-switch { padding:2px; box-shadow:none; }
+      .ym-matrix .studio-library .mode-switch button { min-width:0; padding:5px 8px; font-size:12px; }
+      .ym-matrix .studio-library .board-header { padding-bottom:10px; }
+      .ym-matrix dialog.upload-sheet { position:fixed; inset:0; max-width:min(560px,92vw); width:100%; max-height:82vh; box-sizing:border-box; margin:auto; padding:22px; color:var(--ink); }
+      .ym-matrix dialog.upload-sheet::backdrop { background:rgba(24,20,16,.38); }
+      @container(max-width:760px) { .ym-matrix .studio-grid { grid-template-columns:minmax(0,1fr); } }
     ` } } }
   },
   factory(require) {
@@ -224,6 +258,7 @@ window.__ModuleLoader__.load({
     const panel = 'yingmeng-matrix'
     const labels = {
       zh: {
+        conversation:'创作对话',newThread:'新对话',sendMessage:'发送消息',generateWork:'生成作品',useReply:'用这段回复生成',chatHint:'描述你想做的内容，或继续告诉我怎么改…',chatEmpty:'今天想创作什么？',chatIntro:'聊聊选题、改一版文案，或直接生成图文和视频。',brief:'创作方案',modelKey:'百炼 API Key',nativeKeyHint:'连接影萌项目使用的百炼账号。',nativeKeyRequired:'请连接影萌的百炼账号。',AI_CHAT_CONFIG:'此服务未配置对话模型。',myMessage:'我',assistantName:'影萌',attachments:'导入本地素材',fileSelect:'选择媒体文件',recentActivity:'任务动态',
         AI_RECONNECT:'请使用创建此任务时的生成服务 Key 重新连接，以继续同步。',
         studio:'内容中心',studioIntro:'从一个想法开始，生成图文、图片或视频。',editor:'创建草稿',prompt:'创作提示词',promptHint:'描述想呈现的主体、场景和画面风格…',caption:'文案要求',captionHint:'标题、语气、话题或字数（选填）',genMode:'生成类型',imageDraft:'生成草稿（图文）',videoDraft:'生成草稿（视频）',imageOnly:'生成图片',videoOnlyMode:'生成视频',model:'生成模型',ratio:'画幅',resolution:'分辨率',duration:'时长（秒）',images:'图片张数',generate:'开始生成',recent:'最近任务',moreTasks:'查看全部任务',lessTasks:'收起',emptyTasks:'提交生成后，可在这里查看进度。',studioLibrary:'素材库',allMedia:'全部',drafts:'AI 草稿',pictures:'图片',videos:'视频',emptyFilter:'此分类还没有素材。',goPublish:'去发布',usePost:'分发这份素材',connectService:'连接生成服务',keyLabel:'AiToEarn API Key',keyHint:'使用此服务签发的 Key。本次连接在桌面服务退出时结束。',connectKey:'连接',noModels:'当前服务没有可用模型。',loadingModels:'正在读取模型…',service:'生成服务',switchKey:'更换 Key',submitting:'正在提交',generating:'生成中',ready:'已入库',failed:'生成失败',uncertain:'需要核对',importFailed:'待重新入库',retryImport:'重新入库',accountIntro:'连接各平台的创作者账号，按运营空间管理登录状态。',platformFilter:'平台筛选',accessDesk:'打开发布工作台',
         AI_KEY:'请连接与当前生成服务匹配的 AiToEarn API Key。',AI_RECEIPT:'未收到任务编号，请在原内容中心核对后再决定是否重新生成。',AI_REJECTED:'服务拒绝了请求，请核对 Key、额度和模型参数。',AI_SERVICE:'生成服务暂不可用，请检查服务地址和网络。',AI_SYNC:'进度暂未同步，桌面端会继续查询。',AI_INPUT:'请检查提示词、模型和生成参数。',AI_CONFIG:'生成服务地址配置无效。',AI_GENERATION:'服务端生成失败，可在原内容中心查看任务详情。',AI_MEDIA:'素材暂未入库，请检查文件是否可访问且格式受支持，再点重新入库。',AI_ORIGIN:'请管理员将该素材存储地址加入允许来源，然后重新入库。',
@@ -239,6 +274,7 @@ window.__ModuleLoader__.load({
         HOST:'执行环境未就绪，请检查连接并刷新。', OWNER:'当前连接没有运营权限。', MEDIA:'请填写标题，选择 1–9 张图片或一个视频，封面仅用于视频。', SIZE:'素材总量超过 48 MiB。',IDENTITY:'登录账号与所选账号不一致。',DUPLICATE:'这个平台账号已经绑定，请在已有账号旁重新登录。',LOGIN:'官网尚未确认登录，请先完成扫码。',SESSION:'登录窗口已过期，请重新连接。',BUSY:'该账号正在使用，请稍后再试。',OFFICIAL:'官方验证页暂不支持在此显示。',PLAN:'未找到批次。',SELECTION:'账号或素材选择已变更，请刷新。',CONFLICT:'批次内容发生冲突，请返回重新预览。',FORMAT:'请求内容无效。', ROUTE:'插件服务不可用，请刷新。'
       },
       en: {
+        conversation:'Creative chat',newThread:'New chat',sendMessage:'Send message',generateWork:'Generate work',useReply:'Generate from this reply',chatHint:'Describe your idea or tell me what to change…',chatEmpty:'What would you like to create?',chatIntro:'Explore an idea, refine a caption or generate images and video.',brief:'Creative brief',modelKey:'Bailian API key',nativeKeyHint:'Connect the Bailian account used by your Yingmeng project.',nativeKeyRequired:'Connect your Yingmeng Bailian account.',AI_CHAT_CONFIG:'Chat is unavailable for this content service.',myMessage:'You',assistantName:'Yingmeng',attachments:'Import local media',fileSelect:'Select media files',recentActivity:'Task activity',
         AI_RECONNECT:'Reconnect with the original content service key to resume this task.',
         studio:'Content studio',studioIntro:'Create image posts, pictures and videos from a prompt.',editor:'Create a draft',prompt:'Creative prompt',promptHint:'Describe the subject, setting and visual style…',caption:'Caption instructions',captionHint:'Title, tone, topics or length (optional)',genMode:'Output type',imageDraft:'Image post draft',videoDraft:'Video post draft',imageOnly:'Generate images',videoOnlyMode:'Generate video',model:'Model',ratio:'Aspect ratio',resolution:'Resolution',duration:'Duration (s)',images:'Image count',generate:'Generate',recent:'Recent tasks',moreTasks:'View all tasks',lessTasks:'Show less',emptyTasks:'Submitted tasks and their progress appear here.',studioLibrary:'Media library',allMedia:'All',drafts:'AI drafts',pictures:'Images',videos:'Videos',emptyFilter:'No media in this category yet.',goPublish:'Publish selection',usePost:'Distribute this post',connectService:'Connect content service',keyLabel:'AiToEarn API key',keyHint:'Use a key issued by this service. The connection lasts until the desktop host exits.',connectKey:'Connect',noModels:'No models available from this service.',loadingModels:'Loading models…',service:'Content service',switchKey:'Change key',submitting:'Submitting',generating:'Generating',ready:'In library',failed:'Failed',uncertain:'Check receipt',importFailed:'Import pending',retryImport:'Retry import',accountIntro:'Connect creator accounts and manage sign-in by workspace.',platformFilter:'Filter platforms',accessDesk:'Open publishing desk',
         AI_KEY:'Connect an AiToEarn API key issued by this service.',AI_RECEIPT:'No receipt received. Check the original content studio before submitting again.',AI_REJECTED:'Request declined. Check the key, balance and model settings.',AI_SERVICE:'Content service unavailable. Check the endpoint and network.',AI_SYNC:'Progress is unavailable. The desktop host will check again.',AI_INPUT:'Check your prompt, model and generation options.',AI_CONFIG:'Invalid content service endpoint.',AI_GENERATION:'Generation failed. Check the task in the original studio.',AI_MEDIA:'Check media availability and format, then retry the import.',AI_ORIGIN:'Ask the administrator to allow the media storage origin and retry the import.',
@@ -266,7 +302,7 @@ window.__ModuleLoader__.load({
     }
     const generationModes = ['imageDraft','videoDraft','imageOnly','videoOnly']
     const modeLabel = mode => mode === 'videoOnly' ? 'videoOnlyMode' : mode
-    function DraftEditor({t,connection,run,busy}) {
+    function DraftEditor({t,connection,run,busy,chats}) {
       const [mode,setMode] = React.useState('imageDraft')
       const [prompt,setPrompt] = React.useState('')
       const [caption,setCaption] = React.useState('')
@@ -276,6 +312,23 @@ window.__ModuleLoader__.load({
       const [editingKey,setEditingKey] = React.useState(false)
       const [reload,setReload] = React.useState(0)
       const attempt = React.useRef()
+      const [thread,setThread] = React.useState(()=>chats.at(-1)?.thread || crypto.randomUUID())
+      const [replySource,setReplySource] = React.useState('')
+      const [pending,setPending] = React.useState('')
+      const turns = chats.filter(turn=>turn.thread===thread)
+      const turnId = React.useRef()
+      const feed = React.useRef()
+      React.useEffect(()=>{ if (feed.current) feed.current.scrollTop=feed.current.scrollHeight },[turns.length,pending])
+      function sendChat() {
+        const question=prompt.trim()
+        if (!question || busy) return
+        if (turnId.current?.question!==question) turnId.current={question,id:crypto.randomUUID()}
+        void run(async()=>{
+          setPending(question)
+          try {await request('content/chat',{...turnId.current,thread});setPrompt('');setReplySource('');turnId.current=undefined}
+          finally {setPending('')}
+        })
+      }
       React.useEffect(() => {
         const controller = new AbortController()
         setModels(undefined); setModelError(undefined)
@@ -302,18 +355,29 @@ window.__ModuleLoader__.load({
         const params = Object.fromEntries(new FormData(e.currentTarget))
         if (params.duration) params.duration = Number(params.duration)
         if (params.imageCount) params.imageCount = Number(params.imageCount)
-        const input = {...params,mode,model:idOf(model),prompt,caption:mode.endsWith('Draft') ? caption:''}
+        const prior=replySource || turns.at(-1)?.answer || ''
+        const edit=prompt.trim()
+        const remaining=2000-edit.length-2
+        const source=edit && prior && !edit.startsWith(prior) && remaining>0 ? prior.slice(0,remaining)+'\n\n'+edit : edit || prior
+        const input = {...params,mode,model:idOf(model),prompt:source.slice(0,2000),caption:mode.endsWith('Draft') ? caption:''}
         const signature = JSON.stringify(input)
         if (attempt.current?.signature !== signature) attempt.current = {signature,id:crypto.randomUUID()}
         const id = attempt.current.id
         void run(async () => { await request('content/generate',{...input,id});attempt.current=undefined;setPrompt('') })
       }
       return h('section',{className:'editor board'},
-        h('header',{className:'row'},h('h2',null,t('editor')),h('button',{type:'button',disabled:busy,'aria-expanded':editingKey,onClick:()=>setEditingKey(!editingKey)},t(connection.configured?'switchKey':'connectService'))),
-        editingKey && h('form',{className:'service-form',onSubmit:connect},h('small',null,connection.endpoint,' · ',t('keyHint')),
-          h('label',null,t('keyLabel'),h('input',{name:'key',type:'password',required:true,autoComplete:'off',maxLength:4096})),h('button',{className:'primary',disabled:busy},t('connectKey'))),
-        h('form',{onSubmit:submit},
-          h('label',{className:'prompt-label'},t('prompt'),h('textarea',{'aria-label':t('prompt'),rows:4,maxLength:2000,required:true,value:prompt,disabled:busy,placeholder:t('promptHint'),onChange:e=>setPrompt(e.target.value)})),
+        h('header',{className:'row chat-head'},h('div',{className:'chat-title'},h('span',{className:'chat-mark','aria-hidden':true},'✦'),h('h2',null,t('conversation')),connection.chatModel && h('small',null,connection.chatModel)),
+          h('div',{className:'choices'},(turns.length>0 || prompt) && h('button',{type:'button',disabled:busy,onClick:()=>{setThread(crypto.randomUUID());setPrompt('');setReplySource('');turnId.current=undefined}},'＋ ',t('newThread')),
+          h('button',{type:'button',disabled:busy,'aria-expanded':editingKey,onClick:()=>setEditingKey(!editingKey)},t(connection.configured?'switchKey':'connectService')))),
+        editingKey && h('form',{className:'service-form',onSubmit:connect},h('small',null,connection.endpoint,' · ',t(connection.native?'nativeKeyHint':'keyHint')),
+          h('label',null,t(connection.native?'modelKey':'keyLabel'),h('input',{name:'key',type:'password',required:true,autoComplete:'off',maxLength:4096})),h('button',{className:'primary',disabled:busy},t('connectKey'))),
+        (turns.length>0 || pending) && h('div',{className:'chat-feed',role:'log',ref:feed,'aria-label':t('conversation')},
+          turns.map(row=>h(React.Fragment,{key:row.id},h('p',{className:'chat-user'},row.question),
+            h('div',{className:'chat-reply'},h('small',null,t('assistantName')),h('p',null,row.answer),h('button',{type:'button',disabled:busy,onClick:()=>{const brief=row.answer.slice(0,2000);setReplySource(brief);setPrompt(brief)}},t('useReply'))))),
+          pending && h('p',{className:'chat-user'},pending)),
+        h('form',{className:'composer',onSubmit:e=>{if(!connection.native)submit(e);else {e.preventDefault();sendChat()}}},
+          h('label',{className:'prompt-label'},h('textarea',{'aria-label':t('prompt'),rows:3,maxLength:2000,value:prompt,disabled:busy,placeholder:t('chatHint'),onChange:e=>setPrompt(e.target.value),
+            onKeyDown:e=>{if ((e.ctrlKey||e.metaKey) && e.key==='Enter' && !e.nativeEvent.isComposing) e.currentTarget.form.requestSubmit()}})),
           mode.endsWith('Draft') && h('details',{className:'caption-prefs'},h('summary',null,t('caption')),h('textarea',{'aria-label':t('caption'),value:caption,maxLength:2000,rows:2,placeholder:t('captionHint'),onChange:e=>setCaption(e.target.value)})),
           h('div',{className:'editor-tools'},h('label',null,t('genMode'),h('select',{'aria-label':t('genMode'),value:mode,onChange:e=>{setMode(e.target.value);setModelId('')}},
             generationModes.map(value=>h('option',{key:value,value},t(modeLabel(value)))))),
@@ -321,9 +385,10 @@ window.__ModuleLoader__.load({
             model && h(React.Fragment,{key:mode+idOf(model)},selectParam('ratio','ratio',image?model.supportedAspectRatios:model.aspectRatios,model.defaults?.aspectRatio),
               selectParam('resolution','resolution',image?model.pricing?.map(p=>p.resolution):model.resolutions,model.defaults?.resolution),
               image ? selectParam('imageCount','images',[1,2,3,4,5,6,7,8,9],1) : selectParam('duration','duration',model.durations,model.defaults?.duration))),
-          h('div',{className:'editor-submit'},h('small',{role:'status'},!connection.configured ? t('AI_KEY') : modelError ? t(modelError) : !models ? t('loadingModels') : !model ? t('noModels') : ''),
+          h('div',{className:'editor-submit'},h('small',{role:'status'},!connection.configured ? t(connection.native?'nativeKeyRequired':'AI_KEY') : modelError ? t(modelError) : !models ? t('loadingModels') : !model ? t('noModels') : ''),
             modelError && h('button',{type:'button',onClick:()=>setReload(n=>n+1)},t('refresh')),
-            h('button',{className:'primary',type:'submit',disabled:busy || !model || !connection.configured || !prompt.trim()},t('generate'),' ↑'))))
+            connection.native && h('button',{type:'button',disabled:busy || !connection.configured || !prompt.trim(),onClick:sendChat},t('sendMessage')),
+            h('button',{className:'primary',type:'button',disabled:busy || !model || !connection.configured || (!prompt.trim() && !turns.length),onClick:e=>submit({preventDefault:()=>{},currentTarget:e.currentTarget.form})},t('generateWork'),' ↑'))))
     }
     function Workbench({t}) {
       const [data,setData] = React.useState()
@@ -333,7 +398,7 @@ window.__ModuleLoader__.load({
       const [filter,setFilter] = React.useState('all')
       const [chooseSpace,setChooseSpace] = React.useState()
       const [createSpace,setCreateSpace] = React.useState(false)
-      const [tab,setTab] = React.useState('studio')
+      const [tab,setTab] = React.useState('compose')
       const [libraryFilter,setLibraryFilter] = React.useState('allMedia')
       const [allTasks,setAllTasks] = React.useState(false)
       const [batch,setBatch] = React.useState(true)
@@ -426,7 +491,9 @@ window.__ModuleLoader__.load({
           h('span',null,t(p.confirmed || x.state === 'removed' ? x.state : 'pending'),x.message && h('p',null,h('small',null,x.message))),
           x.work && x.platform === 'xhs' && h('a',{href:'https://www.xiaohongshu.com/explore/'+encodeURIComponent(x.work),target:'_blank',rel:'noreferrer'},t('link')), x.work && x.platform !== 'xhs' && h('small',null,x.work)))
       }
-      const upload = uploading && h('div',{className:'sheet upload-sheet'},h('div',{className:'row'},h('h2',null,t('add')),btn('stop',async () => setUploading(false))),h('form',{onSubmit:e => {
+      const uploadRef = React.useRef()
+      React.useEffect(()=>{if(uploading) uploadRef.current?.showModal()},[uploading])
+      const upload = uploading && h('dialog',{ref:uploadRef,className:'sheet upload-sheet','aria-label':t('attachments'),onCancel:()=>setUploading(false)},h('div',{className:'row'},h('h2',null,t('attachments')),btn('stop',async () => setUploading(false))),h('form',{onSubmit:e => {
         e.preventDefault(); const form = e.currentTarget
         const payload = new FormData(form); if (!payload.get('cover')?.size) payload.delete('cover')
         void run(async () => {const {id}=await request('materials',payload); requestId.current=undefined;setSelection(ids => batch?[...ids,id]:[id]);setUploading(false)})
@@ -505,15 +572,7 @@ window.__ModuleLoader__.load({
             h('img',{src:icon(a.platform),alt:''}),h('span',null,a.name,h('small',null,t(a.platform),' · ',a.uid,' · ',t(a.status),
               !eligible(m,a) && ' · '+t(data.platforms[a.platform].kinds.includes(m.kind)?'sizeHint':'KIND'))))))
       }
-      const mediaBoard = data && h('div',{className:'desk-layout'},
-        h('section',{className:'board'},
-          h('div',{className:'row board-header'},h('h2',null,t('library'),' ',h('small',null,data.materials.length)),
-            h('button',{type:'button',className:'outline',onClick:() => setUploading(true)},'＋ ',t('add'))),
-          upload,
-          data.materials.length ? h('div',{className:'media-grid'},data.materials.map(mediaCard)) : !uploading &&
-            h('button',{type:'button',className:'empty-media',onClick:() => setUploading(true)},
-              h('span',{className:'paper-stack','aria-hidden':true},h('i'),h('i'),h('i',null,'＋')),
-              h('strong',null,t('firstMedia')),h('small',null,t('fileHint')))),
+      const assignment = data &&
         h('aside',{className:'assignment-panel'},h('h2',null,t('toAccounts')),
           h('div',{className:'platform-strip'},platformKeys.map(key =>
             h('button',{type:'button',key,disabled:busy,'aria-label':t(key)+' · '+t(counts(key)?'accounts':'connect'),
@@ -522,23 +581,24 @@ window.__ModuleLoader__.load({
           !data.accounts.length && btn('connectNew',async () => {setTab('accounts');setChooseSpace('default')}),
           selected.map(targetsFor),
           h('div',{className:'desk-submit'},h('small',{'aria-live':'polite'},pairs.length,' ',t('targetsCount'),pairs.length>100 && ' · '+t('batchLimit')),
-            btn('preview',preview,!selected.length || selected.some(m=>!assigned(m).length) || pairs.length>100,true))))
+            btn('preview',preview,!selected.length || selected.some(m=>!assigned(m).length) || pairs.length>100,true)))
       const tasks = data?.tasks || []
       const drafts = new Set(tasks.filter(job=>job.mode.endsWith('Draft')).map(job=>job.material))
       const matches = (m,key) => key==='allMedia' || (key==='drafts' ? drafts.has(m.id) : m.kind===(key==='pictures'?'image':'video'))
       function distribute(ids) {
         requestId.current=undefined; view(undefined);setBatch(ids.length>1);setSelection(ids);setTab('compose')
       }
-      const studio = data && h('div',{className:'studio-grid',hidden:tab!=='studio'},
+      const inEditor = tab==='studio' || (tab==='compose' && !plan)
+      const studio = data && h('div',{className:'studio-grid',hidden:!inEditor},
         h('div',{className:'studio-main'},
-          h(DraftEditor,{t,connection:data.content,run,busy}),
-          tab==='studio' && h('section',{className:'board studio-library'},h('header',{className:'row'},h('h2',null,t('studioLibrary')),
-            h('div',{className:'choices'},h('button',{type:'button',onClick:()=>setUploading(!uploading)},'＋ ',t('add')),
-              h('button',{type:'button',className:'primary',disabled:!selected.length || busy,onClick:()=>distribute(selection)},t(selected.length>1?'batch':'single')))),
-            tab==='studio' && upload,
+          h(DraftEditor,{t,connection:data.content,run,busy,chats:data.chats || []}),
+          inEditor && h('section',{className:'board studio-library'},h('header',{className:'row board-header'},h('h2',null,t('studioLibrary')),
+            h('div',{className:'choices'},h('button',{type:'button',onClick:()=>setUploading(true)},'＋ ',t('attachments')),
+              tab==='studio' ? h('button',{type:'button',className:'primary',disabled:!selected.length || busy,onClick:()=>distribute(selection)},t(selected.length>1?'batch':'single')) :
+                h('div',{className:'mode-switch'},[false,true].map(multi=>h('button',{key:String(multi),type:'button','aria-pressed':batch===multi,onClick:()=>mode(multi)},t(multi?'batch':'single')))))),
             h('div',{className:'library-filters'},['allMedia','drafts','pictures','videos'].map(key=>h('button',{key,type:'button','aria-pressed':libraryFilter===key,onClick:()=>setLibraryFilter(key)},t(key),' ',data.materials.filter(m=>matches(m,key)).length))),
             data.materials.some(m=>matches(m,libraryFilter)) ? h('div',{className:'media-grid'},data.materials.filter(m=>matches(m,libraryFilter)).map(mediaCard)) : h('p',{className:'empty'},t('emptyFilter')))),
-        tab==='studio' && h('aside',{className:'board task-board'},h('header',{className:'row'},h('h2',null,t('recent')),h('small',null,tasks.length)),
+        h('div',{className:'studio-rail'},tab==='compose' && !plan && assignment,inEditor && h('aside',{className:'board task-board'},h('header',{className:'row'},h('h2',null,t('recent')),h('small',null,tasks.length)),
           !tasks.length && h('p',{className:'empty'},t('emptyTasks')),
           (allTasks ? tasks : tasks.slice(0,5)).map(job=>h('article',{className:'task-item',key:job.id},
             h('div',{className:'row'},h('small',null,t(modeLabel(job.mode))),h('span',{className:'task-status','data-state':job.status},t(job.status))),
@@ -546,7 +606,7 @@ window.__ModuleLoader__.load({
             job.issue && h('p',null,t(job.issue)),job.issue && job.remote && h('small',null,job.remote),
             job.material && h('button',{type:'button',onClick:()=>distribute([job.material])},t('usePost')),
             job.status==='importFailed' && btn('retryImport',()=>request('content/import',{id:job.id}),job.issue==='AI_RECONNECT'))),
-          tasks.length>5 && h('button',{type:'button',onClick:()=>setAllTasks(!allTasks)},t(allTasks?'lessTasks':'moreTasks'))))
+          tasks.length>5 && h('button',{type:'button',onClick:()=>setAllTasks(!allTasks)},t(allTasks?'lessTasks':'moreTasks')))))
       const sectionTitle = tab==='studio' ? 'studio' : tab==='accounts' ? 'accounts' : tab==='history' ? 'history' : 'desk'
       return h('main',{className:'ym-matrix'},h('div',{className:'wrap'},
         h('header',{className:'desk-head'},h('h1',null,t('title')),
@@ -556,17 +616,15 @@ window.__ModuleLoader__.load({
         error && h('div',{role:'alert',className:'notice'},t(error),' ',btn('refresh',() => Promise.resolve())),
         busy && h('small',{role:'status'},t('busy')),
         !data ? h('p',{role:'status'},t('loading')) : h(React.Fragment,null,
-        h('section',{className:'studio-hero'},h('div',null,h('h2',null,t(sectionTitle)),h('p',null,t(tab==='studio'?'studioIntro':tab==='accounts'?'accountIntro':tab==='history'?'emptyHistoryNew':batch?'pickBatch':'pickSingle'))),
+        !inEditor && h('section',{className:'studio-hero'},h('div',null,h('h2',null,t(sectionTitle)),h('p',null,t(tab==='accounts'?'accountIntro':tab==='history'?'emptyHistoryNew':'pickBatch'))),
           tab==='accounts' && h('button',{type:'button',disabled:busy || !!ticket,onClick:()=>setChooseSpace('default')},'＋ ',t('connectNew')),
           tab==='studio' && h('button',{type:'button',onClick:()=>setTab('compose')},t('accessDesk'),' →')),
         studio,
+        upload,
         tab === 'accounts' && accountPanel,
-        tab === 'compose' && (plan ? h('section',{className:'sheet review-sheet'},h('h2',null,t(plan.confirmed?'history':'review')),targets(plan),h('div',{className:'choices action'},
+        tab === 'compose' && plan && h('section',{className:'sheet review-sheet'},h('h2',null,t(plan.confirmed?'history':'review')),targets(plan),h('div',{className:'choices action'},
           btn('change',async () => view(undefined)),
-          !plan.confirmed && btn('confirm',async () => { await request('confirm',{id:plan.id}); select({});setSelection([]);requestId.current=undefined },false,true))) :
-          h(React.Fragment,null,h('div',{className:'desk-intro'},h('h2',null,t('assign')),
-            h('div',{className:'mode-switch'},[false,true].map(value=>h('button',{key:String(value),type:'button',disabled:busy,'aria-pressed':value===batch,onClick:()=>mode(value)},t(value?'batch':'single'))))),
-            mediaBoard)),
+          !plan.confirmed && btn('confirm',async () => { await request('confirm',{id:plan.id}); select({});setSelection([]);requestId.current=undefined },false,true))),
         tab === 'history' && h('section',{className:'sheet'},h('h2',null,t('history')),!data.plans.length && h('p',{className:'secondary'},t('emptyHistoryNew')),
           data.plans.map(p => h('div',{className:'result',key:p.id},h('span',null,t('historyPlan'),' ',p.id.slice(0,8),' · ',p.targets.length,' ',t('batches')),
             !p.confirmed && h('small',null,t('pending')),btn('reviewPlan',async () => { view(p.id);setTab('compose') })))))))

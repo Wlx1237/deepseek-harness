@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { mkdirSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { platforms, requirePlatform } from './platforms.js'
@@ -11,8 +11,13 @@ const uuid = /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i
 const types = new Map([['image/jpeg', 'jpg'], ['image/png', 'png'], ['image/webp', 'webp'], ['video/mp4', 'mp4'], ['video/quicktime', 'mov']])
 
 /** A profile owns one durable queue. An exclusive SQLite lock prevents a second Host from recovering live tasks. */
-export function createMatrix(directory, submit, provider = contentProvider()) {
+export function createMatrix(directory, submit, provider) {
   mkdirSync(directory, { recursive: true, mode: 0o700 })
+  if (!provider) {
+    const settings = join(directory,'model-source.json')
+    const agentFile = existsSync(settings) && JSON.parse(readFileSync(settings,'utf8')).agentEnvFile
+    provider = contentProvider({...process.env,YM_AGENT_ENV_FILE:process.env.YM_AGENT_ENV_FILE || agentFile})
+  }
   const lock = new DatabaseSync(join(directory, 'host.lock.sqlite'))
   let db
   try {
@@ -136,11 +141,33 @@ export function createMatrix(directory, submit, provider = contentProvider()) {
     return detail(id)
   }
   const generations = generationQueue(db, provider, (form, job) => service.addMaterial(form, job), lifetime.signal, uploadLimit)
+  db.exec('CREATE TABLE IF NOT EXISTS studio_chat(id TEXT PRIMARY KEY, thread TEXT NOT NULL, question TEXT NOT NULL, answer TEXT NOT NULL)')
+  const chatRows = () => db.prepare('SELECT * FROM studio_chat ORDER BY rowid DESC LIMIT 40').all().reverse()
+  const replying = new Set()
   const service = {
     generations,
     models: () => provider.models(lifetime.signal),
     connectContent: key => provider.connect(key,lifetime.signal),
-    state: () => ({ platforms, content:provider.info(), tasks:generations.list(), spaces:spaces(), accounts: accounts(), materials: materials(), plans: db.prepare('SELECT id FROM plan ORDER BY rowid DESC').all().map(p => detail(p.id)) }),
+    async chat({id,thread,question}) {
+      if (!uuid.test(id) || !uuid.test(thread) || typeof question!=='string' || !question.trim() || question.length>2000) throw new RangeError('AI_INPUT')
+      const existing=db.prepare('SELECT * FROM studio_chat WHERE id=?').get(id)
+      if (existing) {
+        if (existing.thread!==thread || existing.question!==question) throw new RangeError('CONFLICT')
+        return {answer:existing.answer}
+      }
+      if (!provider.chat) throw new RangeError('AI_CHAT_CONFIG')
+      if (replying.has(thread)) throw new RangeError('BUSY')
+      replying.add(thread)
+      try {
+        const previous=db.prepare('SELECT question,answer FROM studio_chat WHERE thread=? ORDER BY rowid DESC LIMIT 8').all(thread).reverse()
+        const messages=previous.flatMap(row=>[{role:'user',content:row.question},{role:'assistant',content:row.answer}])
+        const answer=await provider.chat([...messages,{role:'user',content:question}],lifetime.signal)
+        lifetime.signal.throwIfAborted()
+        db.prepare('INSERT INTO studio_chat VALUES(?,?,?,?)').run(id,thread,question,answer)
+        return {answer}
+      } finally { replying.delete(thread) }
+    },
+    state: () => ({ platforms, content:provider.info(), chats:chatRows(), tasks:generations.list(), spaces:spaces(), accounts: accounts(), materials: materials(), plans: db.prepare('SELECT id FROM plan ORDER BY rowid DESC').all().map(p => detail(p.id)) }),
     createSpace(name) {
       if (typeof name !== 'string' || !name.trim() || name.trim().length > 48) throw new RangeError('SPACE')
       if (db.prepare('SELECT id FROM space WHERE name=?').get(name.trim())) throw new RangeError('SPACE')
