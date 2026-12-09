@@ -52,21 +52,25 @@ export async function newBackgroundTab(ctx) {
   finally { await session.detach().catch(() => {}) }
 }
 
-/**
- * Keep the official login page interactive while its own session changes.
- * @param {import('@playwright/test').Page} page
- * @param {() => Promise<string | undefined>} readUid
- * @param {AbortSignal | undefined} signal
- */
-export async function waitForCreatorLogin(page, readUid, signal) {
-  await page.bringToFront()
-  const deadline = Date.now() + 180000
-  while (Date.now() < deadline) {
-    if (signal?.aborted || page.isClosed()) throw new Error('认证已取消，尚未提交作品。')
-    const uid = await readUid()
-    if (signal?.aborted || page.isClosed()) throw new Error('认证已取消，尚未提交作品。')
-    if (uid) return uid
-    await new Promise(resolve => setTimeout(resolve, 1500))
-  }
-  throw new Error('等待官网认证超时，尚未提交作品。')
+// A QR confirmation can navigate the original tab or open a new one in this profile.
+export function officialPage(context,origin) {
+  return context.pages().findLast(page=>!page.isClosed() && page.url().startsWith(origin+'/'))
+}
+
+export async function waitForCreatorLogin(context,origin,read,signal,timeout=180000) {
+  const deadline=Date.now()+timeout
+  do {
+    if (signal?.aborted || !context.pages().length) return
+    const page=officialPage(context,origin)
+    if (page) {
+      let info
+      try { info=await read(page) }
+      catch (error) {
+        if (!page.isClosed() && !/execution context was destroyed|frame was detached|navigation/i.test(error.message)) throw error
+      }
+      if (info && !signal?.aborted && page===officialPage(context,origin)) return {page,info}
+    }
+    if (signal?.aborted || !context.pages().length || Date.now()>=deadline) return
+    await new Promise(resolve=>setTimeout(resolve,Math.min(1500,deadline-Date.now())))
+  } while (Date.now()<deadline)
 }

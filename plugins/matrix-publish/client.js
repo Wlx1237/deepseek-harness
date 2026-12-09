@@ -140,21 +140,92 @@ window.__ModuleLoader__.load({
       .ym-matrix .login-img { display:block; width:min(100%,540px); margin-block:12px; }
       .ym-matrix .space-form { display:flex; flex-wrap:wrap; }
       .ym-matrix .space-form input { flex:1; min-width:min(170px,100%); }
-      .ym-matrix .desk-body:has(.review-sheet) { width:100%; max-width:980px; margin-inline:auto; }
-      .ym-matrix .review-group + .review-group { border-top:1px solid var(--line); padding-top:18px; margin-top:18px; }
-      .ym-matrix .material-head { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
-      .ym-matrix .material-head .cover { width:56px; height:56px; border-radius:8px; flex:none; }
-      .ym-matrix .target-card + .target-card { margin-top:8px; }
-      .ym-matrix .target-note { background:var(--wash); margin-top:12px; padding:8px 12px; border-radius:8px; font-size:13px; }
-      .ym-matrix .target-note.issue { background:var(--warn-bg); color:var(--warn); }
-      .ym-matrix .target-note button { margin-inline-start:6px; }
+      .ym-matrix .desk-body:has(.review-sheet) { width:100%; max-width:1220px; margin-inline:auto; }
+      .ym-matrix .sheet.review-sheet { border:0; padding:0; box-shadow:none; background:transparent; }
+      .ym-matrix .review-group { display:grid; grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr); gap:clamp(14px,2vw,28px); align-items:start; }
+      .ym-matrix .review-group + .review-group { margin-block-start:26px; }
+      .ym-matrix :is(.post-preview,.channel-results) { min-width:0; background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:0 4px 14px #22190c06; }
+      .ym-matrix .post-art { position:relative; overflow:hidden; border-radius:15px 15px 0 0; }
+      .ym-matrix .post-art .cover { aspect-ratio:1.72; }
+      .ym-matrix .post-art .cover :is(img,video) { position:absolute; inset:0; object-position:center 40%; }
+      .ym-matrix .kind-chip { position:absolute; inset-inline-start:14px; inset-block-end:12px; padding:2px 10px; color:#fff; background:#211c16ba; border-radius:20px; font-size:12px; }
+      .ym-matrix .post-copy { padding:clamp(15px,2vw,25px); }
+      .ym-matrix .post-copy h2 { font-size:clamp(21px,2.15vw,30px); line-height:1.35; overflow-wrap:anywhere; }
+      .ym-matrix .post-copy h3 { margin:17px 0 5px; color:var(--muted); font-size:12px; }
+      .ym-matrix .post-copy .media-body { line-height:1.8; margin-bottom:12px; }
+      .ym-matrix .channel-results { padding:clamp(14px,2vw,24px); }
+      .ym-matrix .delivery-head { display:flex; align-items:center; gap:8px; }
+      .ym-matrix .receipt-count { color:var(--brand); font-size:13px; margin-top:5px; font-variant-numeric:tabular-nums; }
+      .ym-matrix .receipt-caption,.ym-matrix .delivery-message { color:var(--muted); font-size:13px; line-height:1.65; margin:6px 0; }
+      .ym-matrix .target-card { margin-top:14px; padding:14px 0 0; border:0; border-radius:0; border-top:1px solid var(--line); }
+      .ym-matrix .target-card .account-name strong { font-size:15px; }
+      .ym-matrix .target-card details.identity { margin-block:5px 7px; margin-inline-start:51px; }
+      .ym-matrix .target-card .identity summary { font-size:12px; }
+      .ym-matrix .target-card .badge::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; }
+      .ym-matrix .target-card [data-state=unsent] { background:var(--warn-bg); color:var(--warn); }
+      .ym-matrix .recovery-actions { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 12px; }
+      .ym-matrix .recovery-actions details[open] { flex-basis:100%; }
+      .ym-matrix .verify-missing { display:flex; align-items:baseline; gap:8px; margin:8px 0; font-size:13px; }
+      @container (max-width:760px) { .ym-matrix .review-group { grid-template-columns:minmax(0,1fr); } .ym-matrix .post-art .cover { aspect-ratio:2.4; } }
       .ym-matrix .asset { max-width:min(160px,100%); max-height:160px; object-fit:contain; margin:6px; }
+      .ym-matrix .wrap.editing-layout { display:block; max-width:1640px; }
+      .ym-matrix .editing-layout .desk-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 20px; border:0; border-bottom:1px solid var(--line); }
+      .ym-matrix .editing-layout .tabs { display:flex; flex-wrap:wrap; margin:0; }
+      .ym-matrix .editing-layout .tabs button { min-height:32px; padding:5px 10px; }
+      .ym-matrix .editing-layout .desk-body { padding:clamp(12px,1.6vw,24px); }
+      .ym-matrix .creative-side { min-width:0; }
+      .ym-matrix .split-studio { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; align-items:start; }
+      .ym-matrix .split-studio .creative-side { display:grid; gap:14px; }
+      .ym-matrix .split-studio .board { padding:clamp(14px,1.5vw,22px); }
+      .ym-matrix .split-studio .media-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+      .ym-matrix .split-studio .media-card .cover { aspect-ratio:1.3; }
+      .ym-matrix .split-studio .media-caption { padding:7px 9px; }
+      .ym-matrix .split-studio .import-tile { min-height:95px; }
+      .ym-matrix .publish-pane { display:grid; min-width:0; gap:16px; padding:clamp(16px,1.8vw,26px); border-radius:16px; background:var(--card); border:1px solid var(--line); box-shadow:0 5px 22px #31251409; }
+      .ym-matrix .pane-heading { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+      .ym-matrix .pane-heading h1 { font-size:24px; }
+      .ym-matrix .pane-heading select { width:auto; max-width:48%; padding:5px; background:var(--wash); font-size:13px; }
+      .ym-matrix button.close-pane { margin-inline-start:auto; width:32px; height:32px; min-height:0; padding:0; border-radius:50%; font-size:20px; }
+      .ym-matrix .channel-picker { display:flex; flex-wrap:wrap; align-items:start; gap:8px; padding-block:2px; }
+      .ym-matrix .channel-avatar { flex-direction:column; width:66px; padding:5px 2px; gap:6px; border:0; background:transparent; }
+      .ym-matrix .channel-avatar .avatar { width:40px; height:40px; outline:1px solid var(--line); outline-offset:2px; }
+      .ym-matrix .channel-avatar[aria-pressed=true] .avatar { outline:2px solid var(--brand); }
+      .ym-matrix .channel-avatar[aria-pressed=true] { color:var(--brand); background:var(--tint); }
+      .ym-matrix .channel-name { width:100%; text-align:center; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; }
+      .ym-matrix .issue-banner { padding:9px 12px; background:var(--warn-bg); color:var(--warn); border-radius:8px; }
+      .ym-matrix .issue-banner summary { color:inherit; }
+      .ym-matrix .issue-banner p { margin:6px 0 0; font-size:12px; }
+      .ym-matrix .writing-paper { display:grid; gap:15px; padding:clamp(12px,1.4vw,20px); border:1px solid var(--line); border-radius:12px; }
+      .ym-matrix .field-label { display:flex; justify-content:space-between; gap:8px; align-items:center; color:var(--muted); font-size:12px; }
+      .ym-matrix .field-label small { font-size:11px; font-variant-numeric:tabular-nums; }
+      .ym-matrix .publish-pane .writing-paper :is(input,textarea) { border:0; padding:4px 0; background:transparent; }
+      .ym-matrix .publish-pane .title-field input { font-size:clamp(18px,1.7vw,24px); }
+      .ym-matrix .caption-field { border-top:1px solid var(--line); padding-top:12px; }
+      .ym-matrix .caption-field textarea { resize:vertical; line-height:1.8; min-height:84px; }
+      .ym-matrix .post-tags { display:flex; flex-wrap:wrap; gap:5px; }
+      .ym-matrix .post-tags span { padding:2px 7px; border-radius:5px; background:var(--tint); color:var(--brand); overflow-wrap:anywhere; font-size:12px; }
+      .ym-matrix .attached-media { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding-top:10px; border-top:1px solid var(--line); }
+      .ym-matrix .attached-media .cover { width:68px; height:78px; border-radius:8px; }
+      .ym-matrix .attached-media>div { flex:1; min-width:min(120px,100%); }
+      .ym-matrix .pane-footer { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding-top:14px; border-top:1px solid var(--line); }
+      .ym-matrix .pane-footer>small { margin-inline-end:auto; }
+      @media (prefers-reduced-motion:no-preference) {
+        .ym-matrix .publish-pane { animation:ym-pane-in .18s ease-out; } .ym-matrix .channel-avatar { transition:background-color .14s; }
+        @keyframes ym-pane-in { from { opacity:.65; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+      }
+      @container(max-width:770px) {
+        .ym-matrix .split-studio { display:flex; flex-direction:column-reverse; gap:14px; } .ym-matrix .split-studio>* { width:100%; }
+        .ym-matrix .editing-layout .desk-head { padding:10px 12px; }
+      }
+      @container(max-width:460px) { .ym-matrix .split-studio .media-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+      .ym-matrix .post-copy>button { margin-top:16px; }
+      .ym-matrix .library-card { position:relative; min-width:0; }
+      .ym-matrix .library-card .edit-media { position:absolute; inset-inline-end:6px; inset-block-end:6px; min-height:25px; padding:2px 5px; font-size:12px; }
+      .ym-matrix .library-card .media-caption small { padding-inline-end:65px; }
+      @container(max-width:760px) { .ym-matrix .post-editor { grid-template-columns:minmax(0,1fr); } }
       .ym-matrix .action { margin-top:16px; }
       .ym-matrix .studio-library footer.action { position:sticky; bottom:8px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:var(--card); box-shadow:var(--shadow); }
       .ym-matrix .work-link { text-decoration:none; color:var(--brand); }
-      .ym-matrix .batch-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; padding-block:16px; }
-      .ym-matrix .batch-row+.batch-row { border-top:1px solid var(--line); }
-      .ym-matrix .batch-row:first-child { padding-top:0; } .ym-matrix .batch-row:last-child { padding-bottom:0; }
       .ym-matrix .batch-meta { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin-top:5px; }
       .ym-matrix dialog.upload-sheet { color:var(--ink); width:min(520px,calc(100% - 28px)); max-height:85vh; margin:auto; overflow:auto; }
       .ym-matrix dialog.upload-sheet::backdrop { background:#1a161166; }
@@ -176,9 +247,85 @@ window.__ModuleLoader__.load({
         .ym-matrix .desk-head { display:block; padding:12px; } .ym-matrix .tabs { margin-top:10px; }
         .ym-matrix .tabs button svg { display:none; } .ym-matrix .tabs button { padding:4px 7px; font-size:13px; }
         .ym-matrix .desk-body { padding:12px; } .ym-matrix .media-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-        .ym-matrix .media-caption { padding:6px 8px; } .ym-matrix .batch-row { grid-template-columns:minmax(0,1fr); justify-items:start; }
+        .ym-matrix .media-caption { padding:6px 8px; }
       }
 
+      .ym-matrix :is(.account-desk,.batch-history) { container-type:inline-size; }
+      .ym-matrix .platform-bar { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-bottom:30px; }
+      .ym-matrix .platform-bar button { min-width:0; padding:14px 12px; min-height:54px; justify-content:start; gap:9px; border-radius:12px; }
+      .ym-matrix .platform-bar :is(img,.all-mark) { width:25px; height:25px; flex:none; border-radius:7px; }
+      .ym-matrix .all-mark { display:grid; place-items:center; color:var(--brand); background:var(--tint); }
+      .ym-matrix .platform-bar button[aria-pressed=true] { border-color:var(--brand); background:var(--tint); }
+      .ym-matrix .platform-bar button small,.ym-matrix .record-filters button span { margin-inline-start:auto; font:500 12px/1.4 system-ui; padding:2px 7px; border-radius:20px; background:var(--wash); color:var(--muted); }
+      .ym-matrix .platform-bar button[aria-pressed=true] small { background:var(--card); color:var(--brand); }
+      .ym-matrix .space-card { box-shadow:none; padding:0; margin-block:22px; border:0; background:transparent; }
+      .ym-matrix .space-name { min-width:0; display:flex; align-items:center; gap:9px; color:var(--brand); }
+      .ym-matrix .space-name h2 { font-size:18px; color:var(--ink); overflow-wrap:anywhere; }
+      .ym-matrix .account-cards { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+      .ym-matrix .account-row { --platform-tone:var(--brand); display:flex; flex-direction:column; padding:0; border-radius:16px; box-shadow:0 2px 5px #251c1010; background:var(--card); }
+      .ym-matrix [data-platform=xhs] { --platform-tone:#e85477; }
+      .ym-matrix [data-platform=KWAI] { --platform-tone:#ed8b42; }
+      .ym-matrix [data-platform=douyin] { --platform-tone:#568a93; }
+      .ym-matrix [data-platform=wxSph] { --platform-tone:#ecac50; }
+      .ym-matrix .profile-top { padding:12px 16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; border-radius:15px 15px 0 0; background:linear-gradient(102deg,color-mix(in srgb,var(--platform-tone) 12%,var(--card)),color-mix(in srgb,var(--platform-tone) 3%,var(--card))); }
+      .ym-matrix .platform-label,.ym-matrix .profile-person,.ym-matrix .record-work,.ym-matrix .record-platforms { display:flex; align-items:center; gap:9px; min-width:0; }
+      .ym-matrix .platform-label { font-size:13px; font-weight:600; }
+      .ym-matrix .platform-label img,.ym-matrix .record-platforms img { width:22px; height:22px; border-radius:6px; }
+      .ym-matrix .profile-top .badge::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; }
+      .ym-matrix .profile-person { align-items:flex-start; gap:14px; padding:18px; flex:1; }
+      .ym-matrix .profile-person .avatar { width:48px; height:48px; font-size:19px; font-weight:600; }
+      .ym-matrix .profile-person .platform-emblem { display:none; }
+      .ym-matrix .profile-person h3,.ym-matrix .record-work h3 { font-weight:600; font-size:16px; line-height:1.45; letter-spacing:-.015em; overflow-wrap:anywhere; }
+      .ym-matrix .profile-person>div,.ym-matrix .record-work>div { min-width:0; }
+      .ym-matrix .profile-person .identity { margin-top:4px; }
+      .ym-matrix .profile-person .identity small { overflow-wrap:anywhere; }
+      .ym-matrix .account-row .profile-actions { margin:0 15px; padding:9px 0; border-top:1px solid var(--line); gap:5px; }
+      .ym-matrix .profile-actions button { padding:5px 9px; background:transparent; border-color:transparent; }
+      .ym-matrix .profile-actions button:first-child { color:var(--brand); background:var(--tint); }
+      .ym-matrix .profile-actions button:last-child { margin-inline-start:auto; color:var(--muted); }
+      .ym-matrix .account-row .notice { margin:0 12px 12px; }
+      .ym-matrix .history-tools { display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:18px; }
+      .ym-matrix .record-filters { display:flex; flex-wrap:wrap; gap:4px; padding:4px; background:var(--wash); border:1px solid var(--line); border-radius:12px; }
+      .ym-matrix .record-filters button { border-color:transparent; background:transparent; color:var(--muted); }
+      .ym-matrix .record-filters button[aria-pressed=true] { color:var(--ink); background:var(--card); border-color:var(--line); box-shadow:var(--shadow); }
+      .ym-matrix .record-filters button[aria-pressed=true] span { color:var(--brand); background:var(--tint); }
+      .ym-matrix .history-tools input { width:min(100%,260px); min-height:38px; padding-inline:13px; }
+      .ym-matrix .record-list { display:grid; gap:10px; }
+      .ym-matrix .batch-row { display:grid; grid-template-columns:minmax(200px,1.08fr) minmax(180px,1fr) auto; align-items:center; gap:18px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 18px; box-shadow:var(--shadow); }
+      .ym-matrix .record-work { gap:14px; }
+      .ym-matrix .record-work .cover { width:66px; height:70px; border-radius:9px; flex:none; }
+      .ym-matrix .record-id { display:flex; flex-wrap:wrap; gap:3px 10px; margin-top:5px; font-variant-numeric:tabular-nums; }
+      .ym-matrix .record-id :is(small,time) { font-size:12px; color:var(--muted); }
+      .ym-matrix .record-platforms { flex-wrap:wrap; gap:6px; }
+      .ym-matrix .batch-meta { gap:5px; margin-top:8px; }
+      .ym-matrix .record-list .badge[data-state=unsent] { color:var(--warn); background:var(--warn-bg); }
+      .ym-matrix .record-list .empty { padding:36px; }
+      .ym-matrix .record-list .empty button { margin-top:10px; }
+      .ym-matrix .crop-panel { margin-block:10px; }
+      .ym-matrix .crop-tools { padding:12px; display:grid; gap:10px; border-radius:10px; background:var(--wash); }
+      .ym-matrix .crop-views { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:8px; }
+      .ym-matrix .crop-views :is(video,canvas) { display:block; width:100%; max-height:210px; object-fit:contain; border-radius:6px; }
+      @media (hover:hover) {
+        .ym-matrix :is(.account-row,.batch-row):hover { border-color:color-mix(in srgb,var(--brand) 34%,var(--line)); box-shadow:0 4px 12px #2420180c; }
+      }
+      @media (prefers-reduced-motion:no-preference) {
+        .ym-matrix :is(.account-row,.batch-row,.platform-bar button,.record-filters button) { transition:background-color .16s,border-color .16s,box-shadow .16s; }
+      }
+      @container (max-width:830px) { .ym-matrix .account-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+      @container (max-width:750px) {
+        .ym-matrix .platform-bar { display:flex; gap:6px; margin-bottom:20px; }
+        .ym-matrix .platform-bar button { min-height:36px; padding:5px 9px; }
+        .ym-matrix .platform-bar :is(img,.all-mark) { width:19px; height:19px; }
+        .ym-matrix .batch-row { grid-template-columns:minmax(0,1fr) auto; gap:10px; }
+        .ym-matrix .record-work { grid-column:1/-1; }
+      }
+      @container (max-width:520px) {
+        .ym-matrix .account-cards { grid-template-columns:minmax(0,1fr); gap:12px; }
+        .ym-matrix .history-tools input { width:100%; }
+        .ym-matrix .record-filters button { padding:4px 7px; }
+        .ym-matrix .record-filters { max-width:100%; }
+        .ym-matrix .batch-row { padding:12px; }
+      }
     ` } } }
   },
   factory(require) {
@@ -191,6 +338,12 @@ window.__ModuleLoader__.load({
     const panel = 'yingmeng-matrix'
     const labels = {
       zh: {
+        selectTargetsShort:'目标账号',allRecords:'全部批次',attention:'待处理',completed:'全部已收回执',historySearch:'搜索作品、账号或批次号',noRecords:'没有符合条件的批次',resetFilter:'清除筛选',historyIntro:'按作品查看各账号的发布进度和平台回执。',cropCover:'裁剪封面',useCover:'使用此封面',cropRatio:'封面比例',cropOffset:'取景位置',cropHint:'暂停在想用作封面的画面，再调整取景。',cropError:'无法读取视频画面，请重新选择可播放的视频。',
+        publishPost:'发布作品',allPlatforms:'全部频道',accountIssues:'个账号需要处理',selectedChannels:'已选账号',noFiltered:'该频道没有可选账号',mediaFiles:'作品素材',exitEditor:'关闭编辑',reviewLogin:'发布时请在官网窗口完成登录',editing:'编辑中',
+        noEditTargets:'当前没有可提交的目标账号。',
+        editPost:'编辑作品',postTitle:'作品标题',saveDraft:'保存修改',publishEdited:'发布到所选账号',replaced:'已转入新批次',EDIT_CONFLICT:'这篇素材已在别处修改。请重新打开编辑页后再保存。',draftSaved:'已保存到素材库',selectTargets:'选择发布账号',previewPost:'作品预览',requiredTitle:'请输入作品标题',
+        unsent:'尚未提交',verifyTarget:'正在官网核验账号',uploadTarget:'正在上传素材',fillTarget:'正在填写标题和正文',waitReceipt:'正在等待官网回执',
+        postBody:'发布正文',noBody:'此作品未填写正文',channelsResult:'发布账号',receipts:'已收回执',openCreator:'打开账号后台',closeCreator:'关闭账号后台',retryPost:'发布到此账号',continuePost:'登录并继续发布',verifyRetry:'核对后补发',missingPost:'已核对该账号的作品和审核列表，确认没有这篇作品',creatorOpened:'请在打开的账号后台核对作品，完成后关闭窗口。',noReceipt:'未收到平台回执，请先核对作品与审核列表。',loginStep:'在官网完成账号验证后，本条作品将继续发布。',
         generationOptions:'生成设置',selection:'已选素材',accountId:'账号 ID',detailsTitle:'发布详情',backHistory:'返回批次记录',workId:'作品编号',
         manualCheck:'打开这个账号的创作者中心，在作品列表中核对标题。当前记录没有发布回执。',loginHelp:'此账号需要重新登录。确认账号后，会继续该账号所有等待登录的发布项。',
         waitingApproval:'核对素材与目标账号后，确认提交本批次。',checkAccount:'登录状态未能核实，本次尚未提交作品。请在账号管理中校验登录。',
@@ -206,10 +359,16 @@ window.__ModuleLoader__.load({
         preview:'预览分配', count:'已选发布项',review:'核对发布明细', change:'返回分配',confirm:'确认发布',
         history:'批次记录', batches:'目标', reviewPlan:'查看明细', emptyHistory:'确认前可在上方预览每个账号对应的笔记。',pending:'待确认',waiting:'排队中', sending:'提交中', sent:'已取得作品回执',login:'待重新登录',check:'待人工核对',link:'查看作品',refresh:'刷新',loading:'正在读取矩阵数据…',
         scan:'在下方扫码，或在运行 Harness 的电脑上完成官网登录，再点「确认账号」。',scanImage:'官方登录窗口',bind:'确认账号',cancel:'关闭登录',busy:'正在处理…', historyPlan:'批次',
-        fans:'粉丝',all:'全部频道',available:'可连接平台',myChannels:'我的频道',defaultSpace:'默认空间',addChannel:'添加频道',connectNew:'连接新频道',createSpace:'创建空间',spaceName:'空间名称',SPACE:'请输入未使用的空间名称（最多 48 个字符）。',noChannels:'暂无频道',back:'返回',spaces:'频道空间',picked:'已选账号',spaceSave:'创建',stop:'取消',choosePlatform:'选择要连接的平台', importHint:'上传已有图文或视频，然后为每条素材选择发布账号。', compose:'批量发布',verify:'校验登录',remove:'解绑',removeConfirm:'确认解绑此账号并取消其待发项？',removed:'已解绑取消',online:'已验证',offline:'需要登录',unknown:'待校验',newAccount:'添加账号',refreshImage:'刷新登录画面', videoOnly:'仅视频', KIND:'该平台暂不支持这种素材。',PLATFORM:'不支持此平台。',CREATOR_SIZE:'该平台的素材总量上限为 45 MiB。',sizeHint:'至多 45 MiB',emptyHistoryNew:'完成分配预览后，可在这里查看批次。',cancelRemove:'保留账号',
+        fans:'粉丝',all:'全部频道',available:'可连接平台',myChannels:'我的频道',defaultSpace:'默认空间',addChannel:'添加频道',connectNew:'连接新频道',createSpace:'创建空间',spaceName:'空间名称',SPACE:'请输入未使用的空间名称（最多 48 个字符）。',noChannels:'暂无频道',back:'返回',spaces:'频道空间',picked:'已选账号',spaceSave:'创建',stop:'取消',choosePlatform:'选择要连接的平台', importHint:'上传已有图文或视频，然后为每条素材选择发布账号。', compose:'批量发布',verify:'校验登录',remove:'解绑',removeConfirm:'确认解绑此账号并取消其待发项？',removed:'已解绑取消',online:'已验证',offline:'需要登录',unknown:'待核验',newAccount:'添加账号',refreshImage:'刷新登录画面', videoOnly:'仅视频', KIND:'该平台暂不支持这种素材。',PLATFORM:'不支持此平台。',CREATOR_SIZE:'该平台的素材总量上限为 45 MiB。',sizeHint:'至多 45 MiB',emptyHistoryNew:'完成分配预览后，可在这里查看批次。',cancelRemove:'保留账号',
         HOST:'执行环境未就绪，请检查连接并刷新。', OWNER:'当前连接没有运营权限。', MEDIA:'请填写标题，选择 1–9 张图片或一个视频，封面仅用于视频。', SIZE:'素材总量超过 48 MiB。',IDENTITY:'登录账号与所选账号不一致。',DUPLICATE:'这个平台账号已经绑定，请在已有账号旁重新登录。',LOGIN:'官网尚未确认登录，请先完成扫码。',SESSION:'登录窗口已过期，请重新连接。',BUSY:'该账号正在使用，请稍后再试。',OFFICIAL:'官方验证页暂不支持在此显示。',PLAN:'未找到批次。',SELECTION:'账号或素材选择已变更，请刷新。',CONFLICT:'批次内容发生冲突，请返回重新预览。',FORMAT:'请求内容无效。', ROUTE:'插件服务不可用，请刷新。'
       },
       en: {
+        selectTargetsShort:'Accounts',allRecords:'All batches',attention:'Needs attention',completed:'All receipts received',historySearch:'Search by post, account or batch ID',noRecords:'No matching batches',resetFilter:'Clear filters',historyIntro:'Track each post across accounts and check platform receipts.',cropCover:'Crop cover',useCover:'Use cover',cropRatio:'Cover ratio',cropOffset:'Crop position',cropHint:'Pause on the frame you want, then adjust the crop.',cropError:'Cannot read this frame. Choose a playable video.',
+        publishPost:'Publish post',allPlatforms:'All channels',accountIssues:'accounts need attention',selectedChannels:'Selected accounts',noFiltered:'No accounts for this channel',mediaFiles:'Post media',exitEditor:'Close editor',reviewLogin:'Complete sign-in in the official window when publishing',editing:'Editing',
+        noEditTargets:'No accounts available for this submission.',
+        editPost:'Edit post',postTitle:'Post title',saveDraft:'Save changes',publishEdited:'Publish to selected accounts',replaced:'Moved to a new batch',EDIT_CONFLICT:'This post changed elsewhere. Reopen the editor before saving.',draftSaved:'Saved to media library',selectTargets:'Select publishing accounts',previewPost:'Post preview',requiredTitle:'Enter a post title',
+        unsent:'Not submitted',verifyTarget:'Verifying account',uploadTarget:'Uploading media',fillTarget:'Filling title and caption',waitReceipt:'Waiting for the platform receipt',
+        postBody:'Caption',noBody:'No caption provided',channelsResult:'Publishing accounts',receipts:'Receipts',openCreator:'Open creator center',closeCreator:'Close creator center',retryPost:'Publish to this account',continuePost:'Sign in and publish',verifyRetry:'Republish after checking',missingPost:'I checked this account’s posts and review queue and confirmed this post is missing',creatorOpened:'Check the post in the account window, then close it here.',noReceipt:'No receipt received. Check the posts and review queue first.',loginStep:'Verify the account in the official window to continue this post.',
         generationOptions:'Generation settings',selection:'Selected media',accountId:'Account ID',detailsTitle:'Publishing details',backHistory:'Back to batch history',workId:'Post ID',
         manualCheck:'Check the title in this account’s creator center. This entry has no publishing receipt.',loginHelp:'Sign in again. Verifying this account resumes all its posts waiting for sign-in.',
         waitingApproval:'Review the media and accounts before confirming this batch.',checkAccount:'Sign-in could not be verified. This post was not submitted. Check sign-in under Accounts.',
@@ -223,7 +382,7 @@ window.__ModuleLoader__.load({
         accounts:'Accounts',channels:'Connect a platform',connected:'Connected accounts',connect:'Sign in',reconnect:'Sign in again',emptyAccounts:'Choose a platform above to connect your first account.',none:'Add images or a video to start.',
         assign:'Assign content to accounts',image:'Images',video:'Video',add:'Upload media',name:'Title (up to 20 characters)',body:'Post text',media:'Images or one video (48 MiB total)',cover:'Video cover (optional)',save:'Save content',
         preview:'Preview assignments',count:'Selected targets',review:'Review assignments',change:'Back to assignments',confirm:'Confirm publishing',history:'Batch history',batches:'targets',reviewPlan:'View details',emptyHistory:'Preview assignments above before confirming.',pending:'Awaiting confirmation',waiting:'Queued',sending:'Submitting',sent:'Receipt received',login:'Sign-in needed',check:'Check in creator center',link:'View post',refresh:'Refresh',loading:'Loading publishing data…',scan:'Scan below or complete sign-in in the official window on the Harness computer, then verify the account.',scanImage:'Official sign-in window',bind:'Verify signed-in account',cancel:'Close sign-in',busy:'Working…',historyPlan:'Batch',
-        fans:'Followers',all:'All channels',available:'Available platforms',myChannels:'My channels',defaultSpace:'Default space',addChannel:'Add channel',connectNew:'Connect a channel',createSpace:'Create space',spaceName:'Space name',SPACE:'Enter a unique space name of up to 48 characters.',noChannels:'No channels yet',back:'Back',spaces:'Channel spaces',picked:'Selected accounts',spaceSave:'Create',stop:'Cancel',choosePlatform:'Choose a platform to connect',importHint:'Upload existing images or a video, then choose accounts for each item.', compose:'Bulk publishing',verify:'Check sign-in',remove:'Disconnect',removeConfirm:'Disconnect this account and cancel its pending targets?',removed:'Cancelled after disconnect',online:'Verified',offline:'Sign-in required',unknown:'Unchecked',newAccount:'Add account',refreshImage:'Refresh sign-in view',videoOnly:'Video only',KIND:'This platform does not support this media type.',PLATFORM:'Unsupported platform.',CREATOR_SIZE:'This platform accepts up to 45 MiB in total.',sizeHint:'45 MiB limit',emptyHistoryNew:'Batches appear here after you preview assignments.',cancelRemove:'Keep account',
+        fans:'Followers',all:'All channels',available:'Available platforms',myChannels:'My channels',defaultSpace:'Default space',addChannel:'Add channel',connectNew:'Connect a channel',createSpace:'Create space',spaceName:'Space name',SPACE:'Enter a unique space name of up to 48 characters.',noChannels:'No channels yet',back:'Back',spaces:'Channel spaces',picked:'Selected accounts',spaceSave:'Create',stop:'Cancel',choosePlatform:'Choose a platform to connect',importHint:'Upload existing images or a video, then choose accounts for each item.', compose:'Bulk publishing',verify:'Check sign-in',remove:'Disconnect',removeConfirm:'Disconnect this account and cancel its pending targets?',removed:'Cancelled after disconnect',online:'Verified',offline:'Sign-in required',unknown:'Unverified',newAccount:'Add account',refreshImage:'Refresh sign-in view',videoOnly:'Video only',KIND:'This platform does not support this media type.',PLATFORM:'Unsupported platform.',CREATOR_SIZE:'This platform accepts up to 45 MiB in total.',sizeHint:'45 MiB limit',emptyHistoryNew:'Batches appear here after you preview assignments.',cancelRemove:'Keep account',
         HOST:'Host unavailable. Check the connection and refresh.',OWNER:'Operator access required.',MEDIA:'Enter a title and select 1–9 images or one video. Only videos accept a cover.',SIZE:'Media exceeds 48 MiB.',IDENTITY:'The signed-in account differs from the selected account.',DUPLICATE:'This account is already linked. Sign in through its existing entry.',LOGIN:'Complete sign-in on the official page first.',SESSION:'Sign-in expired. Connect again.',BUSY:'This account is busy. Try again shortly.',OFFICIAL:'This verification page cannot be displayed here.',PLAN:'Batch not found.',SELECTION:'Refresh the available accounts and content.',CONFLICT:'The batch changed. Preview it again.',FORMAT:'Invalid request.', ROUTE:'Plugin service unavailable.'
       },
     }
@@ -332,11 +491,48 @@ window.__ModuleLoader__.load({
             connection.native && h('button',{type:'button',disabled:busy || !connection.configured || !prompt.trim(),onClick:sendChat},t('sendMessage')),
             h('button',{className:'primary',type:'button',disabled:busy || !model || !connection.configured || (!prompt.trim() && !turns.length),onClick:e=>submit({preventDefault:()=>{},currentTarget:e.currentTarget.form})},h(IconSparkleRegular,{size:16}),t('generateWork')))))
     }
+    const assetUrl=(id,pos)=>new URL('api/yingmeng-matrix/assets/'+id+'/'+pos,document.baseURI).href
+    function mediaAt(material,position) {
+      if (!material) return []
+      if (material.kind!=='video' || position===undefined || material.coverPosition===position) return material.media
+      return material.media.filter(f=>f.position===0).concat(position===null?[]:[{position,mime:'image/jpeg'}])
+    }
+    function CoverCrop({material,t,apply,disabled}) {
+      const video=React.useRef(null),canvas=React.useRef(null)
+      const [opened,show]=React.useState(false)
+      const [ratio,setRatio]=React.useState(0.75),[offset,setOffset]=React.useState(50)
+      const [ready,setReady]=React.useState(false),[error,setError]=React.useState(false)
+      const draw=React.useCallback(()=>{
+        const v=video.current,c=canvas.current
+        if (!c || !v || v.readyState<2 || !v.videoWidth) {setReady(false);return}
+        const width=Math.min(v.videoWidth,v.videoHeight*ratio),height=width/ratio
+        const scale=Math.min(1,960/Math.max(width,height))
+        c.width=Math.max(1,Math.round(width*scale));c.height=Math.max(1,Math.round(height*scale))
+        try {c.getContext('2d').drawImage(v,(v.videoWidth-width)*offset/100,(v.videoHeight-height)*offset/100,width,height,0,0,c.width,c.height);setReady(true);setError(false)}
+        catch {setReady(false);setError(true)}
+      },[ratio,offset])
+      React.useEffect(()=>{if(opened) draw()},[opened,draw])
+      return h('details',{className:'crop-panel',open:opened,onToggle:e=>show(e.currentTarget.open)},
+        h('summary',null,t('cropCover')),opened && h('div',{className:'crop-tools'},h('small',null,t('cropHint')),
+          h('div',{className:'crop-views'},h('video',{ref:video,src:assetUrl(material.id,0),controls:true,muted:true,preload:'auto',onLoadedData:draw,onSeeked:draw,onTimeUpdate:draw,onPause:draw,onError:()=>{setReady(false);setError(true)}}),
+            h('canvas',{ref:canvas,'aria-label':t('cropCover')})),
+          h('label',null,t('cropRatio'),h('select',{value:ratio,onChange:e=>setRatio(Number(e.target.value))},[[0.75,'3:4'],[1,'1:1'],[16/9,'16:9']].map(([value,name])=>h('option',{key:name,value},name)))),
+          h('label',null,t('cropOffset'),h('input',{type:'range',min:0,max:100,value:offset,onChange:e=>setOffset(Number(e.target.value))})),
+          error && h('small',{role:'alert'},t('cropError')),h('button',{type:'button',disabled:disabled || !ready,onClick:()=>{
+            try {video.current.pause();draw();apply(canvas.current.toDataURL('image/jpeg',0.84));show(false)} catch {setError(true)}
+          }},t('useCover'))))
+    }
     function Workbench({t}) {
       const [data,setData] = React.useState()
       const [choices,select] = React.useState({})
       const [planId,view] = React.useState()
       const [ticket,setTicket] = React.useState()
+      const [missing,setMissing] = React.useState({})
+      const [edit,setEdit] = React.useState()
+      const editCache=React.useRef(new Map())
+      const [channelFilter,setChannelFilter]=React.useState('all')
+      const [recordFilter,setRecordFilter]=React.useState('allRecords')
+      const [recordQuery,setRecordQuery]=React.useState('')
       const [filter,setFilter] = React.useState('all')
       const [chooseSpace,setChooseSpace] = React.useState()
       const [createSpace,setCreateSpace] = React.useState(false)
@@ -386,11 +582,11 @@ window.__ModuleLoader__.load({
       }
       const btn = (key,fn,disabled=false,primary=false) => h('button',{type:'button',disabled:busy || disabled,onClick:() => run(fn),className:primary?'primary':undefined},t(key))
       const scan = async token => { const result = await request('login/scan',{ticket:token}); setShot(result.image) }
-      const open = async (platform,id,space='default') => {
+      const open = async (platform,id,space='default',inspection) => {
         const result = await request('login/open',{platform,id,space})
         if (!mounted.current) { await request('login/cancel',{ticket:result.ticket}); return }
         ticketRef.current = result.ticket
-        setChooseSpace(undefined); setShot(undefined); setTicket({platform,token:result.ticket})
+        setChooseSpace(undefined); setShot(undefined); setTicket({platform,token:result.ticket,inspection})
         setShowLoginView(false)
       }
       const close = () => { ticketRef.current = undefined; setTicket(undefined); setShot(undefined) }
@@ -417,15 +613,86 @@ window.__ModuleLoader__.load({
         const p = await request('prepare',{id:requestId.current,pairs}); view(p.id)
       }
       const plan = data?.plans.find(p => p.id === planId)
-      function mediaPreview(id) {
+      function beginEdit(material,p) {
+        if (edit) editCache.current.set([edit.material,edit.source].join('/'),edit)
+        const candidate=editCache.current.get([material.id,p?.id].join('/'))
+        const cached=candidate?.original.title===material.title && candidate.original.body===material.body && candidate.original.coverPosition===material.coverPosition ? candidate : undefined
+        const row=p?.targets.find(x=>x.material===material.id)
+        setEdit(cached || {material:material.id,source:p?.id,title:row?.title??material.title,body:row?.body??material.body,
+          coverPosition:row ? row.coverPosition : material.coverPosition,original:{title:material.title,body:material.body,coverPosition:material.coverPosition},accounts:[],verified:{},requestId:crypto.randomUUID()})
+        setChannelFilter('all');setError(undefined)
+      }
+      function leaveEdit() {
+        if (edit) editCache.current.set([edit.material,edit.source].join('/'),edit)
+        setEdit(undefined)
+      }
+      function updateEdit(changes) {
+        setEdit(current=>({...current,...changes,saved:false,requestId:crypto.randomUUID()}))
+      }
+      const editedMaterial=data?.materials.find(m=>m.id===edit?.material)
+      const editSource=edit?.source && data?.plans.find(p=>p.id===edit.source)
+      const selectable=editedMaterial ? data.accounts.filter(a=>eligible(editedMaterial,a) && (!editSource ||
+        editSource.targets.some(x=>x.material===edit.material && x.account===a.id &&
+          (editSource.confirmed ? ['check','login','unsent'].includes(x.state) : x.state==='waiting')))) : []
+      async function saveEdit(publish) {
+        const payload={material:edit.material,title:edit.title,body:edit.body,original:edit.original,cover:edit.cover,coverPosition:edit.coverPosition}
+        if (publish) Object.assign(payload,{id:edit.requestId,source:edit.source,targets:edit.accounts.map(account=>{
+          const row=editSource?.targets.find(x=>x.account===account && x.material===edit.material)
+          return {account,attempt:row?.attempt,verifiedMissing:!!edit.verified[account]}
+        })})
+        const result=await request('materials/edit',payload)
+        editCache.current.delete([edit.material,edit.source].join('/'))
+        requestId.current=undefined
+        if (publish) {setEdit(undefined);view(result.id);setTab('compose');requestId.current=undefined}
+        else setEdit({...edit,title:edit.title.trim(),cover:undefined,coverPosition:result.coverPosition,original:{title:edit.title.trim(),body:edit.body,coverPosition:result.coverPosition},saved:true})
+      }
+      function mediaPreview(id,position,coverData) {
         const material = data.materials.find(m => m.id === id)
-        if (!material?.media?.length) return null
-        return h('details',null,h('summary',null,t(material.kind),' · ',material.media.length),
-          material.media.map(f => {
-            const src = new URL('api/yingmeng-matrix/assets/'+id+'/'+f.position,document.baseURI).href
+        const files=mediaAt(material,position).filter(f=>!coverData || !f.mime.startsWith('image/'))
+        if (coverData) files.push({mime:'image/jpeg',position:'cover'})
+        if (!files.length) return null
+        return h('details',null,h('summary',null,t(material.kind),' · ',files.length),
+          files.map(f => {
+            const src = f.position==='cover'?coverData:assetUrl(id,f.position)
             return f.mime.startsWith('video/') ? h('video',{key:src,src,controls:true,preload:'none',className:'asset'}) :
-              h('img',{key:src,src,alt:material.title+' · '+(f.position+1),loading:'lazy',className:'asset'})
+              h('img',{key:src,src,alt:f.position==='cover'?t('cropCover'):material.title+' · '+(f.position+1),loading:'lazy',className:'asset'})
           }))
+      }
+      function postEditor() {
+        const valid=!!edit.title.trim()
+        const sourceRow=a=>editSource?.targets.find(x=>x.material===edit.material && x.account===a)
+        const ready=edit.accounts.length>0 && edit.accounts.every(id=>selectable.some(a=>a.id===id) && (sourceRow(id)?.state!=='check' || edit.verified[id]))
+        const shown=selectable.filter(a=>channelFilter==='all' || a.platform===channelFilter)
+        const issues=selectable.filter(a=>a.status==='offline' || ['check','login','unsent'].includes(sourceRow(a.id)?.state))
+        const captions=(edit.body.match(/#[^\s#]+/gu)||[]).slice(0,6)
+        return h('section',{className:'publish-pane'},
+          h('header',{className:'pane-heading'},h('h1',null,t('publishPost')),
+            h('select',{'aria-label':t('platformFilter'),value:channelFilter,onChange:e=>setChannelFilter(e.target.value)},
+              h('option',{value:'all'},t('allPlatforms')),Object.keys(data.platforms).map(key=>h('option',{value:key,key},t(key)))),
+            h('button',{className:'close-pane',type:'button',disabled:busy,onClick:leaveEdit,'aria-label':t('exitEditor'),title:t('exitEditor')},'×')),
+          h('div',{className:'channel-picker',role:'group','aria-label':t('selectTargets')},shown.map(a=>{
+            const selected=edit.accounts.includes(a.id)
+            return h('button',{key:a.id,type:'button',className:'channel-avatar',disabled:busy,'aria-pressed':selected,
+              'aria-label':t(a.platform)+' · '+a.name+' · '+a.uid,title:t(a.platform)+' · '+a.name+' · '+a.uid,
+              onClick:()=>updateEdit({accounts:selected?edit.accounts.filter(id=>id!==a.id):[...edit.accounts,a.id]})},
+              avatar(a,a.platform,a.name),h('span',{className:'channel-name'},a.name))
+          }),!shown.length && h('small',null,t(selectable.length?'noFiltered':'noEditTargets'))),
+          issues.length>0 && h('details',{className:'issue-banner'},h('summary',null,issues.length,' ',t('accountIssues')),
+            issues.map(a=>h('p',{key:a.id},a.name,' · ',t(a.platform),' — ',t(sourceRow(a.id)?.state || 'offline')))),
+          h('div',{className:'writing-paper'},
+            h('label',{className:'title-field'},h('span',{className:'field-label'},t('postTitle'),h('small',null,edit.title.length,' / 20')),
+              h('input',{'aria-label':t('postTitle'),required:true,maxLength:20,value:edit.title,disabled:busy,placeholder:t('requiredTitle'),onChange:e=>updateEdit({title:e.target.value})})),
+            h('label',{className:'caption-field'},h('span',{className:'field-label'},t('postBody'),h('small',null,edit.body.length,' / 1000')),
+              h('textarea',{'aria-label':t('postBody'),maxLength:1000,rows:5,value:edit.body,disabled:busy,onChange:e=>updateEdit({body:e.target.value})})),
+            captions.length>0 && h('div',{className:'post-tags'},Array.from(new Set(captions)).map(tag=>h('span',{key:tag},tag))),
+            h('div',{className:'attached-media'},cover(editedMaterial,false,edit.coverPosition,edit.cover),h('div',null,h('strong',null,t('mediaFiles')),mediaPreview(edit.material,edit.coverPosition,edit.cover))),
+            editedMaterial.kind==='video' && h(CoverCrop,{key:edit.material,t,material:editedMaterial,disabled:busy,apply:cover=>updateEdit({cover})})),
+          edit.accounts.filter(a=>sourceRow(a)?.state==='check').map(id=>h('label',{key:id,className:'verify-missing'},
+            h('input',{type:'checkbox',disabled:busy,checked:!!edit.verified[id],onChange:e=>updateEdit({verified:{...edit.verified,[id]:e.target.checked}})}),
+            selectable.find(a=>a.id===id)?.name,' · ',t('missingPost'))),
+          h('footer',{className:'pane-footer'},h('small',{'aria-live':'polite'},edit.saved?t('draftSaved'):t('selectedChannels')+' · '+edit.accounts.length),
+            btn('saveDraft',()=>saveEdit(false),!valid || !!edit.saved),btn('publishEdited',()=>saveEdit(true),!valid || !ready,true)))
+
       }
       function avatar(account, platform, name) {
         return h('span',{className:'avatar','aria-hidden':true},
@@ -435,10 +702,11 @@ window.__ModuleLoader__.load({
       function identity(uid) {
         return h('details',{className:'identity'},h('summary',null,t('accountId')),h('small',null,uid))
       }
-      function cover(material, play=false) {
-        const thumb = material?.media.find(f=>f.mime.startsWith('image/')) || material?.media[0]
+      function cover(material, play=false,position,coverData) {
+        const files=mediaAt(material,position)
+        const thumb = coverData ? {mime:'image/jpeg'} : files.find(f=>f.mime.startsWith('image/')) || files[0]
         if (!thumb) return h('span',{className:'cover','aria-hidden':true},h(IconFolderOpenOutlineRegular,{size:20}))
-        const src = new URL('api/yingmeng-matrix/assets/'+material.id+'/'+thumb.position,document.baseURI).href
+        const src = coverData || assetUrl(material.id,thumb.position)
         return h('span',{className:'cover','aria-hidden':true},
           thumb.mime.startsWith('video/') ? h('video',{src,preload:'metadata',muted:true}) : h('img',{src,alt:'',loading:'lazy'}),
           play && material.kind==='video' && h('span',{className:'play'},h(IconPlayOutlineRegular,{size:18})))
@@ -446,7 +714,7 @@ window.__ModuleLoader__.load({
       function summaries(p) {
         const counts = new Map()
         for (const row of p.targets) {
-          const state = p.confirmed || row.state==='removed' ? row.state : 'pending'
+          const state = p.confirmed || row.state!=='waiting' ? row.state : 'pending'
           counts.set(state,(counts.get(state) || 0)+1)
         }
         return Array.from(counts,([state,n])=>h('span',{className:'badge','data-state':state,key:state},t(state),' ',n))
@@ -460,25 +728,40 @@ window.__ModuleLoader__.load({
         return Array.from(groups,([id,rows])=>{
           const first=rows[0]
           const material=data.materials.find(m=>m.id===id)
+          const hasUnknown=rows.some(x=>x.state==='check' && !x.message)
           return h('section',{className:'review-group',key:id},
-            h('header',{className:'material-head'},cover(material),h('div',null,h('h2',null,first.title),h('small',null,t(first.kind),' · ',rows.length,' ',t('batches')))),
-            !p.confirmed && h('div',{className:'media-body'},first.body,mediaPreview(id)),
-            rows.map(x=>{
-              const a=data.accounts.find(account=>account.id===x.account)
-              const state=p.confirmed || x.state==='removed' ? x.state : 'pending'
-              const reason=x.message && (Object.hasOwn(labels.en,x.message) ? t(x.message) : x.message)
-              return h('article',{className:'target-card',key:x.platform+':'+x.uid},
-                h('div',{className:'row'},h('div',{className:'account-name'},avatar(a,x.platform,x.name),
-                  h('div',null,h('strong',null,x.name),h('div',null,h('small',null,t(x.platform))))),
-                  h('span',{className:'badge','data-state':state},t(state))),
-                identity(x.uid),
-                (reason || state==='check' || state==='login') && h('div',{className:'target-note'+(['check','login'].includes(state)?' issue':'')},
-                  reason && h('p',null,reason),
-                  state==='check' && !reason && h('p',null,t('manualCheck')),
-                  state==='login' && h('p',null,t('loginHelp')),
-                  (state==='login' || x.message==='checkAccount') && a && h('button',{className:'text-action',type:'button',onClick:()=>{setFilter(x.platform);setTab('accounts')}},t('accounts'))),
-                x.work && (x.platform==='xhs' ? h('a',{className:'work-link',href:'https://www.xiaohongshu.com/explore/'+encodeURIComponent(x.work),target:'_blank',rel:'noreferrer'},t('link')) : h('small',null,t('workId'),' · ',x.work)))
-            }))
+            h('div',{className:'post-preview'},
+              h('div',{className:'post-art'},cover(material,false,first.coverPosition),h('span',{className:'kind-chip'},t(first.kind))),
+              h('div',{className:'post-copy'},h('h2',null,first.title),
+                h('h3',null,t('postBody')),h('p',{className:'media-body'},first.body || t('noBody')),mediaPreview(id,first.coverPosition),
+                material && btn('editPost',async()=>beginEdit(material,p),!!ticket))),
+            h('div',{className:'channel-results'},
+              h('header',{className:'delivery-head'},h('h2',null,t('channelsResult')),h('span',{className:'count'},rows.length)),
+              p.confirmed ? h('p',{className:'receipt-count'},t('receipts'),' ',rows.filter(row=>row.state==='sent').length,' / ',rows.length) : null,
+              hasUnknown && h('p',{className:'receipt-caption'},t('noReceipt')),
+              rows.map(x=>{
+                const a=data.accounts.find(account=>account.id===x.account)
+                const state=p.confirmed || x.state!=='waiting' ? x.state : 'pending'
+                const reason=x.message && (Object.hasOwn(labels.en,x.message) ? t(x.message) : x.message)
+                const key=[p.id,id,x.account,x.attempt].join('/')
+                const inspect=ticket?.inspection===key
+                const retry=(verifiedMissing=false)=>request('targets/retry',{id:p.id,material:id,account:x.account,attempt:x.attempt,verifiedMissing})
+                return h('article',{className:'target-card',key:x.account},
+                  h('div',{className:'row'},h('div',{className:'account-name'},avatar(a,x.platform,x.name),
+                    h('div',null,h('strong',null,x.name),h('div',null,h('small',null,t(x.platform))))),
+                    h('span',{className:'badge','data-state':state},t(state))),
+                  identity(x.uid),
+                  (reason || state==='login') && h('p',{className:'delivery-message'},reason || t('loginStep')),
+                  state==='check' && a && h('div',{className:'recovery-actions'},
+                    inspect ? h(React.Fragment,null,h('small',null,t('creatorOpened')),
+                      btn('closeCreator',async()=>{try {await request('login/cancel',{ticket:ticket.token})} finally {close()}})) :
+                      btn('openCreator',()=>open(x.platform,x.account,a.space,key),!!ticket),
+                    h('details',null,h('summary',null,t('verifyRetry')),h('label',{className:'verify-missing'},
+                      h('input',{type:'checkbox',checked:!!missing[key],onChange:e=>setMissing({...missing,[key]:e.target.checked})}),t('missingPost')),
+                      btn('retryPost',()=>retry(true),!!ticket || !missing[key],true))),
+                  (state==='unsent' || state==='login') && a && btn(state==='login'?'continuePost':'retryPost',()=>retry(),!!ticket,true),
+                  x.work && (x.platform==='xhs' ? h('a',{className:'work-link',href:'https://www.xiaohongshu.com/explore/'+encodeURIComponent(x.work),target:'_blank',rel:'noreferrer'},t('link')) : h('small',null,t('workId'),' · ',x.work)))
+              })))
         })
       }
       const uploadRef = React.useRef()
@@ -501,12 +784,13 @@ window.__ModuleLoader__.load({
           showLoginView && btn('refreshImage',() => scan(ticket.token)),btn('cancel',async () => { try { await request('login/cancel',{ticket:ticket.token}) } finally { close() } })))
       const platformKeys = Object.keys(data?.platforms ?? {})
       const counts = key => realAccounts.filter(a => a.platform === key).length
-      const accountRow = a => h('div',{key:a.id,className:'account-row'},
-            h('div',{className:'row'},h('div',{className:'account-name'},avatar(a,a.platform,a.name),
-              h('div',null,h('strong',null,a.name),h('div',{className:'account-meta'},h('small',null,t(a.platform)),
-                a.fans != null && h('small',null,t('fans'),' ',a.fans.toLocaleString())))),
+      const accountRow = a => h('article',{key:a.id,className:'account-row','data-platform':a.platform},
+            h('header',{className:'profile-top'},
+              h('span',{className:'platform-label'},h('img',{src:icon(a.platform),alt:''}),t(a.platform)),
               h('span',{className:'badge','data-state':a.status},t(a.status))),
-            identity(a.uid),h('div',{className:'choices'},
+            h('div',{className:'profile-person'},avatar(a,a.platform,a.name),
+              h('div',null,h('h3',null,a.name),a.fans!=null && h('small',null,t('fans'),' · ',a.fans.toLocaleString()),identity(a.uid))),
+            h('footer',{className:'choices profile-actions'},
                 btn('verify',() => request('accounts/check',{id:a.id,platform:a.platform}),!!ticket),
                 btn('reconnect',() => open(a.platform,a.id),!!ticket),btn('remove',async () => setRemoveId(a.id),!!ticket)),
             removeId === a.id && h('div',{className:'notice'},h('p',null,t('removeConfirm')),
@@ -520,7 +804,7 @@ window.__ModuleLoader__.load({
         void run(() => open(key))
       }
       const platformBar = h('nav',{className:'platform-bar','aria-label':t('platformFilter')},
-        h('button',{type:'button','aria-pressed':filter==='all',disabled:!!ticket,onClick:()=>{setFilter('all');setChooseSpace(undefined)}},t('all'),h('span',null,realAccounts.length)),
+        h('button',{type:'button','aria-pressed':filter==='all',disabled:!!ticket,onClick:()=>{setFilter('all');setChooseSpace(undefined)}},h('span',{className:'all-mark'},h(IconLayersOutlineRegular,{size:19})),h('strong',null,t('all')),h('small',null,realAccounts.length)),
         platformKeys.map(key=>h('button',{type:'button',key,'aria-pressed':filter===key,disabled:busy || !!ticket,'aria-label':t(key)+(counts(key)?'':' · '+t('connect')),onClick:()=>choosePlatform(key)},
           h('img',{src:icon(key),alt:''}),h('strong',null,t(key)),h('small',null,counts(key) || '＋'))))
       const picker = chooseSpace && h('section',{className:'sheet'},
@@ -532,23 +816,50 @@ window.__ModuleLoader__.load({
           void run(async () => {await request('spaces',{name});setCreateSpace(false)})
         }},h('input',{name:'name',required:true,maxLength:48,autoFocus:true,placeholder:t('spaceName'),'aria-label':t('spaceName')}),
         h('button',{className:'primary',disabled:busy},t('spaceSave')),btn('stop',async () => setCreateSpace(false))) :
-        h('button',{className:'create-space',onClick:() => setCreateSpace(true)},'＋ ',t('createSpace')),
+        null,
         data.spaces.map(space => {
           const members = realAccounts.filter(a => a.space === space.id && (filter==='all' || a.platform===filter))
           const name = space.id==='default'?t('defaultSpace'):space.name
           return h('section',{key:space.id,className:'space-card'},h('header',{className:'row'},
-            h('h2',null,name),
-            h('div',{className:'choices'},h('small',null,t('connected'),' · ',members.length),
+            h('div',{className:'space-name'},h(IconFolderOpenOutlineRegular,{size:21}),h('h2',null,name),h('span',{className:'count'},members.length)),
+            h('div',{className:'choices'},
               h('button',{className:'outline',onClick:() => setChooseSpace(space.id)},'＋ ',t('addChannel')))),
             members.length?h('div',{className:'account-cards'},members.map(accountRow)):h('p',{className:'empty'},t('noChannels')))
         }))
       const accountPanel = data && h('div',{className:'account-desk'},platformBar,
         h('div',{className:'channel-content'},loginBox || picker || groups))
+      function batchHistory() {
+        const plans=data.plans
+        const attention=p=>p.targets.some(x=>['login','check','unsent'].includes(x.state))
+        const completed=p=>p.targets.length>0 && p.targets.every(x=>x.state==='sent')
+        const filters={allRecords:plans,attention:plans.filter(attention),completed:plans.filter(completed)}
+        const query=recordQuery.trim().toLowerCase()
+        const visible=filters[recordFilter].filter(p=>!query || p.id.includes(query) ||
+          p.targets.some(x=>[x.title,x.name,t(x.platform)].some(value=>value.toLowerCase().includes(query))))
+        return h('section',{className:'batch-history'},
+          h('div',{className:'history-tools'},h('nav',{className:'record-filters','aria-label':t('history')},
+            Object.entries(filters).map(([key,items])=>h('button',{key,type:'button','aria-pressed':recordFilter===key,onClick:()=>setRecordFilter(key)},t(key),h('span',null,items.length)))),
+            h('input',{type:'search','aria-label':t('historySearch'),placeholder:t('historySearch'),value:recordQuery,onChange:e=>setRecordQuery(e.target.value)})),
+          h('div',{className:'record-list'},visible.map(p=>{
+            const first=p.targets[0]
+            const material=data.materials.find(m=>m.id===first?.material)
+            const platforms=[...new Set(p.targets.map(x=>x.platform))]
+            return h('article',{className:'batch-row',key:p.id},
+              h('div',{className:'record-work'},cover(material,false,first?.coverPosition),h('div',null,
+                h('h3',null,[...new Set(p.targets.map(x=>x.title))].join(' · ')),
+                h('div',{className:'record-id'},p.created && h('time',{dateTime:new Date(p.created).toISOString()},new Date(p.created).toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})),h('small',null,t('historyPlan'),' · ',p.id.slice(0,8))))),
+              h('div',{className:'record-delivery'},h('div',{className:'record-platforms'},platforms.map(key=>h('img',{key,src:icon(key),alt:t(key),title:t(key)})),h('small',null,t('selectTargetsShort'),' · ',new Set(p.targets.map(x=>x.account)).size)),
+                h('div',{className:'batch-meta'},summaries(p))),
+              btn('reviewPlan',async()=>{view(p.id);setTab('compose')}))
+          }),!visible.length && h('div',{className:'empty'},h('p',null,t(plans.length?'noRecords':'emptyHistoryNew')),!!plans.length && btn('resetFilter',async()=>{setRecordFilter('allRecords');setRecordQuery('')}))))
+      }
       function mediaCard(m) {
-        return h('button',{className:'media-card',key:m.id,type:'button',disabled:busy,'aria-pressed':selection.includes(m.id),onClick:() => pick(m.id)},
+        const active=edit ? edit.material===m.id : selection.includes(m.id)
+        return h('div',{className:'library-card',key:m.id},h('button',{className:'media-card',type:'button',disabled:busy,'aria-pressed':active,onClick:() => edit ? (edit.material!==m.id && beginEdit(m)) : pick(m.id)},
           cover(m,true),
           h('span',{className:'media-caption'},h('strong',null,m.title),h('small',null,t(m.kind))),
-          h('i',{'aria-hidden':true},selection.includes(m.id) && h(IconCheckOutlineRegular,{size:16})))
+          h('i',{'aria-hidden':true},active && h(IconCheckOutlineRegular,{size:16}))),
+          !edit && h('button',{type:'button',className:'edit-media',disabled:busy,onClick:()=>beginEdit(m)},t('editPost')))
       }
       function targetsFor(m) {
         const ids=assigned(m)
@@ -586,56 +897,52 @@ window.__ModuleLoader__.load({
         }
         distribute(ids); select(next)
       }
-      const details=tab==='compose' && plan
+      const details=!edit && tab==='compose' && plan
       const navKey=details?.confirmed ? 'history' : tab
-      const title=details ? (plan.confirmed?'detailsTitle':'review') : tab==='compose'?'desk':tab
-      const description=details ? (plan.confirmed?null:'waitingApproval') : ({compose:batch?'pickBatch':'pickSingle',accounts:'accountIntro'})[tab]
+      const title=edit ? 'editPost' : details ? (plan.confirmed?'detailsTitle':'review') : tab==='compose'?'desk':tab
+      const description=edit ? null : details ? (plan.confirmed?null:'waitingApproval') : ({compose:batch?'pickBatch':'pickSingle',accounts:'accountIntro',history:'historyIntro'})[tab]
       const icons={studio:IconSparkleRegular,compose:IconSendOutlineRegular,accounts:IconUsersOutlineRegular,history:IconClockOutlineRegular}
       const library = data && h('section',{className:'board studio-library'+(tab==='studio'?' wide':'')},
-        h('header',{className:'row board-header'},h('h2',null,t(tab==='compose'?'library':'studioLibrary'))),
+        h('header',{className:'row board-header'},h('h2',null,t(!edit && tab==='compose'?'library':'studioLibrary'))),
         h('div',{className:'row library-tools'},h('div',{className:'library-filters'},['allMedia','drafts','pictures','videos'].map(key=>
           h('button',{key,type:'button','aria-pressed':libraryFilter===key,onClick:()=>setLibraryFilter(key)},t(key),' ',data.materials.filter(m=>matches(m,key)).length))),
-          tab==='compose' && h('div',{className:'mode-switch'},[false,true].map(multi=>h('button',{key:String(multi),type:'button','aria-pressed':batch===multi,onClick:()=>mode(multi)},t(multi?'batch':'single'))))),
+          !edit && tab==='compose' && h('div',{className:'mode-switch'},[false,true].map(multi=>h('button',{key:String(multi),type:'button','aria-pressed':batch===multi,onClick:()=>mode(multi)},t(multi?'batch':'single'))))),
         !data.materials.some(m=>matches(m,libraryFilter)) && h('p',{className:'empty'},t('emptyFilter')),
         h('div',{className:'media-grid'},data.materials.filter(m=>matches(m,libraryFilter)).map(mediaCard),
           h('button',{type:'button',className:'import-tile',onClick:()=>setUploading(true)},h(IconPlusOutlineRegular,{size:23}),t('attachments'))),
-        tab==='studio' && selected.length>0 && h('footer',{className:'row action'},h('small',{'aria-live':'polite'},t('selection'),' · ',selected.length),
-          h('button',{type:'button',className:'primary',disabled:busy,onClick:()=>distribute(selection)},h(IconSendOutlineRegular,{size:16}),t(selected.length>1?'batch':'single'))))
+        !edit && tab==='studio' && selected.length>0 && h('footer',{className:'row action'},h('small',{'aria-live':'polite'},t('selection'),' · ',selected.length),
+          h('button',{type:'button',className:'primary',disabled:busy,onClick:()=>selected.length===1?beginEdit(selected[0]):distribute(selection)},h(IconSendOutlineRegular,{size:16}),t(selected.length>1?'batch':'single'))))
       const recent = h('aside',{className:'board task-board'},h('header',{className:'row'},h('h2',null,t('recent')),h('span',{className:'count'},tasks.length)),
         !tasks.length && h('p',{className:'empty'},t('emptyTasks')),
         (allTasks ? tasks : tasks.slice(0,3)).map(job=>h('article',{className:'task-item',key:job.id},
           h('div',{className:'row'},h('small',null,t(modeLabel(job.mode))),h('span',{className:'task-status','data-state':job.status},t(job.status))),
           h('strong',null,job.prompt),
           h('div',{className:'row'},h('time',{dateTime:new Date(job.created).toISOString()},new Date(job.created).toLocaleString(undefined,{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})),
-            job.material && h('button',{className:'text-action',type:'button',onClick:()=>distribute([job.material])},t('usePost'))),
+            job.material && h('button',{className:'text-action',type:'button',onClick:()=>beginEdit(data.materials.find(m=>m.id===job.material))},t('usePost'))),
           job.issue && h('p',null,t(job.issue)),job.issue && job.remote && h('small',null,job.remote),
           job.status==='importFailed' && btn('retryImport',()=>request('content/import',{id:job.id}),job.issue==='AI_RECONNECT'))),
         tasks.length>3 && h('button',{type:'button',onClick:()=>setAllTasks(!allTasks)},t(allTasks?'lessTasks':'moreTasks')))
-      return h('main',{className:'ym-matrix'},h('div',{className:'wrap'},
+      return h('main',{className:'ym-matrix'},h('div',{className:'wrap'+(edit?' editing-layout':'')},
         h('header',{className:'desk-head'},h('div',{className:'nav-lockup'},h('span',{className:'nav-mark','aria-hidden':true},h(IconLayersOutlineRegular,{size:21})),h('strong',null,t('title'))),
           h('nav',{className:'tabs','aria-label':t('title')},Object.keys(icons).map(key=>
-            h('button',{key,type:'button','aria-current':navKey===key?'page':undefined,disabled:busy || (!!ticket && key!=='accounts'),
-              onClick:()=>{setError(undefined);view(undefined);setTab(key)}},h(icons[key],{size:18}),t(key==='compose'?'desk':key))))),
+            h('button',{key,type:'button','aria-current':navKey===key?'page':undefined,disabled:busy || (!!ticket && (ticket.inspection || key!=='accounts')),
+              onClick:()=>{setError(undefined);leaveEdit();view(undefined);setTab(key)}},h(icons[key],{size:18}),t(key==='compose'?'desk':key))))),
         h('div',{className:'desk-body'},
-          h('header',{className:'row page-head'},h('div',null,h('h1',null,t(title)),description && h('p',null,t(description))),
-            tab==='accounts' && h('button',{type:'button',className:'primary',disabled:busy || !!ticket,onClick:()=>setChooseSpace('default')},h(IconPlusOutlineRegular,{size:16}),t('connectNew')),
-            details?.confirmed ? btn('backHistory',async()=>{view(undefined);setTab('history')}) : null),
+          !edit && h('header',{className:'row page-head'},h('div',null,h('h1',null,t(title)),description && h('p',null,t(description))),
+            tab==='accounts' && h('div',{className:'choices'},btn('createSpace',async()=>{setChooseSpace(undefined);setCreateSpace(true)},!!ticket || createSpace),h('button',{type:'button',className:'primary',disabled:busy || !!ticket,onClick:()=>setChooseSpace('default')},h(IconPlusOutlineRegular,{size:16}),t('connectNew'))),
+            details?.confirmed ? btn('backHistory',async()=>{view(undefined);setTab('history')},!!ticket) : null),
           error && h('div',{role:'alert',className:'notice'},t(error),' ',btn('refresh',()=>Promise.resolve())),
           busy && h('small',{role:'status'},t('busy')),
           !data ? h('p',{role:'status'},t('loading')) : h(React.Fragment,null,
-            h('div',{className:'studio-grid',hidden:tab!=='studio'},
-              h(DraftEditor,{t,connection:data.content,run,busy,chats:data.chats || []}),
-              tab==='studio' && recent,tab==='studio' && library),
-            tab==='compose' && !plan && h('div',{className:'studio-grid'},library,assignment),
+            h('div',{className:edit?'split-studio':'studio-grid',hidden:tab!=='studio' && !edit},
+              h('div',{className:'creative-side'},h(DraftEditor,{t,connection:data.content,run,busy,chats:data.chats || []}),!!edit && library),
+              editedMaterial ? postEditor() : tab==='studio' && recent,!edit && tab==='studio' && library),
+            !edit && tab==='compose' && !plan && h('div',{className:'studio-grid'},library,assignment),
             upload,tab==='accounts' && accountPanel,
             details && h('section',{className:'sheet review-sheet'},
               targets(plan),!plan.confirmed && h('footer',{className:'choices action'},btn('change',async()=>changeAssignments(plan)),
-                btn('confirm',async()=>{await request('confirm',{id:plan.id});select({});setSelection([]);requestId.current=undefined},plan.targets.every(x=>x.state==='removed'),true))),
-            tab==='history' && h('section',{className:'sheet'},!data.plans.length && h('p',{className:'empty'},t('emptyHistoryNew')),
-              data.plans.map(p=>h('article',{className:'batch-row',key:p.id},
-                h('div',null,h('h3',null,Array.from(new Set(p.targets.map(x=>x.title))).join(' · ')),
-                  h('div',{className:'batch-meta'},h('small',null,t('historyPlan'),' ',p.id.slice(0,8)),summaries(p))),
-                btn('reviewPlan',async()=>{view(p.id);setTab('compose')}))))))))
+                btn('confirm',async()=>{await request('confirm',{id:plan.id});select({});setSelection([]);requestId.current=undefined},plan.targets.every(x=>x.state!=='waiting'),true))),
+            tab==='history' && batchHistory()))))
     }
     return { inject:['slots','locale'], apply(ctx) {
       ctx.effect(() => ctx.locale.register(scope,labels))

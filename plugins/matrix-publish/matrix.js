@@ -53,12 +53,28 @@ export function createMatrix(directory, submit, provider) {
     if (!db.prepare('PRAGMA table_info(account)').all().some(c => c.name === 'space')) {
       db.exec("ALTER TABLE account ADD COLUMN space TEXT NOT NULL DEFAULT 'default'")
     }
+    if (!db.prepare('PRAGMA table_info(plan)').all().some(field=>field.name==='created')) db.exec('ALTER TABLE plan ADD COLUMN created INTEGER')
     const accountFields = db.prepare('PRAGMA table_info(account)').all().map(c => c.name)
     if (!accountFields.includes('avatar')) db.exec('ALTER TABLE account ADD COLUMN avatar TEXT')
     if (!accountFields.includes('fans')) db.exec('ALTER TABLE account ADD COLUMN fans INTEGER')
     if (!db.prepare('PRAGMA table_info(target)').all().some(c => c.name === 'message')) {
       db.exec('ALTER TABLE target ADD COLUMN message TEXT')
     }
+    if (!db.prepare('PRAGMA table_info(target)').all().some(c => c.name === 'attempt')) {
+      db.exec('ALTER TABLE target ADD COLUMN attempt INTEGER NOT NULL DEFAULT 0')
+    }
+    db.exec(`CREATE TABLE IF NOT EXISTS plan_copy(plan TEXT REFERENCES plan(id),material TEXT REFERENCES material(id),
+      title TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(plan,material))`)
+    if (!db.prepare('PRAGMA table_info(material)').all().some(c=>c.name==='cover_position')) {
+      db.exec(`BEGIN; ALTER TABLE material ADD COLUMN cover_position INTEGER;
+        UPDATE material SET cover_position=(SELECT min(position) FROM asset WHERE asset.material=material.id AND mime LIKE 'image/%') WHERE kind='video'; COMMIT`)
+    }
+    if (!db.prepare('PRAGMA table_info(plan_copy)').all().some(c=>c.name==='cover_position')) {
+      db.exec(`BEGIN; ALTER TABLE plan_copy ADD COLUMN cover_position INTEGER;
+        UPDATE plan_copy SET cover_position=(SELECT cover_position FROM material WHERE id=plan_copy.material); COMMIT`)
+    }
+    db.exec(`INSERT OR IGNORE INTO plan_copy(plan,material,title,body,cover_position)
+      SELECT DISTINCT t.plan,m.id,m.title,m.body,m.cover_position FROM target t JOIN material m ON m.id=t.material`)
   } catch (error) {
     db?.close()
     lock.close()
@@ -69,38 +85,45 @@ export function createMatrix(directory, submit, provider) {
   const accounts = () => db.prepare('SELECT id,uid,name,platform,status,space,avatar,fans FROM account WHERE active=1 ORDER BY rowid').all()
   const spaces = () => db.prepare('SELECT * FROM space ORDER BY rowid').all()
   const materials = () => {
-    const rows = db.prepare('SELECT id,title,body,kind FROM material ORDER BY rowid DESC').all()
-    const assets = db.prepare('SELECT position,mime FROM asset WHERE material=? ORDER BY position')
-    return rows.map(row => ({ ...row, media: assets.all(row.id), bytes: db.prepare('SELECT sum(length(bytes)) AS total FROM asset WHERE material=?').get(row.id).total ?? 0 }))
+    const rows = db.prepare('SELECT id,title,body,kind,cover_position AS coverPosition FROM material ORDER BY rowid DESC').all()
+    const assets = db.prepare('SELECT position,mime,length(bytes) AS size FROM asset WHERE material=? AND (?=\'image\' OR position=0 OR position=?) ORDER BY position')
+    return rows.map(row=>{
+      const media=assets.all(row.id,row.kind,row.coverPosition)
+      return {...row,media,bytes:media.reduce((sum,item)=>sum+item.size,0)}
+    })
   }
   function detail(id) {
-    const plan = db.prepare('SELECT id,confirmed FROM plan WHERE id=?').get(id)
+    const plan = db.prepare('SELECT id,confirmed,created FROM plan WHERE id=?').get(id)
     if (!plan) throw new RangeError('PLAN')
-    return { ...plan, targets: db.prepare(`SELECT m.id AS material,m.title,m.body,m.kind,a.id AS account,a.platform,a.name,a.uid,t.state,t.work,t.message FROM target t
+    return { ...plan, targets: db.prepare(`SELECT m.id AS material,c.title,c.body,m.kind,c.cover_position AS coverPosition,a.id AS account,a.platform,a.name,a.uid,t.state,t.work,t.message,t.attempt FROM target t
+      JOIN plan_copy c ON c.plan=t.plan AND c.material=t.material
       JOIN account a ON a.id=t.account JOIN material m ON m.id=t.material WHERE t.plan=? ORDER BY t.rowid`).all(id) }
   }
   function transaction(fn) {
+    if (db.isTransaction) return fn()
     db.exec('BEGIN IMMEDIATE')
     try { const result = fn(); db.exec('COMMIT'); return result }
     catch (error) { db.exec('ROLLBACK'); throw error }
   }
   async function drain() {
     while (!lifetime.signal.aborted) {
-      const next = db.prepare(`SELECT t.rowid AS task,t.material,m.title,m.body,m.kind,a.id,a.uid,a.platform
+      const next = db.prepare(`SELECT t.rowid AS task,t.material,c.title,c.body,m.kind,c.cover_position AS coverPosition,a.id,a.uid,a.platform
         FROM target t JOIN plan p ON p.id=t.plan JOIN account a ON a.id=t.account JOIN material m ON m.id=t.material
+        JOIN plan_copy c ON c.plan=t.plan AND c.material=t.material
         WHERE p.confirmed=1 AND a.active=1 AND t.state='waiting' ORDER BY t.rowid LIMIT 1`).get()
       if (!next) return
-      db.prepare("UPDATE target SET state='sending' WHERE rowid=?").run(next.task)
+      db.prepare("UPDATE target SET state='sending',message=NULL WHERE rowid=?").run(next.task)
       let state = 'check'
       let work = null
       let message = null
       try {
         if (requirePlatform(next.platform).kinds.includes(next.kind)) {
-          const files = db.prepare('SELECT mime,name,bytes FROM asset WHERE material=? ORDER BY position').all(next.material)
+          const files = db.prepare("SELECT mime,name,bytes FROM asset WHERE material=? AND (?='image' OR position=0 OR position=?) ORDER BY position").all(next.material,next.kind,next.coverPosition)
           const progress = text => db.prepare('UPDATE target SET message=? WHERE rowid=?').run(text,next.task)
           const result = await submit(next, files, lifetime.signal, progress)
-          if (result.issue === 'checkAccount') message = result.issue
+          if (typeof result.message==='string' && /^[\u3400-\u9fff]/.test(result.message)) message=result.message.split('\n')[0].slice(0,320)
           if (result.loginRequired) state = 'login'
+          else if (result.notSubmitted) state = 'unsent'
           else if (result.success === true && (next.platform !== 'xhs' || (typeof result.workId === 'string' && /^[\w-]+$/.test(result.workId)))) {
             state = 'sent'
             if (typeof result.workId === 'string' && /^[\w-]+$/.test(result.workId)) work = result.workId
@@ -136,8 +159,10 @@ export function createMatrix(directory, submit, provider) {
       const rows = db.prepare('SELECT material,account FROM target WHERE plan=? ORDER BY rowid').all(id)
       if (JSON.stringify(rows.map(r => [r.material,r.account])) !== JSON.stringify(pairs)) throw new RangeError('CONFLICT')
     } else transaction(() => {
-      db.prepare('INSERT INTO plan(id) VALUES (?)').run(id)
+      db.prepare('INSERT INTO plan(id,created) VALUES (?,?)').run(id,Date.now())
       for (const [material, account] of pairs) insert.run(id, material, account)
+      db.prepare(`INSERT INTO plan_copy(plan,material,title,body,cover_position) SELECT DISTINCT t.plan,m.id,m.title,m.body,m.cover_position FROM target t
+        JOIN material m ON m.id=t.material WHERE t.plan=?`).run(id)
     })
     return detail(id)
   }
@@ -205,7 +230,7 @@ export function createMatrix(directory, submit, provider) {
         if (!this.account(id)) throw new RangeError('IDENTITY')
         if (db.prepare("SELECT 1 FROM target WHERE account=? AND state='sending'").get(id)) throw new RangeError('BUSY')
         db.prepare('UPDATE account SET active=0 WHERE id=?').run(id)
-        db.prepare("UPDATE target SET state='removed' WHERE account=? AND state IN ('waiting','login')").run(id)
+        db.prepare("UPDATE target SET state='removed' WHERE account=? AND state IN ('waiting','login','unsent')").run(id)
       })
     },
     async addMaterial(form, job) {
@@ -222,7 +247,7 @@ export function createMatrix(directory, submit, provider) {
       const bytes = await Promise.all(all.map(f => f.arrayBuffer()))
       const id = randomUUID()
       transaction(() => {
-        db.prepare('INSERT INTO material VALUES (?,?,?,?)').run(id,title,body,video ? 'video' : 'image')
+        db.prepare('INSERT INTO material(id,title,body,kind,cover_position) VALUES (?,?,?,?,?)').run(id,title,body,video ? 'video' : 'image',cover?1:null)
         const put = db.prepare('INSERT INTO asset VALUES (?,?,?,?,?)')
         all.forEach((f,i) => put.run(id,i,f.type,'media-' + i + '.' + types.get(f.type),new Uint8Array(bytes[i])))
         if (job && !db.prepare("UPDATE generation SET material=?,status='ready',issue=NULL WHERE id=? AND status='generating' AND material IS NULL").run(id,job).changes) throw new RangeError('CONFLICT')
@@ -232,13 +257,66 @@ export function createMatrix(directory, submit, provider) {
     catalog: () => ({accounts:accounts(),materials:materials()}),
     prepare,
     detail,
+    editPost({material,title,body,original,id,targets,source,cover,coverPosition}) {
+      if (typeof material!=='string' || typeof title!=='string' || !title.trim() || title.trim().length>20 ||
+        typeof body!=='string' || body.length>1000 || typeof original?.title!=='string' || typeof original.body!=='string') throw new RangeError('MEDIA')
+      title=title.trim()
+      if (id!==undefined && (!uuid.test(id) || !Array.isArray(targets) || !targets.length || targets.length>100)) throw new RangeError('SELECTION')
+      return transaction(()=>{
+        if (id && db.prepare('SELECT 1 FROM plan WHERE id=?').get(id)) {
+          const old=detail(id)
+          if (!old.confirmed || old.targets.length!==targets.length || old.targets.some((r,i)=>r.material!==material || r.title!==title || r.body!==body || r.account!==targets[i].account)) throw new RangeError('CONFLICT')
+          return {id}
+        }
+        const current=db.prepare('SELECT kind,cover_position FROM material WHERE id=?').get(material)
+        if (!current || (Object.hasOwn(original,'coverPosition') && current.cover_position!==original.coverPosition)) throw new RangeError('EDIT_CONFLICT')
+        let position=current.cover_position
+        if (cover!==undefined) {
+          if (current.kind!=='video' || typeof cover!=='string' || cover.length>1500000 || !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(cover)) throw new RangeError('MEDIA')
+          const bytes=Buffer.from(cover.slice(23),'base64')
+          if (bytes.length<4 || bytes[0]!==255 || bytes[1]!==216 || bytes.at(-2)!==255 || bytes.at(-1)!==217) throw new RangeError('MEDIA')
+          const video=db.prepare('SELECT length(bytes) AS size FROM asset WHERE material=? AND position=0').get(material)
+          if (!video || video.size+bytes.length>uploadLimit) throw new RangeError('SIZE')
+          position=db.prepare('SELECT max(position)+1 AS pos FROM asset WHERE material=?').get(material).pos
+          db.prepare('INSERT INTO asset VALUES (?,?,?,?,?)').run(material,position,'image/jpeg','cover.jpg',bytes)
+        } else if (coverPosition!==undefined && coverPosition!==position) {
+          if (current.kind!=='video' || (coverPosition!==null && (!Number.isSafeInteger(coverPosition) ||
+            !db.prepare("SELECT 1 FROM asset WHERE material=? AND position=? AND mime LIKE 'image/%'").get(material,coverPosition)))) throw new RangeError('MEDIA')
+          position=coverPosition
+        }
+        const saved=db.prepare('UPDATE material SET title=?,body=?,cover_position=? WHERE id=? AND title=? AND body=?')
+          .run(title,body,position,material,original.title,original.body)
+        if (!saved.changes) throw new RangeError('EDIT_CONFLICT')
+        if (!id) return {material,coverPosition:position}
+        const pairs=targets.map(row=>[material,row?.account])
+        prepare(id,pairs)
+        if (source) {
+          const previous=detail(source)
+          const replace=db.prepare("UPDATE target SET state='replaced',message=NULL WHERE plan=? AND account=? AND material=?")
+          for (const target of targets) {
+            const row=previous.targets.find(r=>r.account===target.account && r.material===material)
+            if (!row || row.attempt!==target.attempt || !(previous.confirmed ? ['login','unsent'].includes(row.state) || (row.state==='check' && target.verifiedMissing===true) : row.state==='waiting')) throw new RangeError('CONFLICT')
+            replace.run(source,row.account,material)
+          }
+        }
+        db.prepare('UPDATE plan SET confirmed=1 WHERE id=?').run(id)
+        return {id}
+      })
+    },
     confirm(id) {
       detail(id)
       db.prepare('UPDATE plan SET confirmed=1 WHERE id=?').run(id)
       return kick()
     },
-    resumeLogin(id) {
-      db.prepare("UPDATE target SET state='waiting' WHERE account=? AND state='login'").run(id)
+    retryTarget({id,material,account,attempt,verifiedMissing}) {
+      if (![id,material,account].every(value=>typeof value==='string') || !Number.isSafeInteger(attempt) || attempt<0) throw new RangeError('SELECTION')
+      const changed=db.prepare(`UPDATE target SET state='waiting',message=NULL,attempt=attempt+1
+        WHERE plan=? AND material=? AND account=? AND attempt=? AND work IS NULL
+        AND (state IN ('login','unsent') OR (state='check' AND ?=1))
+        AND EXISTS (SELECT 1 FROM plan WHERE id=target.plan AND confirmed=1)
+        AND EXISTS (SELECT 1 FROM account WHERE id=target.account AND active=1)`)
+        .run(id,material,account,attempt,verifiedMissing===true?1:0).changes
+      if (!changed) throw new RangeError('CONFLICT')
       return kick()
     },
     start: () => Promise.all([kick(),generations.start()]),

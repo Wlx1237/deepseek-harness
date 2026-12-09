@@ -126,7 +126,13 @@ export async function publishCreatorNote(page, note, signal) {
       // Block margins change innerText. Read each editor paragraph with its actual line breaks.
       const blocks = Array.from(el.children)
       if (!blocks.length || !blocks.every(n => n.matches('p,div'))) return false
-      if (Array.from(el.childNodes).some(n => n.nodeType === 3 && n.textContent)) return false
+      const firstBlock = blocks[0]
+      const leading = []
+      for (const node of el.childNodes) {
+        if (node === firstBlock) break
+        if (node.nodeType === 3) leading.push(node.textContent)
+      }
+      if (Array.from(el.childNodes).some(n => n.nodeType === 3 && n.textContent && (firstBlock.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING))) return false
       const lines = blocks.map(block => {
         const copy = block.cloneNode(true)
         copy.querySelectorAll('br.ProseMirror-trailingBreak').forEach(br => br.remove())
@@ -134,6 +140,7 @@ export async function publishCreatorNote(page, note, signal) {
         copy.querySelectorAll('br').forEach(br => br.replaceWith('\n'))
         return copy.textContent
       })
+      if (leading.length) lines.unshift(leading.join(''))
       return normalize(lines.join('\n')) === value
     }, expected)
     await editor.fill(expected)
@@ -188,14 +195,13 @@ export async function publishCreatorNote(page, note, signal) {
     const frame = /\bxhsCreatorPublish\.mjs:\d+:\d+\b/.exec(error?.stack || '')?.[0]
     const kind = ['TypeError', 'RangeError', 'TimeoutError', 'ReferenceError'].includes(error?.name) ? error.name : 'Error'
     console.warn('[xhs-creator]', stage, reason, kind, frame || '', { submitted })
-    if (/^[\u3400-\u9fff]/.test(message)) throw error
-    if (submitted) throw new Error('小红书提交后未取得作品回执，请先在创作中心核对作品记录。')
-    if (page.url().startsWith(origin + '/login')) throw new Error('小红书要求重新登录，请在「我的频道」重新登录所选账号。')
+    if (submitted) throw new Error(/^[\u3400-\u9fff]/.test(message) ? message : '小红书提交后未取得作品回执，请先在创作中心核对作品记录。')
+    if (page.url().startsWith(origin + '/login')) return {loginRequired:true,message:'小红书要求重新登录，请在官网完成手机确认。'}
     let verification = false
     try { verification = await page.getByText(/^(请完成安全验证|安全验证|请完成验证)$/).first().isVisible() }
     catch { /* The page may be closing. Preserve the original failure. */ }
     if (verification)
-      throw new Error('小红书官网要求人工验证，请在该账号的创作中心完成验证并核对作品记录。')
-    throw new Error(`小红书在「${stage}」时失败（${reason}），尚未点击发布。`)
+      return {loginRequired:true,message:'小红书要求人工验证，请在该账号的创作中心完成验证。'}
+    return {notSubmitted:true,message:/^[\u3400-\u9fff]/.test(message)?message:`小红书在「${stage}」时失败（${reason}），尚未点击发布。`}
   }
 }

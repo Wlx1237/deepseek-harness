@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { newBackgroundTab, waitForCreatorLogin, workspaceDataRoot } from './workspaceBrowser.mjs';
+import { newBackgroundTab, officialPage, waitForCreatorLogin, workspaceDataRoot } from './workspaceBrowser.mjs';
 import { publishCreatorPost } from './creatorPost.mjs';
 const sites = {
     douyin: {
@@ -140,12 +140,7 @@ function identity(platform, body, existing) {
     };
 }
 function creatorPage(context, platform) {
-    const origin = new URL(sites[platform].home).origin;
-    try {
-        return context.pages().slice().reverse().find((p)=>p.url().startsWith(origin + '/'));
-    } catch  {
-        return undefined;
-    }
+    return officialPage(context,new URL(sites[platform].home).origin);
 }
 function activeLogin(folder) {
     const login = windows.get(folder);
@@ -191,6 +186,9 @@ async function readKwaiUser(page) {
         });
         return response.ok ? response.json() : null;
     });
+    return kwaiProfile(body);
+}
+function kwaiProfile(body) {
     const user = body?.data?.coreUserInfo ?? body?.coreUserInfo;
     if (Number(body?.result) !== 1 || !user) return;
     const id = user.userId;
@@ -202,6 +200,35 @@ async function readKwaiUser(page) {
         nickname: typeof name === 'string' ? name.trim() : '',
         avatar: /^https:\/\//i.test(photo) ? photo : undefined,
         fans: count(user.fansNum)
+    };
+}
+// Some creator pages return identity only to their own authenticated page request.
+function observeIdentity(context,platform,existing) {
+    const site=sites[platform], expected=new URL(site.identity,site.home).href;
+    const core=new URL('/rest/cp/creator/pc/home/userInfo',site.home).href;
+    const snapshots=new WeakMap();
+    const record=async response=>{
+        try {
+            const isCore=platform==='KWAI' && isIdentityResponse(response,core);
+            if (!isCore && !isIdentityResponse(response,expected)) return;
+            const frame=response.frame(), page=frame.page();
+            if (frame!==page.mainFrame() || !frame.url().startsWith(new URL(site.home).origin+'/')) return;
+            const url=frame.url(), at=Date.now();
+            const body=await response.json();
+            const profile=isCore ? kwaiProfile(body) : identity(platform,body,existing);
+            if (profile?.uid && !profile.nickname && profile.uid===existing?.uid) profile.nickname=existing.nickname;
+            if (profile?.nickname && frame.url()===url) snapshots.set(page,{url,at,profile});
+        } catch { /* A redirect or a closing tab can discard its response body. */ }
+    };
+    context.on('response',record);
+    return {
+        read(page) {
+            const item=snapshots.get(page);
+            if (!item || item.url!==page.url() || Date.now()-item.at>8000) return;
+            snapshots.delete(page);
+            return item.profile;
+        },
+        close() { context.off('response',record); }
     };
 }
 async function readIdentity(page, platform, existing, initial, allowReload = true) {
@@ -311,9 +338,10 @@ async function checkProfileLogin(context, profile, useBackgroundTab) {
     try {
         const site = sites[platform];
         const endpoint = new URL(site.identity, site.home).href;
+        let signedOut=false;
         const initial = page.waitForResponse((r)=>isIdentityResponse(r, endpoint), {
             timeout: 12000
-        }).then(async (r)=>identity(platform, await r.json(), profile)).catch(()=>undefined);
+        }).then(async r=>{const body=await r.json(); signedOut=platform==='douyin' && Number(body.status_code)===8; return identity(platform,body,profile)}).catch(()=>undefined);
         await page.goto(site.home, {
             waitUntil: 'commit',
             timeout: 30000
@@ -326,15 +354,23 @@ async function checkProfileLogin(context, profile, useBackgroundTab) {
             status: 'offline',
             reason: '官网当前登录了其他账号，请打开官网切换账号。'
         };
-        return await missingIdentityStatus(page, platform);
+        return signedOut ? {status:'offline',reason:'抖音要求重新登录。'} : await missingIdentityStatus(page, platform);
     } finally{
         await page.close().catch(()=>{});
     }
 }
+async function showKwaiLogin(page,platform,wait=false) {
+    if (platform!=='KWAI' || !page || !page.url().startsWith(new URL(sites.KWAI.home).origin+'/')) return;
+    const entry=page.getByText('立即登录',{exact:true}).filter({visible:true}).first();
+    try {
+        if (wait) await entry.waitFor({state:'visible',timeout:2000});
+        if (await entry.isVisible()) await entry.click({timeout:1500});
+    } catch { /* The official page may redirect or open its login dialog first. */ }
+}
 async function missingIdentityStatus(page, platform) {
     const url = new URL(page.url());
     if (url.origin === new URL(sites[platform].home).origin) {
-        const loginLabel = platform === 'wxSph' ? /^登录视频号助手$/ : /^(扫码登录|验证码登录|密码登录)$/;
+        const loginLabel = platform === 'wxSph' ? /^登录视频号助手$/ : /^(立即登录|扫码登录|验证码登录|密码登录|抖音扫码登录|使用抖音扫码登录)$/;
         if (/(?:^|\/)(?:login|passport)(?:\/|$)/i.test(url.pathname) || /(?:^#\/?|\/)(?:login|passport)(?:[/?]|$)/i.test(url.hash) || await page.getByText(loginLabel).filter({
             visible: true
         }).first().isVisible()) {
@@ -431,44 +467,38 @@ export async function runCreatorCommand(owner, cmd, launch, dataRoot = workspace
             try {
                 const ctx = session?.context ?? await launch(folder, false);
                 try {
-                    const page = session && ctx.pages().length ? await newBackgroundTab(ctx) : await ctx.newPage();
+                    const observed=observeIdentity(ctx,platform,existing);
+                    const initialPage = await ctx.newPage();
+                    let page=initialPage;
                     try {
                         stage = '核对官网账号';
-                        const identityUrl = new URL(sites[platform].identity, sites[platform].home).href;
-                        const initial = page.waitForResponse((res)=>isIdentityResponse(res, identityUrl), {
-                            timeout: 12000
-                        }).then(async (res)=>identity(platform, await res.json(), existing)).catch(()=>undefined);
-                        await page.goto(sites[platform].home, {
-                            waitUntil: 'domcontentloaded',
-                            timeout: 30000
-                        });
-                        let uid = (await readIdentity(page, platform, existing, initial))?.uid;
-                        if (!uid) {
-                            const status = await missingIdentityStatus(page, platform);
-                            if (status.status !== 'offline') throw new Error(status.reason);
-                            stage = '等待官网认证';
-                            progress?.onProgress(`请在官网窗口登录「${existing.nickname}」，认证后将继续发布。`);
-                            let officialUid;
-                            const observe = async (response)=>{
-                                if (isIdentityResponse(response, identityUrl)) officialUid = identity(platform, await response.json().catch(()=>null), existing)?.uid;
-                            };
-                            page.on('response', observe);
-                            try {
-                                uid = await waitForCreatorLogin(page, async ()=>officialUid ?? (await readIdentity(page, platform, existing, undefined, false))?.uid, progress?.signal);
-                            } finally{
-                                page.off('response', observe);
-                            }
+                        const site=sites[platform];
+                        const origin=new URL(site.home).origin;
+                        await page.goto(site.home,{waitUntil:'domcontentloaded',timeout:30000});
+                        const read=async tab=>(await readIdentity(tab,platform,existing,undefined,false)) ?? observed.read(tab);
+                        let info=await read(page);
+                        if (!info || page!==creatorPage(ctx,platform)) {
+                            stage='等待官网认证';
+                            progress?.onProgress?.(`请在官网窗口登录「${existing.nickname}」，认证后将继续发布。`);
+                            await showKwaiLogin(creatorPage(ctx,platform),platform,true);
+                            await creatorPage(ctx,platform)?.bringToFront().catch(()=>{});
+                            const verified=await waitForCreatorLogin(ctx,origin,read,progress?.signal);
+                            if (!verified) return {loginRequired:true,message:'未能确认官网账号。请完成手机确认后再继续发布。'};
+                            page=verified.page;
+                            info=verified.info;
                         }
-                        if (uid !== existing.uid) throw new Error('官网账号与所选频道不符，请在「我的频道」重新登录所选账号。');
+                        if (progress?.signal?.aborted) return {notSubmitted:true};
+                        if (info.uid!==existing.uid) return {loginRequired:true,message:'官网登录的账号与所选账号不符，请切换到所选账号。'};
                         stage = '准备发布素材';
                         return await publishCreatorPost(page, editors[platform], cmd.post, {
                             ...progress,
                             async recheckAccount () {
-                                if ((await readKwaiUser(page).catch(()=>undefined))?.uid !== existing.uid) throw new Error('扫码后无法确认当前快手账号与所选频道一致，尚未点击发布。');
+                                if ((await read(page))?.uid !== existing.uid) throw new Error('扫码后无法确认当前快手账号与所选频道一致，尚未点击发布。');
                             }
                         });
                     } finally{
-                        await page.close().catch(()=>{});
+                        observed.close();
+                        await initialPage.close().catch(()=>{});
                     }
                 } finally{
                     if (!session) await ctx.close().catch(()=>{});
@@ -500,6 +530,7 @@ export async function runCreatorCommand(owner, cmd, launch, dataRoot = workspace
                 groupId: existing?.groupId ?? cmd.groupId ?? ''
             };
             if (!session) {
+                login.observed=observeIdentity(context,platform,existing);
                 const identityUrl = new URL(sites[platform].identity, sites[platform].home).href;
                 context.on('response', async (response)=>{
                     if (!isIdentityResponse(response, identityUrl)) return;
@@ -510,6 +541,7 @@ export async function runCreatorCommand(owner, cmd, launch, dataRoot = workspace
                 });
                 windows.set(folder, login);
                 context.once('close', ()=>{
+                    login.observed.close();
                     if (windows.get(folder) === login) windows.delete(folder);
                 });
             }
@@ -535,6 +567,7 @@ export async function runCreatorCommand(owner, cmd, launch, dataRoot = workspace
                     timeout: 30000
                 });
                 await tab.bringToFront();
+                await showKwaiLogin(tab,platform,true);
                 return {
                     ticket: id
                 };
@@ -559,19 +592,14 @@ export async function runCreatorCommand(owner, cmd, launch, dataRoot = workspace
         }
         if (!session) throw new Error('独立窗口已关闭，请重新打开此账号后再确认。');
         if (cmd.action !== 'read') throw new Error('无效的窗口操作。');
-        const page = creatorPage(session.context, platform);
-        if (!page) throw new Error('官方登录窗口已关闭，请重新打开此账号后再确认。');
-        let info;
-        try {
-            info = await readIdentity(page, platform, existing);
-        } catch (error) {
-            if (isClosedContextError(error)) throw new Error('官方登录窗口已关闭，请重新打开此账号后再确认。');
-            throw error;
+        const origin=new URL(sites[platform].home).origin;
+        const verified=await waitForCreatorLogin(session.context,origin,
+            async tab=>(await readIdentity(tab,platform,existing,undefined,false)) ?? session.observed?.read(tab),undefined,6500);
+        if (!verified) {
+            if (!session.context.pages().length) throw new Error('官方登录窗口已关闭，请重新打开此账号后再确认。');
+            return {waiting:true};
         }
-        if (!info) return {
-            waiting: true,
-            ...await missingIdentityStatus(page, platform)
-        };
+        const {page,info}=verified;
         if (existing && existing.uid !== info.uid) throw new Error('请用此频道原先的账号登录，或从「添加频道」新增账号。');
         if (platform === 'KWAI') {
             const core = await readKwaiUser(page).catch(()=>undefined);

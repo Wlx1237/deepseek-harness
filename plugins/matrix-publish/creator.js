@@ -20,7 +20,7 @@ export async function createCreator(directory) {
     try { return await runCreatorCommand('matrix',input,launcher,directory,progress) }
     catch (error) {
       if (/这个账号已添加/.test(error.message)) throw new RangeError('DUPLICATE')
-      if (/原先的账号|账号绑定已变化/.test(error.message)) throw new RangeError('IDENTITY')
+      if (/原先的账号|账号绑定已变化|账号与所选频道不符/.test(error.message)) throw new RangeError('IDENTITY')
       if (/窗口已关闭/.test(error.message)) throw new RangeError('SESSION')
       throw error
     }
@@ -113,11 +113,9 @@ export async function createCreator(directory) {
     async submit(target,files,signal,onProgress) {
       if (login?.id === target.id) return { loginRequired:true }
       return exclusive(target.id,async () => {
-        if (target.platform === 'xhs') return xhs.submit(target,files,signal)
-        const status = await command({ action:'checkLogin', platform:target.platform, ticket:target.id })
-        if (status.status === 'offline') return { loginRequired:true }
-        if (status.status !== 'online') return { success:false, issue:'checkAccount' }
+        if (target.platform === 'xhs') return xhs.submit(target,files,signal,onProgress)
         signal.throwIfAborted()
+        onProgress?.('verifyTarget')
         const media = files.map(f => 'data:' + f.mime + ';base64,' + Buffer.from(f.bytes).toString('base64'))
         const post = { title:target.title, body:target.body, kind:target.kind,
           ...(target.kind === 'video' ? {video:media[0],cover:media[1]} : {images:media}) }

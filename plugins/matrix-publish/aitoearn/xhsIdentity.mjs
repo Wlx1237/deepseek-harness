@@ -53,9 +53,9 @@ function verifiedXhsUid(body) {
     const uid = body?.data?.userId ?? body?.data?.user_id;
     if (typeof uid === 'string' && uid.trim() && body?.success !== false && Number(body?.code ?? 0) === 0) return uid;
 }
-export async function identity(ctx, includeAvatar = false) {
+export async function identity(ctx, includeAvatar = false, retryInBackground = true) {
     let result = await creatorInfo(ctx, '/api/galaxy/user/info');
-    if (result.status === 401 || result.status === 403) {
+    if (retryInBackground && (result.status === 401 || result.status === 403)) {
         const page = ctx.pages().length ? await newBackgroundTab(ctx) : await ctx.newPage();
         try {
             const response = page.waitForResponse((res)=>{

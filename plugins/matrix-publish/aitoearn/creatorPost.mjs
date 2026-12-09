@@ -222,6 +222,7 @@ export async function publishCreatorPost(page, editorUrl, payload, options = {})
     if (!isVideo && !tab) throw new Error('该账号的官网投稿页未显示图文入口，请核对该账号的图文发布权限。')
     if (tab) await tab.click()
     stage = isVideo ? '上传视频' : '上传图片'
+    options.onProgress?.('uploadTarget')
     // The Channels editor can mount its frame after the main page is ready.
     const uploadSelector = isVideo ? videos : images
     const uploadDeadline = Date.now() + 60000
@@ -250,6 +251,7 @@ export async function publishCreatorPost(page, editorUrl, payload, options = {})
     }
     else await upload.setInputFiles(files)
     stage = '填写标题和正文'
+    options.onProgress?.('fillTarget')
     await fillCreatorPostText(form, page, origin, payload)
     if (cover) {
       stage = '设置视频封面'
@@ -309,11 +311,13 @@ export async function publishCreatorPost(page, editorUrl, payload, options = {})
     }
     submitted = true
     stage = '核对发布回执'
+    options.onProgress?.('waitReceipt')
     const [result] = await Promise.all([Promise.any(results), publish.click({ timeout: 10000 })])
     if (!result.success) throw new Error((kwai ? '快手' : '抖音') + '提交失败：' + result.message)
     return result
   }
   catch (error) {
+    if (!submitted) return {notSubmitted:true, message:/^[\u3400-\u9fff]/.test(error?.message || '') ? error.message : '官网在「'+stage+'」时停止，尚未提交作品。'}
     if (/^[\u3400-\u9fff]/.test(error?.message || '')) throw error
     const reason = error?.name === 'TimeoutError' ? '超时' : page.isClosed() ? '账号窗口已关闭' : '操作失败'
     console.warn('[creator-post]', new URL(editorUrl).hostname, stage, error?.name, { submitted })
