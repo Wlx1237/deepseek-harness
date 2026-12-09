@@ -44,11 +44,13 @@ test('four editor modes import original draft responses exactly once and enter t
   })
   let service = createMatrix(root,async target=>{sent.push(target.id);return {success:true,workId:'receipt'}},provider)
   t.after(async()=>{await service.close();await rm(root,{recursive:true,force:true,maxRetries:3})})
+  const thread=randomUUID()
   for (const mode of ['imageDraft','imageOnly','videoDraft','videoOnly']) {
-    const input=sample(mode)
+    const input={...sample(mode),thread}
     service.generations.create(input)
     service.generations.create(input)
     assert.throws(()=>service.generations.create({...input,prompt:'another'}),/CONFLICT/)
+    assert.throws(()=>service.generations.create({...input,thread:randomUUID()}),/CONFLICT/)
   }
   await setImmediate()
   assert.equal(remote.size,4)
@@ -61,6 +63,7 @@ test('four editor modes import original draft responses exactly once and enter t
   assert.equal(new Set(tasks.map(j=>j.material)).size,4)
   for (const job of tasks) {
     assert.equal(job.status,'ready')
+    assert.equal(job.thread,thread)
     const post=materials.find(m=>m.id===job.material)
     assert.equal(post.title,job.mode.endsWith('Draft')?'生成标题':'竹林中的熊猫')
     assert.equal(post.body,job.mode.endsWith('Draft')?'正文\n#竹林':'')

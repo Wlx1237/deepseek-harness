@@ -10,13 +10,15 @@ export function generationQueue(db, provider, save, signal, limit) {
     material TEXT REFERENCES material(id), issue TEXT);
     UPDATE generation SET status='uncertain',issue='AI_RECEIPT' WHERE status='submitting';`)
   const active = new Set()
-  if (!db.prepare('PRAGMA table_info(generation)').all().some(c=>c.name==='provider_result')) db.exec('ALTER TABLE generation ADD COLUMN provider_result TEXT')
+  const columns = db.prepare('PRAGMA table_info(generation)').all().map(column=>column.name)
+  if (!columns.includes('thread')) db.exec('ALTER TABLE generation ADD COLUMN thread TEXT')
+  if (!columns.includes('provider_result')) db.exec('ALTER TABLE generation ADD COLUMN provider_result TEXT')
   let poll
   let timer
   const status = db.prepare('UPDATE generation SET status=?,issue=? WHERE id=?')
   function list() {
     const owner = provider.identity() || ''
-    return db.prepare(`SELECT id,mode,prompt,created,status,material,remote,
+    return db.prepare(`SELECT id,thread,mode,prompt,created,status,material,remote,
       CASE WHEN owner<>? AND status IN ('generating','importFailed') THEN 'AI_RECONNECT' ELSE issue END AS issue
       FROM generation ORDER BY rowid DESC`).all(owner)
   }
@@ -24,16 +26,17 @@ export function generationQueue(db, provider, save, signal, limit) {
   function create(input) {
     const owner = provider.identity()
     if (!owner) throw new RangeError('AI_KEY')
-    if (!uuid.test(input.id)) throw new RangeError('AI_INPUT')
+    const thread = input.thread ?? null
+    if (!uuid.test(input.id) || (thread!==null && !uuid.test(thread))) throw new RangeError('AI_INPUT')
     const request = draftRequest(input)
     const encoded = JSON.stringify(request)
-    const old = db.prepare('SELECT owner,mode,request FROM generation WHERE id=?').get(input.id)
+    const old = db.prepare('SELECT owner,thread,mode,request FROM generation WHERE id=?').get(input.id)
     if (old) {
-      if (!owned(old) || old.mode !== input.mode || old.request !== encoded) throw new RangeError('CONFLICT')
+      if (!owned(old) || old.thread !== thread || old.mode !== input.mode || old.request !== encoded) throw new RangeError('CONFLICT')
       return {id:input.id}
     }
-    db.prepare("INSERT INTO generation(id,owner,mode,request,prompt,created,status) VALUES(?,?,?,?,?,?,'submitting')")
-      .run(input.id,owner,input.mode,encoded,request.args.prompt,Date.now())
+    db.prepare("INSERT INTO generation(id,owner,thread,mode,request,prompt,created,status) VALUES(?,?,?,?,?,?,?,'submitting')")
+      .run(input.id,owner,thread,input.mode,encoded,request.args.prompt,Date.now())
     const sending = submit(input.id, request)
     active.add(sending)
     sending.then(() => active.delete(sending), () => active.delete(sending))

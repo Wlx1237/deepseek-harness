@@ -53,6 +53,7 @@ export function createMatrix(directory, submit, provider) {
     if (!db.prepare('PRAGMA table_info(account)').all().some(c => c.name === 'space')) {
       db.exec("ALTER TABLE account ADD COLUMN space TEXT NOT NULL DEFAULT 'default'")
     }
+    if (!db.prepare('PRAGMA table_info(material)').all().some(field=>field.name==='created')) db.exec('ALTER TABLE material ADD COLUMN created INTEGER')
     if (!db.prepare('PRAGMA table_info(plan)').all().some(field=>field.name==='created')) db.exec('ALTER TABLE plan ADD COLUMN created INTEGER')
     const accountFields = db.prepare('PRAGMA table_info(account)').all().map(c => c.name)
     if (!accountFields.includes('avatar')) db.exec('ALTER TABLE account ADD COLUMN avatar TEXT')
@@ -85,7 +86,7 @@ export function createMatrix(directory, submit, provider) {
   const accounts = () => db.prepare('SELECT id,uid,name,platform,status,space,avatar,fans FROM account WHERE active=1 ORDER BY rowid').all()
   const spaces = () => db.prepare('SELECT * FROM space ORDER BY rowid').all()
   const materials = () => {
-    const rows = db.prepare('SELECT id,title,body,kind,cover_position AS coverPosition FROM material ORDER BY rowid DESC').all()
+    const rows = db.prepare('SELECT id,title,body,kind,created,cover_position AS coverPosition FROM material ORDER BY rowid DESC').all()
     const assets = db.prepare('SELECT position,mime,length(bytes) AS size FROM asset WHERE material=? AND (?=\'image\' OR position=0 OR position=?) ORDER BY position')
     return rows.map(row=>{
       const media=assets.all(row.id,row.kind,row.coverPosition)
@@ -168,6 +169,7 @@ export function createMatrix(directory, submit, provider) {
   }
   const generations = generationQueue(db, provider, (form, job) => service.addMaterial(form, job), lifetime.signal, uploadLimit)
   db.exec('CREATE TABLE IF NOT EXISTS studio_chat(id TEXT PRIMARY KEY, thread TEXT NOT NULL, question TEXT NOT NULL, answer TEXT NOT NULL)')
+  if (!db.prepare('PRAGMA table_info(studio_chat)').all().some(c=>c.name==='created')) db.exec('ALTER TABLE studio_chat ADD COLUMN created INTEGER')
   const chatRows = () => db.prepare('SELECT * FROM studio_chat ORDER BY rowid DESC LIMIT 40').all().reverse()
   const replying = new Set()
   const service = {
@@ -183,13 +185,14 @@ export function createMatrix(directory, submit, provider) {
       }
       if (!provider.chat) throw new RangeError('AI_CHAT_CONFIG')
       if (replying.has(thread)) throw new RangeError('BUSY')
+      const created=Date.now()
       replying.add(thread)
       try {
         const previous=db.prepare('SELECT question,answer FROM studio_chat WHERE thread=? ORDER BY rowid DESC LIMIT 8').all(thread).reverse()
         const messages=previous.flatMap(row=>[{role:'user',content:row.question},{role:'assistant',content:row.answer}])
         const answer=await provider.chat([...messages,{role:'user',content:question}],lifetime.signal)
         lifetime.signal.throwIfAborted()
-        db.prepare('INSERT INTO studio_chat VALUES(?,?,?,?)').run(id,thread,question,answer)
+        db.prepare('INSERT INTO studio_chat(id,thread,question,answer,created) VALUES(?,?,?,?,?)').run(id,thread,question,answer,created)
         return {answer}
       } finally { replying.delete(thread) }
     },
@@ -247,7 +250,7 @@ export function createMatrix(directory, submit, provider) {
       const bytes = await Promise.all(all.map(f => f.arrayBuffer()))
       const id = randomUUID()
       transaction(() => {
-        db.prepare('INSERT INTO material(id,title,body,kind,cover_position) VALUES (?,?,?,?,?)').run(id,title,body,video ? 'video' : 'image',cover?1:null)
+        db.prepare('INSERT INTO material(id,title,body,kind,cover_position,created) VALUES (?,?,?,?,?,?)').run(id,title,body,video ? 'video' : 'image',cover?1:null,Date.now())
         const put = db.prepare('INSERT INTO asset VALUES (?,?,?,?,?)')
         all.forEach((f,i) => put.run(id,i,f.type,'media-' + i + '.' + types.get(f.type),new Uint8Array(bytes[i])))
         if (job && !db.prepare("UPDATE generation SET material=?,status='ready',issue=NULL WHERE id=? AND status='generating' AND material IS NULL").run(id,job).changes) throw new RangeError('CONFLICT')

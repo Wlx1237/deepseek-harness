@@ -4,23 +4,25 @@ window.__ModuleLoader__.load({
   meta() {
     return { stylesheets: { 'matrix.css': { text: () => `
       .ym-matrix {
-        --paper:#faf9f6; --card:#fff; --ink:#242321; --muted:#68655f; --line:#e6e3dd; --wash:#f4f2ee;
-        --brand:#795823; --tint:#f4ede0; --onbrand:#fff; --ok:#28654a; --ok-bg:#e9f4ed; --warn:#855514; --warn-bg:#faf0db;
-        --info:#315b83; --info-bg:#ebf1f8; --bad:#943f39; --bad-bg:#faeeeb; --shadow:0 2px 8px #34291506;
+        --paper:#f8f7f4; --card:#fff; --ink:#262320; --muted:#6b655e; --line:#e4e0da; --wash:#f2efe9;
+        --brand:#795622; --tint:#f3ebdd; --onbrand:#fff; --ok:#68502b; --ok-bg:#f3ecdf; --warn:#855514; --warn-bg:#faf0db;
+        --info:#315b83; --info-bg:#ebf1f8; --bad:#943f39; --bad-bg:#faeeeb; --shadow:0 2px 5px #31251205,0 8px 26px -16px #49372121;
+        --canvas-surface:#f7f5f1; --canvas-dot:#6d645533; --canvas-glow:#fffefa90; --canvas-edge:#c5b4971a; --canvas-card-shadow:#4c403117;
         color-scheme:light; background:var(--paper); color:var(--ink); width:100%; height:100%; min-width:0; overflow:auto;
-        container-type:inline-size; font:14px/1.55 var(--dsw-font-family-base,system-ui),"PingFang SC","Microsoft YaHei",sans-serif;
+        container-type:size; font:14px/1.55 var(--dsw-font-family-base,system-ui),"PingFang SC","Microsoft YaHei",sans-serif; -webkit-font-smoothing:antialiased;
       }
       [data-ds-dark-theme] .ym-matrix {
-        --paper:#191918; --card:#232321; --ink:#f3f1ec; --muted:#b8b4aa; --line:#41403b; --wash:#2c2b28;
-        --brand:#dfbc84; --tint:#393124; --onbrand:#281f12; --ok:#9ad8b2; --ok-bg:#243a2c; --warn:#e7c58c; --warn-bg:#3c3222;
+        --paper:#1b1a19; --card:#262422; --ink:#f6f2eb; --muted:#c4bbb0; --line:#45403b; --wash:#302d29;
+        --brand:#dfbc83; --tint:#443827; --onbrand:#2c2111; --ok:#e5c79b; --ok-bg:#423827; --warn:#e7c58c; --warn-bg:#3c3222;
+        --canvas-surface:#242327; --canvas-dot:#ffffff27; --canvas-glow:#a79dae22; --canvas-edge:#c2986325; --canvas-card-shadow:#08060a45;
         --info:#a6c5e7; --info-bg:#263440; --bad:#ffb8ab; --bad-bg:#412d29; color-scheme:dark;
       }
       .ym-matrix :where(*, *::before, *::after) { box-sizing:border-box; }
       .ym-matrix [hidden] { display:none !important; }
       .ym-matrix :where(h1,h2,h3,h4,p,fieldset,legend,form,section,details) { margin:0; }
       .ym-matrix :where(h1,h2,h3,h4,strong,summary,legend,button) { font-weight:500; }
-      .ym-matrix h1 { font-size:clamp(24px,2.1vw,32px); letter-spacing:-.04em; line-height:1.25; }
-      .ym-matrix h2 { font-size:19px; line-height:1.35; letter-spacing:-.025em; }
+      .ym-matrix h1 { font-size:clamp(25px,2.1vw,34px); font-weight:650; letter-spacing:-.035em; line-height:1.25; }
+      .ym-matrix h2 { font-size:20px; font-weight:600; line-height:1.35; letter-spacing:-.025em; }
       .ym-matrix h3 { font-size:15px; line-height:1.5; }
       .ym-matrix :where(p,strong,small,legend) { overflow-wrap:anywhere; }
       .ym-matrix :where(small,.secondary,.empty) { color:var(--muted); font-size:13px; }
@@ -34,28 +36,137 @@ window.__ModuleLoader__.load({
       .ym-matrix button svg,.ym-matrix summary svg,.ym-matrix .badge svg { flex:none; }
       .ym-matrix .row,.ym-matrix .choices { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
       .ym-matrix .row { justify-content:space-between; gap:12px; }
-      .ym-matrix .wrap { display:grid; grid-template-columns:174px minmax(0,1fr); max-width:1680px; min-height:100%; margin:auto; }
-      .ym-matrix .desk-head { padding:28px 12px; background:color-mix(in srgb,var(--brand) 3%,var(--paper)); border-inline-end:1px solid var(--line); }
+      .ym-matrix .wrap { display:grid; grid-template-columns:170px minmax(0,1fr); max-width:1680px; min-height:100%; margin:auto; }
+      .ym-matrix .desk-head { padding:28px 12px; background:var(--card); color:var(--ink); border-inline-end:1px solid var(--line); }
       .ym-matrix .nav-lockup { display:flex; align-items:center; gap:10px; padding-inline:8px; font-size:17px; letter-spacing:-.02em; }
       .ym-matrix .nav-mark,.ym-matrix .chat-mark { display:inline-grid; place-items:center; flex:none; width:32px; height:32px; border-radius:9px; background:var(--brand); color:var(--onbrand); }
       .ym-matrix .tabs { display:grid; gap:5px; margin-top:34px; }
       .ym-matrix .tabs button { justify-content:start; border-color:transparent; min-height:39px; gap:12px; padding:8px 13px; color:var(--muted); background:transparent; font-size:14px; }
-      .ym-matrix .tabs button[aria-current=page],.ym-matrix .tabs button[aria-current=page]:hover { background:var(--tint); color:var(--brand); }
+      .ym-matrix .tabs button:hover:enabled { color:var(--ink); background:var(--wash); }
+      .ym-matrix .tabs button[aria-current=page],.ym-matrix .tabs button[aria-current=page]:hover { background:var(--tint); color:var(--brand); font-weight:600; }
+      .ym-matrix .nav-mark { background:var(--brand); color:var(--onbrand); }
+      .ym-matrix .tabs button:focus-visible { outline-color:var(--brand); }
       .ym-matrix .desk-body { min-width:0; padding:clamp(18px,2.4vw,38px); }
       .ym-matrix .page-head { margin:2px 0 20px; }
       .ym-matrix .page-head p { margin-top:6px; font-size:13px; color:var(--muted); }
       .ym-matrix :is(.board,.sheet,.space-card,.assignment-panel,.note) { min-width:0; border:1px solid var(--line); border-radius:14px; background:var(--card); box-shadow:var(--shadow); padding:20px; }
-      .ym-matrix .studio-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,30%); gap:18px; align-items:start; }
-      .ym-matrix .studio-library.wide { grid-column:1/-1; }
-      .ym-matrix .editor { background:linear-gradient(155deg,var(--tint),var(--card) 55%); }
+      .ym-matrix .publish-desk { display:grid; gap:20px; }
+      .ym-matrix .section-title { display:flex; align-items:center; gap:9px; }
+      .ym-matrix .publish-desk .media-grid { grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); }
+      .ym-matrix .publish-desk .library-card { display:grid; grid-template-columns:clamp(88px,9vw,132px) minmax(0,1fr); align-items:stretch; }
+      .ym-matrix .publish-desk .library-art .cover { aspect-ratio:auto; height:100%; min-height:88px; border-radius:12px 0 0 12px; }
+      .ym-matrix .publish-desk .library-art .cover :is(img,video) { position:absolute; inset:0; }
+      .ym-matrix .publish-desk .library-card:only-child { max-width:540px; }
+      .ym-matrix .publish-desk .media-card i { inset-inline-end:auto; inset-inline-start:6px; width:17px; height:17px; }
+      .ym-matrix .studio-home { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(305px,1fr); gap:20px; align-items:start; }
+      .ym-matrix .studio-home>.studio-library { order:-1; }
+      .ym-matrix .studio-home .media-grid { grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:16px; }
+      .ym-matrix .studio-home .library-art .cover { aspect-ratio:1; border-radius:12px; }
+      .ym-matrix .studio-home .studio-library { background:transparent; border:0; padding:0; box-shadow:none; }
+      .ym-matrix .studio-home .library-card { border-color:transparent; background:transparent; }
+      .ym-matrix .studio-home .library-card[data-selected=true] { background:var(--card); border-color:var(--brand); }
+      .ym-matrix .studio-home .library-caption { align-items:flex-start; }
+      .ym-matrix .studio-home .library-card:not([data-selected=true]) .library-caption { padding-inline:2px; }
+      .ym-matrix .studio-home .library-caption strong { font-size:16px; }
+      .ym-matrix .studio-home .library-filters button { border-radius:20px; }
+      @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+        .ym-matrix .library-art .cover :is(img,video) { transition:transform .22s ease-out; }
+        .ym-matrix .library-art:hover .cover :is(img,video) { transform:scale(1.025); }
+      }
+      .ym-matrix .studio-home .library-card:only-child { max-width:400px; }
+      .ym-matrix .studio-home .library-caption { min-height:67px; padding:10px 13px; }
+      .ym-matrix .edit-assistant-action { display:flex; justify-content:flex-end; margin-bottom:12px; }
+      .ym-matrix .assistant-toggle { color:var(--brand); font-weight:600; border-radius:20px; padding-inline:15px; }
+      .ym-matrix .assistant-toggle[aria-expanded=true] { background:var(--tint); border-color:var(--brand); }
+      .ym-matrix dialog.assistant-drawer { min-width:0; max-width:none; max-height:none; color:var(--ink); background:var(--card); border:0; border-inline-start:1px solid var(--line); padding:0; margin:0; }
+      .ym-matrix .assistant-drawer[open] { display:flex; flex-direction:column; overflow:auto; overscroll-behavior:contain; }
+      .ym-matrix .assistant-drawer .chat-head { flex:none; padding:14px 16px; border-bottom:1px solid var(--line); }
+      .ym-matrix .assistant-drawer .chat-title h2 { font-size:17px; }
+      .ym-matrix .assistant-drawer .chat-mark { width:30px; height:30px; background:var(--tint); border:0; }
+      .ym-matrix .assistant-drawer .chat-feed { flex:1 1 8rem; align-content:start; margin:0; padding:18px 14px; min-height:64px; max-height:none; }
+      .ym-matrix .assistant-drawer .chat-feed { grid-template-columns:minmax(0,1fr); }
+      .ym-matrix .generation-receipt { min-width:0; padding:12px; display:grid; gap:9px; border:1px solid var(--line); border-radius:12px; background:var(--paper); }
+      .ym-matrix .receipt-heading,.ym-matrix .chat-typing { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+      .ym-matrix .receipt-heading { justify-content:space-between; }
+      .ym-matrix .receipt-kind { font-size:12px; color:var(--muted); }
+      .ym-matrix .generation-receipt .receipt-work { width:100%; min-width:0; display:grid; grid-template-columns:48px minmax(0,1fr) auto; justify-content:start; padding:6px; gap:10px; }
+      .ym-matrix .receipt-work .cover { width:48px; height:48px; border-radius:5px; }
+      .ym-matrix .receipt-work strong,.ym-matrix .receipt-work small { display:block; }
+      .ym-matrix .receipt-work small { color:var(--brand); font-size:12px; }
+      .ym-matrix .receipt-issue { font-size:13px; color:var(--muted); }
+      .ym-matrix .activity-dot { display:inline-block; width:7px; height:7px; flex:none; border-radius:50%; background:currentColor; }
+      .ym-matrix .legacy-receipt { width:100%; margin-top:16px; }
+      .ym-matrix .legacy-receipt h4 { margin:0 0 6px; color:var(--muted); font-size:12px; }
+      .ym-matrix .collection-activity { display:grid; gap:5px; margin-block:8px; }
+      .ym-matrix .collection-activity>div { display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:8px; background:var(--wash); }
+      .ym-matrix .collection-activity strong { min-width:0; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; }
+      .ym-matrix .generation-marker { color:var(--brand); font-size:12px; }
+      @media(prefers-reduced-motion:no-preference) {
+        .ym-matrix .activity-dot { animation:ym-working 1.25s ease-in-out infinite alternate; }
+        @keyframes ym-working { to { opacity:.40; } }
+      }
+      .ym-matrix .assistant-welcome { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:10px; padding:24px; }
+      .ym-matrix .assistant-welcome h3 { font-size:22px; font-weight:600; letter-spacing:-.025em; }
+      .ym-matrix .assistant-welcome p { font-size:13px; color:var(--muted); }
+      .ym-matrix .assistant-welcome .choices { margin-top:6px; }
+      .ym-matrix .assistant-welcome button { min-height:30px; border-radius:16px; }
+      .ym-matrix .assistant-drawer .composer { flex:none; margin:12px; padding:10px; box-shadow:var(--shadow); }
+      .ym-matrix .assistant-drawer .editor-submit { flex-basis:100%; border-top:1px solid var(--line); padding-top:8px; }
+      .ym-matrix .assistant-drawer .notice { margin:0 12px; }
+      .ym-matrix .assistant-drawer::backdrop { background:#28241e55; }
+      .ym-matrix .assistant-drawer:modal { position:fixed; inset:0 0 0 auto; width:min(380px,100vw); height:100dvh; margin:0; }
+      @container (min-width:1101px) {
+        .ym-matrix .wrap.assistant-open { grid-template-columns:155px minmax(0,1fr) clamp(310px,24%,380px); }
+        .ym-matrix .assistant-drawer[open] { position:sticky; inset-block-start:0; align-self:start; height:100cqh; }
+        .ym-matrix .assistant-open .studio-home { grid-template-columns:minmax(0,1fr); }
+        .ym-matrix .assistant-open .task-board { max-width:100%; }
+      }
+      @media (prefers-reduced-motion:no-preference) {
+        .ym-matrix .assistant-drawer[open] { animation:ym-assistant-in .16s ease-out; }
+        @keyframes ym-assistant-in { from { opacity:0; transform:translateX(8px); } to { opacity:1; transform:none; } }
+      }
+      .ym-matrix .tabs .settings-link { margin-top:18px; }
+      .ym-matrix .settings-body { width:100%; max-width:872px; justify-self:center; }
+      .ym-matrix .settings-body .page-head { margin:4px 0 24px; }
+      .ym-matrix .settings-body .back-work { background:transparent; }
+      .ym-matrix .connection-settings { overflow:hidden; border:1px solid var(--line); border-radius:16px; background:var(--card); box-shadow:var(--shadow); }
+      .ym-matrix .provider-header { display:flex; flex-wrap:wrap; align-items:center; gap:14px; padding:clamp(18px,2.4vw,30px); background:linear-gradient(112deg,var(--tint),color-mix(in srgb,var(--tint) 28%,var(--card))); }
+      .ym-matrix .provider-mark { display:grid; place-items:center; width:50px; height:50px; border-radius:14px; background:var(--brand); color:var(--onbrand); }
+      .ym-matrix .provider-name small { display:block; margin-bottom:3px; font-size:12px; color:var(--muted); }
+      .ym-matrix .provider-name h2 { font-size:clamp(19px,1.6vw,23px); font-weight:600; letter-spacing:-.02em; }
+      .ym-matrix .provider-status { display:inline-flex; gap:7px; align-items:center; margin-inline-start:auto; border-radius:20px; padding:4px 11px; font-size:12px; color:var(--warn); background:var(--warn-bg); }
+      .ym-matrix .provider-status[data-configured=true] { color:var(--ok); background:var(--ok-bg); }
+      .ym-matrix .provider-status::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; }
+      .ym-matrix .connection-facts { margin:0; padding:4px clamp(18px,2.4vw,30px); }
+      .ym-matrix .connection-facts>div { display:grid; grid-template-columns:minmax(7em,30%) minmax(0,1fr); align-items:center; gap:12px; padding:17px 0; }
+      .ym-matrix .connection-facts>div+div { border-top:1px solid var(--line); }
+      .ym-matrix .connection-facts dt { color:var(--muted); }
+      .ym-matrix .connection-facts dd { margin:0; overflow-wrap:anywhere; font-size:14px; }
+      .ym-matrix .connection-facts code { background:var(--wash); padding:3px 8px; border-radius:5px; font-size:13px; }
+      .ym-matrix .key-settings { padding:clamp(18px,2.4vw,30px); border-top:1px solid var(--line); }
+      .ym-matrix .key-heading { display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+      .ym-matrix .key-heading h3 { font-size:16px; font-weight:600; }
+      .ym-matrix .key-heading p { margin-top:4px; color:var(--muted); font-size:13px; }
+      .ym-matrix .key-heading button { color:var(--brand); }
+      .ym-matrix .key-settings .service-form { gap:14px; margin-top:18px; }
+      .ym-matrix .service-form label { gap:7px; }
+      .ym-matrix .key-saved { display:flex; align-items:center; gap:6px; margin-top:12px; color:var(--ok); }
+      @container (max-width:480px) {
+        .ym-matrix .provider-header { gap:9px; }
+        .ym-matrix .connection-facts>div { grid-template-columns:minmax(0,1fr); gap:4px; }
+      }
+      .ym-matrix .editor { background:linear-gradient(120deg,color-mix(in srgb,var(--tint) 55%,var(--card)),var(--card) 65%); }
+      .ym-matrix .composer { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
+      .ym-matrix .composer>.prompt-label,.ym-matrix .composer>.model-options:not([hidden]) { flex:1 0 100%; }
+      .ym-matrix .composer>.model-options { order:1; border-top:1px solid var(--line); }
+      .ym-matrix .composer>.editor-submit { margin:0 0 0 auto; padding:0; border:0; }
       .ym-matrix .chat-title { display:flex; align-items:center; gap:10px; }
       .ym-matrix .chat-mark { width:36px; height:36px; background:var(--card); color:var(--brand); border:1px solid var(--line); }
-      .ym-matrix .chat-title small { display:block; margin-top:1px; font-size:12px; }
       .ym-matrix .chat-head button,.ym-matrix button.text-action { background:transparent; border-color:transparent; color:var(--muted); padding:4px 6px; }
       .ym-matrix button.text-action { color:var(--brand); }
       .ym-matrix .composer { margin-top:16px; padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--card); }
       .ym-matrix .composer:focus-within { border-color:color-mix(in srgb,var(--brand) 65%,var(--line)); }
-      .ym-matrix .editor .prompt-label textarea { display:block; width:100%; min-height:80px; padding:5px 4px; border:0; outline:0; background:transparent; font-size:15px; line-height:1.6; resize:vertical; }
+      .ym-matrix .editor .prompt-label textarea { display:block; width:100%; min-height:48px; padding:4px; border:0; outline:0; background:transparent; font-size:15px; line-height:1.6; resize:vertical; }
       .ym-matrix .editor :is(.editor-tools,.caption-prefs) { margin-block:8px; }
       .ym-matrix .tool-rack { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
       .ym-matrix summary { cursor:pointer; color:var(--muted); font-size:13px; }
@@ -93,31 +204,82 @@ window.__ModuleLoader__.load({
       .ym-matrix :is(.library-filters,.mode-switch,.platform-bar) button[aria-pressed=true] { background:var(--tint); color:var(--brand); border-color:transparent; }
       .ym-matrix .mode-switch { width:fit-content; padding:3px; border:1px solid var(--line); border-radius:10px; gap:2px; }
       .ym-matrix .media-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr)); gap:14px; }
-      .ym-matrix .import-tile { display:flex; flex-direction:column; gap:10px; min-height:120px; border-style:dashed; color:var(--muted); background:var(--paper); border-radius:12px; }
-      .ym-matrix .import-tile svg { color:var(--brand); }
-      .ym-matrix button.media-card { position:relative; display:grid; width:100%; min-width:0; gap:0; justify-content:stretch; border-radius:12px; padding:0; overflow:hidden; background:var(--card); }
-      .ym-matrix .media-card[aria-pressed=true] { border-color:var(--brand); box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 30%,transparent); }
+      .ym-matrix .library-card { position:relative; isolation:isolate; min-width:0; border:1px solid var(--line); border-radius:13px; background:var(--card); }
+      .ym-matrix .library-card[data-selected=true] { border-color:var(--brand); box-shadow:0 0 0 1px var(--brand); }
       .ym-matrix .cover { display:grid; position:relative; place-items:center; overflow:hidden; background:var(--wash); }
-      .ym-matrix .media-card .cover { aspect-ratio:1; }
       .ym-matrix .cover :is(img,video) { width:100%; height:100%; display:block; object-fit:cover; }
-      .ym-matrix .media-caption { display:grid; gap:1px; padding:9px 12px 11px; }
-      .ym-matrix .media-caption strong { font-size:14px; }
-      .ym-matrix .media-card i { position:absolute; inset-block-start:9px; inset-inline-end:9px; width:21px; height:21px; display:grid; place-items:center; border-radius:50%; background:#fffc; border:1px solid #0003; }
-      .ym-matrix .media-card[aria-pressed=true] i { background:var(--brand); border-color:var(--brand); color:var(--onbrand); }
-      .ym-matrix .play { position:absolute; display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:#2229; color:white; }
+      .ym-matrix .library-art { position:relative; }
+      .ym-matrix .library-art .cover { width:100%; aspect-ratio:16/10; border-radius:12px 12px 0 0; }
+      .ym-matrix .library-caption { display:flex; align-items:center; justify-content:space-between; gap:5px; padding:10px 12px; }
+      .ym-matrix button.media-card { flex:1; min-width:0; display:grid; justify-content:start; gap:1px; border:0; background:transparent; padding:0; }
+      .ym-matrix button.media-card:hover:enabled { background:transparent; }
+      .ym-matrix .media-card::after { content:''; position:absolute; inset:0; border-radius:13px; }
+      .ym-matrix .media-card:focus-visible { outline:0; }
+      .ym-matrix .media-card:focus-visible::after { outline:2px solid var(--brand); outline-offset:3px; }
+      .ym-matrix .media-card strong { font-size:15px; font-weight:600; line-height:1.45; }
+      .ym-matrix .media-card small { font-size:12px; }
+      .ym-matrix .media-card i { position:absolute; top:8px; inset-inline-end:8px; width:22px; height:22px; display:grid; place-items:center; border-radius:50%; background:#26231f65; border:1.5px solid #fffe; color:white; }
+      .ym-matrix .media-card[aria-pressed=true] i { background:var(--brand); color:var(--onbrand); }
+      .ym-matrix button.edit-media { position:relative; z-index:1; width:32px; min-height:32px; padding:0; flex:none; color:var(--muted); }
+      .ym-matrix button.preview-media { position:absolute; inset:0; z-index:1; width:100%; height:100%; border:0; padding:0; border-radius:inherit; background:transparent; }
+      .ym-matrix button.preview-media:hover:enabled { background:#19130c0c; }
+      .ym-matrix button.preview-media span { display:grid; place-items:center; width:42px; height:42px; border-radius:50%; color:#302820; background:#fffffff0; box-shadow:0 2px 12px #22180e24; }
+      .ym-matrix button.inspect span { position:absolute; bottom:10px; inset-inline-end:10px; width:32px; height:32px; }
+      .ym-matrix .media-card i { z-index:2; cursor:pointer; }
+      .ym-matrix dialog.work-detail { box-sizing:border-box; width:min(1100px,94vw); max-width:94vw; max-height:94dvh; padding:clamp(14px,2vw,26px); border:1px solid var(--line); border-radius:18px; background:var(--card); color:var(--ink); box-shadow:0 20px 80px #20170844; overscroll-behavior:contain; }
+      .ym-matrix dialog.work-detail::backdrop { background:#29241f82; backdrop-filter:blur(5px); }
+      .ym-matrix .work-detail-grid { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:clamp(16px,2.2vw,30px); height:min(74dvh,700px); }
+      .ym-matrix .detail-stage { display:grid; place-items:center; position:relative; min-width:0; overflow:hidden; border-radius:10px; background:var(--paper); }
+      .ym-matrix .detail-stage>img,.ym-matrix .detail-stage>video { display:block; width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; }
+      .ym-matrix .detail-stage { grid-template:minmax(0,1fr) / minmax(0,1fr); }
+      .ym-matrix .detail-stage p { padding:12px; color:var(--bad); }
+      .ym-matrix .detail-stage button,.ym-matrix .slide-count { position:absolute; background:#2c261ed9; color:white; border:1px solid #ffffff55; }
+      .ym-matrix .detail-stage button { width:36px; height:36px; padding:0; border-radius:50%; }
+      .ym-matrix .detail-stage button:hover:enabled { background:#322c25; }
+      .ym-matrix .detail-stage button[aria-disabled=true] { opacity:.32; cursor:default; }
+      .ym-matrix .slide-prev { inset-inline-start:10px; } .ym-matrix .slide-next { inset-inline-end:10px; }
+      .ym-matrix .slide-count { bottom:12px; border-radius:20px; padding:2px 10px; font-size:12px; }
+      .ym-matrix .detail-copy { display:flex; flex-direction:column; min-width:0; min-height:0; }
+      .ym-matrix .detail-copy header { display:flex; gap:10px; align-items:flex-start; justify-content:space-between; }
+      .ym-matrix .detail-copy h2 { padding-block:4px; font-size:clamp(20px,1.65vw,26px); overflow-wrap:anywhere; }
+      .ym-matrix .detail-copy .close-detail { width:34px; min-height:34px; padding:0; flex:none; border:0; background:var(--wash); border-radius:50%; }
+      .ym-matrix .detail-notes { overflow:auto; min-height:0; margin:18px 0; }
+      .ym-matrix .detail-body { white-space:pre-wrap; font-size:15px; line-height:1.75; }
+      .ym-matrix .detail-body span { color:var(--brand); }
+      .ym-matrix .detail-facts { display:flex; gap:7px; flex-wrap:wrap; margin:14px 0; }
+      .ym-matrix .detail-facts span,.ym-matrix .created-time { display:inline-flex; align-items:center; gap:6px; }
+      .ym-matrix .detail-facts span { border:1px solid var(--line); padding:3px 8px; border-radius:7px; font-size:12px; }
+      .ym-matrix .created-time { flex-wrap:wrap; font-size:13px; }
+      .ym-matrix .detail-copy footer { display:flex; flex-wrap:wrap; gap:10px; margin-top:auto; border-top:1px solid var(--line); padding-top:14px; }
+      .ym-matrix .detail-copy footer button { flex:1; min-height:40px; }
+      @media(max-width:720px) {
+        .ym-matrix .work-detail-grid { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(120px,42dvh) minmax(0,1fr); height:auto; max-height:86dvh; }
+        .ym-matrix .detail-copy { overflow:auto; }
+        .ym-matrix .detail-notes { margin:6px 0 12px; }
+      }
       .ym-matrix .empty { padding:24px 8px; text-align:center; }
       .ym-matrix .assignment-panel { display:grid; gap:14px; }
       .ym-matrix .platform-strip { display:flex; flex-wrap:wrap; gap:6px; }
       .ym-matrix .platform-strip button { padding:4px 8px; min-height:29px; font-size:12px; }
       .ym-matrix .platform-strip img { width:16px; height:16px; }
-      .ym-matrix .assignment-panel fieldset { min-width:0; padding:10px; border:1px solid var(--line); border-radius:10px; }
+      .ym-matrix .assignment-panel fieldset { min-width:0; padding:0; border:0; }
       .ym-matrix legend { padding-inline:4px; }
-      .ym-matrix .account-option { display:flex; align-items:center; gap:9px; padding:7px 4px; border-radius:6px; cursor:pointer; }
-      .ym-matrix .account-option:has(input:checked) { background:var(--tint); }
-      .ym-matrix .account-option img { width:24px; height:24px; }
-      .ym-matrix .account-option span { min-width:0; overflow-wrap:anywhere; }
-      .ym-matrix .account-option small { display:block; }
-      .ym-matrix .desk-submit { display:grid; gap:8px; padding-top:12px; border-top:1px solid var(--line); }
+      .ym-matrix .target-heading { margin-bottom:8px; }
+      .ym-matrix .target-heading h3 { font-weight:600; overflow-wrap:anywhere; }
+      .ym-matrix .target-options { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(min(232px,100%),1fr)); }
+      .ym-matrix .account-option { display:flex; align-items:center; gap:13px; padding:12px; border:1px solid var(--line); border-radius:12px; cursor:pointer; }
+      .ym-matrix .account-option:has(input:checked) { border-color:var(--brand); background:var(--tint); }
+      .ym-matrix .account-option:has(input:disabled) { opacity:.65; cursor:default; }
+      .ym-matrix .account-option input { margin-inline-start:auto; flex:none; width:16px; height:16px; }
+      .ym-matrix .target-person { display:grid; min-width:0; gap:2px; }
+      .ym-matrix .target-person strong { font-size:14px; font-weight:600; }
+      .ym-matrix .target-person small { font-size:12px; }
+      .ym-matrix .desk-submit { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding-top:14px; border-top:1px solid var(--line); }
+      .ym-matrix .manage-channels { margin-inline-start:auto; }
+      .ym-matrix .manage-channels .platform-strip { margin-top:8px; }
+      .ym-matrix .work-switch { display:flex; flex-wrap:wrap; gap:7px; }
+      .ym-matrix .work-switch button { max-width:100%; overflow-wrap:anywhere; }
+      .ym-matrix .work-switch button[aria-pressed=true] { color:var(--brand); border-color:var(--brand); background:var(--tint); }
       .ym-matrix .platform-bar { margin-bottom:16px; }
       .ym-matrix .platform-bar img { width:20px; height:20px; }
       .ym-matrix .space-card { margin-top:14px; }
@@ -126,7 +288,7 @@ window.__ModuleLoader__.load({
       .ym-matrix .account-name { display:flex; gap:11px; align-items:center; min-width:0; }
       .ym-matrix .account-name>div { min-width:0; }
       .ym-matrix .avatar { position:relative; display:grid; place-items:center; width:40px; height:40px; flex:none; background:var(--tint); color:var(--brand); border-radius:50%; font-size:17px; }
-      .ym-matrix .avatar img:first-child { width:100%; height:100%; border-radius:50%; object-fit:cover; }
+      .ym-matrix .avatar .profile-photo { width:100%; height:100%; border-radius:50%; object-fit:cover; }
       .ym-matrix .avatar img.platform-emblem { position:absolute; width:18px; height:18px; inset-inline-end:-3px; inset-block-end:-2px; border:2px solid var(--card); background:var(--card); border-radius:50%; }
       .ym-matrix .account-row .choices { margin-top:12px; }
       .ym-matrix .account-row .choices button { min-height:29px; padding:3px 8px; font-size:12px; }
@@ -178,9 +340,7 @@ window.__ModuleLoader__.load({
       .ym-matrix .split-studio .creative-side { display:grid; gap:14px; }
       .ym-matrix .split-studio .board { padding:clamp(14px,1.5vw,22px); }
       .ym-matrix .split-studio .media-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-      .ym-matrix .split-studio .media-card .cover { aspect-ratio:1.3; }
-      .ym-matrix .split-studio .media-caption { padding:7px 9px; }
-      .ym-matrix .split-studio .import-tile { min-height:95px; }
+      .ym-matrix .split-studio .library-caption { padding:7px 9px; }
       .ym-matrix .publish-pane { display:grid; min-width:0; gap:16px; padding:clamp(16px,1.8vw,26px); border-radius:16px; background:var(--card); border:1px solid var(--line); box-shadow:0 5px 22px #31251409; }
       .ym-matrix .pane-heading { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
       .ym-matrix .pane-heading h1 { font-size:24px; }
@@ -219,9 +379,6 @@ window.__ModuleLoader__.load({
       }
       @container(max-width:460px) { .ym-matrix .split-studio .media-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
       .ym-matrix .post-copy>button { margin-top:16px; }
-      .ym-matrix .library-card { position:relative; min-width:0; }
-      .ym-matrix .library-card .edit-media { position:absolute; inset-inline-end:6px; inset-block-end:6px; min-height:25px; padding:2px 5px; font-size:12px; }
-      .ym-matrix .library-card .media-caption small { padding-inline-end:65px; }
       @container(max-width:760px) { .ym-matrix .post-editor { grid-template-columns:minmax(0,1fr); } }
       .ym-matrix .action { margin-top:16px; }
       .ym-matrix .studio-library footer.action { position:sticky; bottom:8px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:var(--card); box-shadow:var(--shadow); }
@@ -234,11 +391,13 @@ window.__ModuleLoader__.load({
         .ym-matrix .wrap { display:block; }
         .ym-matrix .desk-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:12px 20px; border-inline-end:0; border-bottom:1px solid var(--line); }
         .ym-matrix .nav-lockup { padding:0; } .ym-matrix .tabs { display:flex; flex-wrap:wrap; margin:0; }
-        .ym-matrix .tabs button { gap:6px; padding:5px 8px; }
+        .ym-matrix .tabs button { gap:6px; padding:5px 8px; } .ym-matrix .tabs .settings-link { margin-top:0; }
       }
       @container (max-width:740px) {
-        .ym-matrix .studio-grid { grid-template-columns:minmax(0,1fr); }
-        .ym-matrix .studio-library.wide { grid-column:auto; }
+        .ym-matrix .studio-home { grid-template-columns:minmax(0,1fr); gap:14px; }
+        .ym-matrix .studio-home>.studio-library { order:0; }
+        .ym-matrix .studio-home .task-board { order:1; }
+        .ym-matrix .studio-home .media-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
         .ym-matrix .desk-head { justify-content:start; } .ym-matrix .desk-body { padding:16px; }
         .ym-matrix :is(.board,.sheet,.assignment-panel,.space-card) { padding:15px; }
         .ym-matrix .tabs { gap:1px; } .ym-matrix .tabs button { min-height:32px; }
@@ -247,7 +406,7 @@ window.__ModuleLoader__.load({
         .ym-matrix .desk-head { display:block; padding:12px; } .ym-matrix .tabs { margin-top:10px; }
         .ym-matrix .tabs button svg { display:none; } .ym-matrix .tabs button { padding:4px 7px; font-size:13px; }
         .ym-matrix .desk-body { padding:12px; } .ym-matrix .media-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-        .ym-matrix .media-caption { padding:6px 8px; }
+        .ym-matrix .library-caption { padding:8px; } .ym-matrix .library-caption strong { font-size:13px; }
       }
 
       .ym-matrix :is(.account-desk,.batch-history) { container-type:inline-size; }
@@ -262,12 +421,12 @@ window.__ModuleLoader__.load({
       .ym-matrix .space-name { min-width:0; display:flex; align-items:center; gap:9px; color:var(--brand); }
       .ym-matrix .space-name h2 { font-size:18px; color:var(--ink); overflow-wrap:anywhere; }
       .ym-matrix .account-cards { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
-      .ym-matrix .account-row { --platform-tone:var(--brand); display:flex; flex-direction:column; padding:0; border-radius:16px; box-shadow:0 2px 5px #251c1010; background:var(--card); }
+      .ym-matrix .account-row { --platform-tone:var(--brand); display:flex; flex-direction:column; padding:0; border-radius:16px; box-shadow:var(--shadow); background:var(--card); }
       .ym-matrix [data-platform=xhs] { --platform-tone:#e85477; }
       .ym-matrix [data-platform=KWAI] { --platform-tone:#ed8b42; }
-      .ym-matrix [data-platform=douyin] { --platform-tone:#568a93; }
+      .ym-matrix [data-platform=douyin] { --platform-tone:#756987; }
       .ym-matrix [data-platform=wxSph] { --platform-tone:#ecac50; }
-      .ym-matrix .profile-top { padding:12px 16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; border-radius:15px 15px 0 0; background:linear-gradient(102deg,color-mix(in srgb,var(--platform-tone) 12%,var(--card)),color-mix(in srgb,var(--platform-tone) 3%,var(--card))); }
+      .ym-matrix .profile-top { padding:12px 16px; border-bottom:1px solid color-mix(in srgb,var(--platform-tone) 20%,var(--line)); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; border-radius:15px 15px 0 0; background:linear-gradient(102deg,color-mix(in srgb,var(--platform-tone) 12%,var(--card)),color-mix(in srgb,var(--platform-tone) 3%,var(--card))); }
       .ym-matrix .platform-label,.ym-matrix .profile-person,.ym-matrix .record-work,.ym-matrix .record-platforms { display:flex; align-items:center; gap:9px; min-width:0; }
       .ym-matrix .platform-label { font-size:13px; font-weight:600; }
       .ym-matrix .platform-label img,.ym-matrix .record-platforms img { width:22px; height:22px; border-radius:6px; }
@@ -291,7 +450,7 @@ window.__ModuleLoader__.load({
       .ym-matrix .record-filters button[aria-pressed=true] span { color:var(--brand); background:var(--tint); }
       .ym-matrix .history-tools input { width:min(100%,260px); min-height:38px; padding-inline:13px; }
       .ym-matrix .record-list { display:grid; gap:10px; }
-      .ym-matrix .batch-row { display:grid; grid-template-columns:minmax(200px,1.08fr) minmax(180px,1fr) auto; align-items:center; gap:18px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 18px; box-shadow:var(--shadow); }
+      .ym-matrix .batch-row { display:grid; border-inline-start:3px solid var(--brand); grid-template-columns:minmax(200px,1.08fr) minmax(180px,1fr) auto; align-items:center; gap:18px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 18px; box-shadow:var(--shadow); }
       .ym-matrix .record-work { gap:14px; }
       .ym-matrix .record-work .cover { width:66px; height:70px; border-radius:9px; flex:none; }
       .ym-matrix .record-id { display:flex; flex-wrap:wrap; gap:3px 10px; margin-top:5px; font-variant-numeric:tabular-nums; }
@@ -326,18 +485,134 @@ window.__ModuleLoader__.load({
         .ym-matrix .record-filters { max-width:100%; }
         .ym-matrix .batch-row { padding:12px; }
       }
+      .ym-matrix .wrap { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; }
+      .ym-matrix .wrap>.desk-head { grid-column:1; grid-row:1; display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:18px; padding:12px clamp(12px,2vw,28px); border:0; border-bottom:1px solid var(--line); }
+      .ym-matrix .nav-lockup { padding:0; }
+      .ym-matrix .desk-head .tabs { display:flex; align-items:center; flex-wrap:wrap; gap:3px; margin:0; padding:3px; border-radius:12px; background:var(--wash); }
+      .ym-matrix .desk-head .tabs button { margin:0; min-height:32px; gap:6px; padding:5px 10px; border-radius:9px; font-size:13px; }
+      .ym-matrix .desk-head .tabs button[aria-current=page] { color:var(--ink); background:var(--card); box-shadow:0 1px 4px #251e1814; }
+      .ym-matrix .desk-body { grid-column:1; grid-row:2; width:100%; padding:clamp(14px,2vw,30px); }
+      .ym-matrix .studio-home,.ym-matrix .assistant-open .studio-home { display:grid; grid-template-columns:minmax(0,1fr); }
+      .ym-matrix .studio-home .task-board { max-width:none; }
+      .ym-matrix .content-library { position:relative; min-width:0; }
+      .ym-matrix .collection-tools,.ym-matrix .view-switch { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+      .ym-matrix .collection-tools { justify-content:space-between; gap:8px; margin:0 0 12px; }
+      .ym-matrix .collection-tools input { width:min(210px,100%); font-size:13px; }
+      .ym-matrix .view-switch { padding:3px; border-radius:10px; background:var(--wash); gap:2px; }
+      .ym-matrix .view-switch button { min-height:29px; border-color:transparent; background:transparent; }
+      .ym-matrix .view-switch button[aria-pressed=true] { background:var(--card); box-shadow:var(--shadow); color:var(--ink); }
+      .ym-matrix .work-board { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:12px; align-items:start; }
+      .ym-matrix .work-lane { min-width:0; padding:10px; border-radius:14px; background:var(--wash); }
+      .ym-matrix .lane-works { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr)); align-items:start; gap:8px; }
+      .ym-matrix .work-lane>header { display:flex; align-items:center; gap:7px; margin:1px 1px 10px; color:var(--muted); font-variant-numeric:tabular-nums; }
+      .ym-matrix .work-lane h3 { font-size:13px; }
+      .ym-matrix .work-lane>header::before { content:''; width:7px; height:7px; border-radius:50%; background:#87828d; }
+      .ym-matrix [data-stage=workflowQueue]>header::before { background:#a77d3a; }
+      .ym-matrix [data-stage=workflowIssue]>header::before { background:#ae6152; }
+      .ym-matrix [data-stage=workflowPosted]>header::before { background:#627eab; }
+      .ym-matrix .work-lane .library-card { padding:5px; min-width:0; background:var(--card); border-color:var(--line); }
+      .ym-matrix .work-lane .library-art .cover { aspect-ratio:4/5; max-height:300px; border-radius:8px; }
+      .ym-matrix .work-lane .library-art .cover :is(img,video) { position:absolute; inset:0; object-fit:contain; transform:none; }
+      .ym-matrix .work-lane .library-caption { min-height:0; padding:8px 2px 2px; }
+      .ym-matrix .work-lane .library-caption strong { font-size:14px; }
+      .ym-matrix .work-table { width:100%; border-collapse:collapse; text-align:start; }
+      .ym-matrix .work-table :is(th,td) { padding:10px 6px; text-align:start; border-bottom:1px solid var(--line); overflow-wrap:anywhere; font-size:13px; }
+      .ym-matrix .work-table td:first-child { display:flex; gap:5px; align-items:center; }
+      .ym-matrix .work-table th { color:var(--muted); font-weight:500; }
+      .ym-matrix .studio-canvas { position:relative; height:clamp(360px,65cqh,780px); overflow:hidden; isolation:isolate; touch-action:none; user-select:none; cursor:grab; border-radius:16px; border:1px solid var(--line); background-color:var(--canvas-surface); background-image:radial-gradient(circle at 1px 1px,var(--canvas-dot) 1px,transparent 1.2px); }
+      .ym-matrix .studio-canvas::before { content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 12% 8%,var(--canvas-glow),transparent 45%),radial-gradient(ellipse at 88% 90%,var(--canvas-edge),transparent 50%); }
+      .ym-matrix .canvas-camera { position:absolute; inset:50% auto auto 50%; width:0; height:0; transform-origin:0 0; }
+      .ym-matrix .canvas-node,.ym-matrix .canvas-intro { position:absolute; }
+      .ym-matrix .canvas-node { width:184px; transform:translate(-50%,-50%) rotate(var(--tilt)); }
+      .ym-matrix .canvas-node:is(:hover,:focus-within) { z-index:2; }
+      .ym-matrix .canvas-node .library-card { background:var(--card); color:var(--ink); padding:5px; border:1px solid var(--line); box-shadow:0 8px 22px var(--canvas-card-shadow); border-radius:12px; }
+      .ym-matrix .canvas-node .library-card[data-selected=true] { outline:3px solid var(--brand); }
+      .ym-matrix .canvas-node .library-art .cover { aspect-ratio:1.12; border-radius:8px; }
+      .ym-matrix .canvas-node .library-caption { min-height:0; padding:8px 3px 3px; }
+      .ym-matrix .canvas-node .library-caption strong { color:var(--ink); font-size:13px; }
+      .ym-matrix .canvas-node .library-caption small { color:var(--muted); }
+      .ym-matrix .canvas-node .edit-media { width:27px; min-height:27px; color:var(--muted); border-color:var(--line); background:var(--card); }
+      .ym-matrix .canvas-intro { width:210px; left:0; top:0; transform:translate(-50%,-50%); text-align:center; color:var(--ink); }
+      .ym-matrix .canvas-intro small { color:var(--muted); font-size:14px; }
+      .ym-matrix .canvas-intro>div { font-size:22px; margin:3px 0 14px; font-weight:400; }
+      .ym-matrix .canvas-intro strong { font-size:52px; line-height:1; font-weight:550; letter-spacing:-.05em; }
+      .ym-matrix .canvas-intro button { color:var(--onbrand); background:var(--brand); border-color:transparent; border-radius:20px; padding:7px 14px; }
+      .ym-matrix .canvas-intro button:hover:enabled { color:var(--onbrand); background:color-mix(in srgb,var(--brand) 90%,var(--ink)); }
+      .ym-matrix .map-controls { position:absolute; right:14px; bottom:14px; display:flex; align-items:center; gap:2px; padding:3px; color:var(--ink); background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow); border-radius:11px; cursor:default; }
+      .ym-matrix .map-controls button { border:0; background:transparent; color:inherit; min-width:33px; }
+      .ym-matrix .map-controls button:hover:enabled { color:var(--ink); background:var(--wash); }
+      .ym-matrix .studio-canvas[data-moving=true],.ym-matrix .studio-canvas[data-moving=true] * { cursor:grabbing; }
+      .ym-matrix .studio-canvas:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+      .ym-matrix .canvas-layout .page-head { margin-bottom:12px; }
+      .ym-matrix .canvas-layout .page-head p { display:none; }
+      .ym-matrix .canvas-layout .page-head h1 { font-size:23px; }
+      .ym-matrix .canvas-layout .content-library { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
+      .ym-matrix .canvas-layout .board-header { display:contents; }
+      .ym-matrix .canvas-layout .board-header .section-title { display:none; }
+      .ym-matrix .canvas-layout .library-tools { margin:0; }
+      .ym-matrix .canvas-layout .collection-tools { flex:1; justify-content:flex-end; margin:0; }
+      .ym-matrix .canvas-layout .studio-canvas,.ym-matrix .canvas-layout .content-library footer,.ym-matrix .canvas-layout .content-library>.empty { width:100%; }
+      @container(min-width:1101px) {
+        .ym-matrix .wrap.assistant-open { grid-template-columns:minmax(0,1fr) clamp(310px,23%,380px); }
+        .ym-matrix .wrap>.assistant-drawer[open] { grid-column:2; grid-row:1 / 3; }
+      }
+      @container(max-width:830px) {
+        .ym-matrix .canvas-layout .collection-tools { flex-wrap:wrap; justify-content:flex-start; }
+      }
+      @container(max-width:500px) {
+        .ym-matrix .wrap>.desk-head { gap:8px; }
+        .ym-matrix .desk-head .tabs button { padding:4px 6px; font-size:12px; }
+        .ym-matrix .studio-canvas { height:clamp(310px,59cqh,460px); }
+        .ym-matrix .content-library .collection-tools { flex-basis:100%; }
+        .ym-matrix .collection-tools input { width:100%; }
+        .ym-matrix .work-lane { padding:6px; }
+        .ym-matrix .work-lane .library-caption { flex-wrap:wrap; }
+      }
+      @media(prefers-reduced-motion:no-preference) {
+        .ym-matrix .canvas-node .library-card { animation:ym-card-arrive .32s cubic-bezier(.2,.8,.2,1) both; }
+        .ym-matrix .canvas-node:nth-child(3) .library-card { animation-delay:80ms; }
+        .ym-matrix .canvas-camera { transition:transform .17s cubic-bezier(.2,.8,.2,1); }
+        .ym-matrix .studio-canvas[data-moving=true] .canvas-camera { transition:none; }
+        .ym-matrix .canvas-node { transition:rotate .15s ease,box-shadow .15s ease; }
+        .ym-matrix .canvas-node:hover { rotate:1deg; }
+        .ym-matrix .work-detail[open] { animation:ym-card-arrive .16s ease-out; }
+        @keyframes ym-card-arrive { from { opacity:0; transform:translateY(8px) scale(.98); } to { opacity:1; transform:none; } }
+      }
+      .ym-matrix .canvas-layout { height:100%; grid-template-rows:auto minmax(0,1fr); background:var(--canvas-surface); }
+      .ym-matrix .canvas-layout>.desk-head { gap:12px; }
+      .ym-matrix .canvas-layout>.desk-head>.assistant-toggle { margin-inline-start:auto; }
+      .ym-matrix .canvas-layout>.desk-body { position:relative; height:100%; min-height:0; padding:0; }
+      .ym-matrix .canvas-layout .studio-home,.ym-matrix .canvas-layout .content-library { display:block; height:100%; }
+      .ym-matrix .canvas-layout .studio-canvas { position:absolute; inset:0; height:100%; border:0; border-radius:0; }
+      .ym-matrix .canvas-layout .import-media,.ym-matrix .canvas-layout .library-tools,.ym-matrix .canvas-layout .collection-tools { position:absolute; z-index:3; margin:0; }
+      .ym-matrix .canvas-layout .import-media { top:14px; inset-inline-start:16px; }
+      .ym-matrix .canvas-layout .collection-tools { top:14px; inset-inline-end:16px; }
+      .ym-matrix .canvas-layout .library-tools { bottom:16px; left:50%; transform:translateX(-50%); border:1px solid var(--line); border-radius:13px; padding:4px; background:var(--card); box-shadow:var(--shadow); }
+      .ym-matrix .canvas-layout .library-filters { flex-wrap:nowrap; gap:2px; }
+      .ym-matrix .canvas-layout .library-filters button { color:var(--muted); white-space:nowrap; }
+      .ym-matrix .canvas-layout .library-filters button[aria-pressed=true] { background:var(--tint); color:var(--brand); }
+      .ym-matrix .canvas-layout .content-library footer { position:absolute; z-index:3; width:auto; top:60px; bottom:auto; left:16px; margin:0; }
+      .ym-matrix .canvas-layout .desk-body>.notice { position:absolute; top:60px; inset-inline-end:12px; z-index:4; }
+      .ym-matrix .canvas-layout .desk-body>small[role=status] { position:absolute; top:64px; right:16px; z-index:3; color:var(--ink); }
+      @container(max-width:600px) {
+        .ym-matrix .canvas-layout .library-tools { bottom:62px; }
+        .ym-matrix .canvas-layout .collection-tools input { width:134px; }
+        .ym-matrix .canvas-layout .nav-lockup { display:none; }
+      }
     ` } } }
   },
   factory(require) {
     const React = require('react')
     const { IconSendOutlineRegular, IconLayersOutlineRegular, IconUsersOutlineRegular, IconClockOutlineRegular,
       IconSparkleRegular, IconPlayOutlineRegular, IconCheckOutlineRegular, IconPlusOutlineRegular,
-      IconSlidersTwoOutlineRegular, IconFolderOpenOutlineRegular } = require('@deepseek-ai/dsh-client-ui-primitives')
+      IconSlidersTwoOutlineRegular, IconFolderOpenOutlineRegular, IconSettingsOutlineRegular,
+      IconUploadOutlineRegular, IconCloseOutlineRegular, IconEditOutlineRegular, IconChevronLeftOutlineRegular, IconChevronRightOutlineRegular, IconEyeOutlineRegular } = require('@deepseek-ai/dsh-client-ui-primitives')
     const h = React.createElement
     const scope = 'yingmengMatrix'
     const panel = 'yingmeng-matrix'
     const labels = {
       zh: {
+        inspiration:'灵感',content:'内容',canvas:'画布',boardView:'分栏',tableView:'表格',workflowDraft:'草稿',workflowQueue:'待发布',workflowIssue:'需处理',workflowPosted:'已发布',studioSearch:'搜索作品或话题',zoomIn:'放大',zoomOut:'缩小',recenter:'画布归位',mediaCount:'份作品',canvasStart:'打开创作助手',canvasHelp:'拖动画布平移，拖动卡片调整位置。方向键平移，Home 键归位。',assistant:'助手',closeAssistant:'收起助手',suggestPost:'构思一篇图文草稿',suggestVideo:'写一段短视频分镜',viewImage:'查看图片',workDetail:'作品详情',previousImage:'上一张',nextImage:'下一张',imageError:'图片加载失败，请检查原文件。',publishedTo:'成功发布',timesUnit:'次',createdTime:'创建时间',bailian:'阿里云百炼',accessKey:'访问密钥',chatModelLabel:'对话模型',settings:'插件设置',serviceAddress:'服务地址',configured:'已配置',unconfigured:'待配置',openSettings:'前往插件设置',backToWork:'返回工作区',connectionSaved:'连接已更新',keyLifetime:'手动输入的 Key 仅在本次桌面服务运行期间有效。',playVideo:'播放预览',closePlayer:'关闭预览',playError:'无法播放此视频。请检查素材文件或尝试重新导入。',
         selectTargetsShort:'目标账号',allRecords:'全部批次',attention:'待处理',completed:'全部已收回执',historySearch:'搜索作品、账号或批次号',noRecords:'没有符合条件的批次',resetFilter:'清除筛选',historyIntro:'按作品查看各账号的发布进度和平台回执。',cropCover:'裁剪封面',useCover:'使用此封面',cropRatio:'封面比例',cropOffset:'取景位置',cropHint:'暂停在想用作封面的画面，再调整取景。',cropError:'无法读取视频画面，请重新选择可播放的视频。',
         publishPost:'发布作品',allPlatforms:'全部频道',accountIssues:'个账号需要处理',selectedChannels:'已选账号',noFiltered:'该频道没有可选账号',mediaFiles:'作品素材',exitEditor:'关闭编辑',reviewLogin:'发布时请在官网窗口完成登录',editing:'编辑中',
         noEditTargets:'当前没有可提交的目标账号。',
@@ -347,9 +622,10 @@ window.__ModuleLoader__.load({
         generationOptions:'生成设置',selection:'已选素材',accountId:'账号 ID',detailsTitle:'发布详情',backHistory:'返回批次记录',workId:'作品编号',
         manualCheck:'打开这个账号的创作者中心，在作品列表中核对标题。当前记录没有发布回执。',loginHelp:'此账号需要重新登录。确认账号后，会继续该账号所有等待登录的发布项。',
         waitingApproval:'核对素材与目标账号后，确认提交本批次。',checkAccount:'登录状态未能核实，本次尚未提交作品。请在账号管理中校验登录。',
+        replying:'正在回复…',workReady:'生成完成',viewWork:'查看作品',syncPaused:'等待同步',lastGeneration:'最近一次生成',latestWork:'最近生成',
         conversation:'创作对话',newThread:'新对话',sendMessage:'发送消息',generateWork:'生成作品',useReply:'用这段回复生成',chatHint:'描述你想做的内容，或继续告诉我怎么改…',chatEmpty:'今天想创作什么？',chatIntro:'聊聊选题、改一版文案，或直接生成图文和视频。',brief:'创作方案',modelKey:'百炼 API Key',nativeKeyHint:'连接影萌项目使用的百炼账号。',nativeKeyRequired:'请连接影萌的百炼账号。',AI_CHAT_CONFIG:'此服务未配置对话模型。',myMessage:'我',assistantName:'影萌',attachments:'导入本地素材',fileSelect:'选择媒体文件',recentActivity:'任务动态',
         AI_RECONNECT:'请使用创建此任务时的生成服务 Key 重新连接，以继续同步。',
-        studio:'内容中心',studioIntro:'从一个想法开始，生成图文、图片或视频。',editor:'创建草稿',prompt:'创作提示词',promptHint:'描述想呈现的主体、场景和画面风格…',caption:'文案要求',captionHint:'标题、语气、话题或字数（选填）',genMode:'生成类型',imageDraft:'生成草稿（图文）',videoDraft:'生成草稿（视频）',imageOnly:'生成图片',videoOnlyMode:'生成视频',model:'生成模型',ratio:'画幅',resolution:'分辨率',duration:'时长（秒）',images:'图片张数',generate:'开始生成',recent:'最近任务',moreTasks:'查看全部任务',lessTasks:'收起',emptyTasks:'提交生成后，可在这里查看进度。',studioLibrary:'素材库',allMedia:'全部',drafts:'AI 草稿',pictures:'图片',videos:'视频',emptyFilter:'此分类还没有素材。',goPublish:'去发布',usePost:'分发这份素材',connectService:'连接生成服务',keyLabel:'AiToEarn API Key',keyHint:'使用此服务签发的 Key。本次连接在桌面服务退出时结束。',connectKey:'连接',noModels:'当前服务没有可用模型。',loadingModels:'正在读取模型…',service:'生成服务',switchKey:'更换 Key',submitting:'正在提交',generating:'生成中',ready:'已入库',failed:'生成失败',uncertain:'需要核对',importFailed:'待重新入库',retryImport:'重新入库',accountIntro:'连接各平台的创作者账号，按运营空间管理登录状态。',platformFilter:'平台筛选',accessDesk:'打开发布工作台',
+        studio:'内容中心',studioIntro:'从一个想法开始，生成图文、图片或视频。',editor:'创建草稿',prompt:'创作提示词',promptHint:'描述想呈现的主体、场景和画面风格…',caption:'文案要求',captionHint:'标题、语气、话题或字数（选填）',stageLabel:'发布进度',mediaType:'类型',genMode:'生成类型',imageDraft:'生成草稿（图文）',videoDraft:'生成草稿（视频）',imageOnly:'生成图片',videoOnlyMode:'生成视频',model:'生成模型',ratio:'画幅',resolution:'分辨率',duration:'时长（秒）',images:'图片张数',generate:'开始生成',recent:'最近任务',moreTasks:'查看全部任务',lessTasks:'收起',emptyTasks:'提交生成后，可在这里查看进度。',studioLibrary:'素材库',allMedia:'全部',drafts:'AI 草稿',pictures:'图片',videos:'视频',emptyFilter:'此分类还没有素材。',goPublish:'去发布',usePost:'分发这份素材',connectService:'连接生成服务',keyLabel:'AiToEarn API Key',keyHint:'使用此服务签发的 Key。本次连接在桌面服务退出时结束。',connectKey:'验证并连接',noModels:'当前服务没有可用模型。',loadingModels:'正在读取模型…',service:'生成服务',switchKey:'更换密钥',submitting:'正在提交',generating:'生成中',ready:'已入库',failed:'生成失败',uncertain:'需要核对',importFailed:'待重新入库',retryImport:'重新入库',accountIntro:'连接各平台的创作者账号，按运营空间管理登录状态。',platformFilter:'平台筛选',accessDesk:'打开发布工作台',
         AI_KEY:'请连接与当前生成服务匹配的 AiToEarn API Key。',AI_RECEIPT:'未收到任务编号，请在原内容中心核对后再决定是否重新生成。',AI_REJECTED:'服务拒绝了请求，请核对 Key、额度和模型参数。',AI_SERVICE:'生成服务暂不可用，请检查服务地址和网络。',AI_SYNC:'进度暂未同步，桌面端会继续查询。',AI_INPUT:'请检查提示词、模型和生成参数。',AI_CONFIG:'生成服务地址配置无效。',AI_GENERATION:'服务端生成失败，可在原内容中心查看任务详情。',AI_MEDIA:'素材暂未入库，请检查文件是否可访问且格式受支持，再点重新入库。',AI_ORIGIN:'请管理员将该素材存储地址加入允许来源，然后重新入库。',
         batchLimit:'每个批次最多可提交 100 项',
         desk:'发布工作台',single:'一键发布',batch:'批量发布',library:'待发素材',pickSingle:'选择一篇素材，可同时发往多个账号。',pickBatch:'勾选多篇素材，为每篇分别选择发布账号。',firstMedia:'添加第一份发布素材',fileHint:'上传已有图文、视频及封面',toAccounts:'目标账号',noSelection:'选择素材后，在这里分配账号。',chooseAll:'选择全部可用账号',clearAccounts:'清除选择',showLogin:'查看扫码画面',hideLogin:'收起扫码画面',targetsCount:'项待提交',nativeLogin:'请在刚打开的创作者中心登录，再回到这里确认账号。',
@@ -363,6 +639,7 @@ window.__ModuleLoader__.load({
         HOST:'执行环境未就绪，请检查连接并刷新。', OWNER:'当前连接没有运营权限。', MEDIA:'请填写标题，选择 1–9 张图片或一个视频，封面仅用于视频。', SIZE:'素材总量超过 48 MiB。',IDENTITY:'登录账号与所选账号不一致。',DUPLICATE:'这个平台账号已经绑定，请在已有账号旁重新登录。',LOGIN:'官网尚未确认登录，请先完成扫码。',SESSION:'登录窗口已过期，请重新连接。',BUSY:'该账号正在使用，请稍后再试。',OFFICIAL:'官方验证页暂不支持在此显示。',PLAN:'未找到批次。',SELECTION:'账号或素材选择已变更，请刷新。',CONFLICT:'批次内容发生冲突，请返回重新预览。',FORMAT:'请求内容无效。', ROUTE:'插件服务不可用，请刷新。'
       },
       en: {
+        inspiration:'Inspiration',content:'Content',canvas:'Canvas',boardView:'Columns',tableView:'Table',workflowDraft:'Drafts',workflowQueue:'Queued',workflowIssue:'Needs attention',workflowPosted:'Published',studioSearch:'Search works or topics',zoomIn:'Zoom in',zoomOut:'Zoom out',recenter:'Recenter canvas',mediaCount:'works',canvasStart:'Open creative assistant',canvasHelp:'Drag to pan or reposition cards. Use the arrow keys to pan and Home to recenter.',assistant:'Assistant',closeAssistant:'Close assistant',suggestPost:'Outline an image post',suggestVideo:'Write a short video storyboard',viewImage:'View image',workDetail:'Work details',previousImage:'Previous image',nextImage:'Next image',imageError:'The image could not be loaded. Check the source file.',publishedTo:'Successful posts',timesUnit:'',createdTime:'Created',bailian:'Alibaba Cloud Model Studio',accessKey:'Access key',chatModelLabel:'Chat model',settings:'Plugin settings',serviceAddress:'Service address',configured:'Configured',unconfigured:'Setup required',openSettings:'Open plugin settings',backToWork:'Back to workspace',connectionSaved:'Connection updated',keyLifetime:'A manually entered key lasts until the desktop service exits.',playVideo:'Play preview',closePlayer:'Close preview',playError:'This video could not be played. Check the media file or import it again.',
         selectTargetsShort:'Accounts',allRecords:'All batches',attention:'Needs attention',completed:'All receipts received',historySearch:'Search by post, account or batch ID',noRecords:'No matching batches',resetFilter:'Clear filters',historyIntro:'Track each post across accounts and check platform receipts.',cropCover:'Crop cover',useCover:'Use cover',cropRatio:'Cover ratio',cropOffset:'Crop position',cropHint:'Pause on the frame you want, then adjust the crop.',cropError:'Cannot read this frame. Choose a playable video.',
         publishPost:'Publish post',allPlatforms:'All channels',accountIssues:'accounts need attention',selectedChannels:'Selected accounts',noFiltered:'No accounts for this channel',mediaFiles:'Post media',exitEditor:'Close editor',reviewLogin:'Complete sign-in in the official window when publishing',editing:'Editing',
         noEditTargets:'No accounts available for this submission.',
@@ -372,9 +649,10 @@ window.__ModuleLoader__.load({
         generationOptions:'Generation settings',selection:'Selected media',accountId:'Account ID',detailsTitle:'Publishing details',backHistory:'Back to batch history',workId:'Post ID',
         manualCheck:'Check the title in this account’s creator center. This entry has no publishing receipt.',loginHelp:'Sign in again. Verifying this account resumes all its posts waiting for sign-in.',
         waitingApproval:'Review the media and accounts before confirming this batch.',checkAccount:'Sign-in could not be verified. This post was not submitted. Check sign-in under Accounts.',
+        replying:'Writing a reply…',workReady:'Ready',viewWork:'View work',syncPaused:'Awaiting sync',lastGeneration:'Last generation',latestWork:'Latest work',
         conversation:'Creative chat',newThread:'New chat',sendMessage:'Send message',generateWork:'Generate work',useReply:'Generate from this reply',chatHint:'Describe your idea or tell me what to change…',chatEmpty:'What would you like to create?',chatIntro:'Explore an idea, refine a caption or generate images and video.',brief:'Creative brief',modelKey:'Bailian API key',nativeKeyHint:'Connect the Bailian account used by your Yingmeng project.',nativeKeyRequired:'Connect your Yingmeng Bailian account.',AI_CHAT_CONFIG:'Chat is unavailable for this content service.',myMessage:'You',assistantName:'Yingmeng',attachments:'Import local media',fileSelect:'Select media files',recentActivity:'Task activity',
         AI_RECONNECT:'Reconnect with the original content service key to resume this task.',
-        studio:'Content studio',studioIntro:'Create image posts, pictures and videos from a prompt.',editor:'Create a draft',prompt:'Creative prompt',promptHint:'Describe the subject, setting and visual style…',caption:'Caption instructions',captionHint:'Title, tone, topics or length (optional)',genMode:'Output type',imageDraft:'Image post draft',videoDraft:'Video post draft',imageOnly:'Generate images',videoOnlyMode:'Generate video',model:'Model',ratio:'Aspect ratio',resolution:'Resolution',duration:'Duration (s)',images:'Image count',generate:'Generate',recent:'Recent tasks',moreTasks:'View all tasks',lessTasks:'Show less',emptyTasks:'Submitted tasks and their progress appear here.',studioLibrary:'Media library',allMedia:'All',drafts:'AI drafts',pictures:'Images',videos:'Videos',emptyFilter:'No media in this category yet.',goPublish:'Publish selection',usePost:'Distribute this post',connectService:'Connect content service',keyLabel:'AiToEarn API key',keyHint:'Use a key issued by this service. The connection lasts until the desktop host exits.',connectKey:'Connect',noModels:'No models available from this service.',loadingModels:'Loading models…',service:'Content service',switchKey:'Change key',submitting:'Submitting',generating:'Generating',ready:'In library',failed:'Failed',uncertain:'Check receipt',importFailed:'Import pending',retryImport:'Retry import',accountIntro:'Connect creator accounts and manage sign-in by workspace.',platformFilter:'Filter platforms',accessDesk:'Open publishing desk',
+        studio:'Content studio',studioIntro:'Create image posts, pictures and videos from a prompt.',editor:'Create a draft',prompt:'Creative prompt',promptHint:'Describe the subject, setting and visual style…',caption:'Caption instructions',captionHint:'Title, tone, topics or length (optional)',stageLabel:'Publishing status',mediaType:'Type',genMode:'Output type',imageDraft:'Image post draft',videoDraft:'Video post draft',imageOnly:'Generate images',videoOnlyMode:'Generate video',model:'Model',ratio:'Aspect ratio',resolution:'Resolution',duration:'Duration (s)',images:'Image count',generate:'Generate',recent:'Recent tasks',moreTasks:'View all tasks',lessTasks:'Show less',emptyTasks:'Submitted tasks and their progress appear here.',studioLibrary:'Media library',allMedia:'All',drafts:'AI drafts',pictures:'Images',videos:'Videos',emptyFilter:'No media in this category yet.',goPublish:'Publish selection',usePost:'Distribute this post',connectService:'Connect content service',keyLabel:'AiToEarn API key',keyHint:'Use a key issued by this service. The connection lasts until the desktop host exits.',connectKey:'Verify and connect',noModels:'No models available from this service.',loadingModels:'Loading models…',service:'Content service',switchKey:'Change key',submitting:'Submitting',generating:'Generating',ready:'In library',failed:'Failed',uncertain:'Check receipt',importFailed:'Import pending',retryImport:'Retry import',accountIntro:'Connect creator accounts and manage sign-in by workspace.',platformFilter:'Filter platforms',accessDesk:'Open publishing desk',
         AI_KEY:'Connect an AiToEarn API key issued by this service.',AI_RECEIPT:'No receipt received. Check the original content studio before submitting again.',AI_REJECTED:'Request declined. Check the key, balance and model settings.',AI_SERVICE:'Content service unavailable. Check the endpoint and network.',AI_SYNC:'Progress is unavailable. The desktop host will check again.',AI_INPUT:'Check your prompt, model and generation options.',AI_CONFIG:'Invalid content service endpoint.',AI_GENERATION:'Generation failed. Check the task in the original studio.',AI_MEDIA:'Check media availability and format, then retry the import.',AI_ORIGIN:'Ask the administrator to allow the media storage origin and retry the import.',
         batchLimit:'A batch can include up to 100 targets',
         desk:'Publishing desk',single:'One-click publish',batch:'Bulk publish',library:'Media library',pickSingle:'Choose one post to send to one or more accounts.',pickBatch:'Choose several posts, then select accounts for each.',firstMedia:'Add your first post',fileHint:'Upload existing images, videos and covers',toAccounts:'Target accounts',noSelection:'Select media to assign accounts here.',chooseAll:'Select all available accounts',clearAccounts:'Clear selection',showLogin:'Show sign-in preview',hideLogin:'Hide preview',targetsCount:'targets to submit',nativeLogin:'Sign in in the creator window that just opened, then return here to verify your account.',
@@ -400,32 +678,81 @@ window.__ModuleLoader__.load({
     }
     const generationModes = ['imageDraft','videoDraft','imageOnly','videoOnly']
     const modeLabel = mode => mode === 'videoOnly' ? 'videoOnlyMode' : mode
-    function DraftEditor({t,connection,run,busy,chats}) {
+    function GenerationReceipt({job,material,t,cover,onPreview,retry,openSettings,busy}) {
+      const active=['submitting','generating'].includes(job.status) && !job.issue
+      return h('article',{className:'generation-receipt','data-job':job.id,'data-state':job.status},
+        h('div',{className:'receipt-heading'},h('span',{className:'receipt-kind'},t(modeLabel(job.mode))),
+          h('span',{className:'task-status','data-state':job.issue && job.status==='generating'?'check':job.status},
+            active && h('i',{className:'activity-dot','aria-hidden':true}),t(job.issue && job.status==='generating'?'syncPaused':job.status==='ready'?'workReady':job.status))),
+        job.issue && h('p',{className:'receipt-issue'},t(job.issue)),
+        material && h('button',{className:'receipt-work',type:'button',onClick:()=>onPreview(material.id)},
+          cover(material),h('span',null,h('strong',null,material.title),h('small',null,t('viewWork'))),h(IconChevronRightOutlineRegular,{size:16})),
+        ['AI_RECONNECT','AI_KEY'].includes(job.issue) && h('button',{type:'button',disabled:busy,onClick:openSettings},t('openSettings')),
+        job.status==='importFailed' && job.issue!=='AI_RECONNECT' && h('button',{type:'button',disabled:busy,onClick:()=>retry(job.id)},t('retryImport')))
+    }
+    function DraftEditor({t,connection,connectionVersion,openSettings,run,busy,chats,tasks,materials,cover,onPreview,opened,onDismiss,error}) {
+      const drawer=React.useRef()
+      const input=React.useRef()
+      React.useLayoutEffect(()=>{
+        const dialog=drawer.current
+        if (!opened) return
+        const workspace=dialog.closest('.ym-matrix')
+        function sync() {
+          const compact=workspace.clientWidth<=1100
+          if(dialog.open && dialog.matches(':modal')===compact) return
+          if(dialog.open) dialog.close()
+          if(compact) dialog.showModal()
+          else dialog.show()
+        }
+        sync()
+        input.current?.focus({preventScroll:true})
+        const observer=new ResizeObserver(sync)
+        observer.observe(workspace)
+        return ()=>{observer.disconnect();dialog.close()}
+      },[opened])
       const [mode,setMode] = React.useState('imageDraft')
       const [prompt,setPrompt] = React.useState('')
       const [caption,setCaption] = React.useState('')
       const [modelId,setModelId] = React.useState('')
       const [models,setModels] = React.useState()
       const [modelError,setModelError] = React.useState()
-      const [editingKey,setEditingKey] = React.useState(false)
       const [settings,setSettings] = React.useState(false)
       const [reload,setReload] = React.useState(0)
       const attempt = React.useRef()
-      const [thread,setThread] = React.useState(()=>chats.at(-1)?.thread || crypto.randomUUID())
+      const [thread,setThread] = React.useState(()=>{
+        const chat=chats.at(-1), job=tasks.find(task=>task.thread)
+        return (job && job.created >= (chat?.created || 0) ? job.thread : chat?.thread) || crypto.randomUUID()
+      })
       const [replySource,setReplySource] = React.useState('')
-      const [pending,setPending] = React.useState('')
-      const turns = chats.filter(turn=>turn.thread===thread)
-      const turnId = React.useRef()
-      const feed = React.useRef()
-      React.useEffect(()=>{ if (feed.current) feed.current.scrollTop=feed.current.scrollHeight },[turns.length,pending])
+      const [optimistic,setOptimistic] = React.useState()
+      const [freshThread,setFreshThread] = React.useState(false)
+      const turns=chats.filter(turn=>turn.thread===thread)
+      const jobs=tasks.filter(job=>job.thread===thread)
+      const history=[...turns,...jobs]
+      const echoed=optimistic && history.some(row=>row.id===optimistic.id)
+      if (optimistic && !echoed) history.push(optimistic)
+      history.sort((a,b)=>(a.created || 0)-(b.created || 0))
+      const legacyJob=!freshThread && !history.length && tasks.find(job=>!job.thread)
+      const turnId=React.useRef()
+      const feed=React.useRef()
+      const follow=React.useRef(true)
+      const last=history.at(-1)
+      React.useEffect(()=>{if(echoed)setOptimistic(undefined)},[echoed])
+      React.useLayoutEffect(()=>{
+        if(opened && follow.current && feed.current) feed.current.scrollTop=feed.current.scrollHeight
+      },[opened,last?.id,last?.status,last?.answer,last?.issue,history.length])
       function sendChat() {
         const question=prompt.trim()
-        if (!question || busy) return
+        if (!question || busy || !connection.configured) return
         if (turnId.current?.question!==question) turnId.current={question,id:crypto.randomUUID()}
+        const turn={...turnId.current,thread,created:Date.now()}
         void run(async()=>{
-          setPending(question)
-          try {await request('content/chat',{...turnId.current,thread});setPrompt('');setReplySource('');turnId.current=undefined}
-          finally {setPending('')}
+          follow.current=true
+          setOptimistic(turn)
+          try {
+            const {answer}=await request('content/chat',turn)
+            setOptimistic({...turn,answer});setPrompt('');setReplySource('');turnId.current=undefined
+          } catch(e) {setOptimistic(undefined);throw e}
         })
       }
       React.useEffect(() => {
@@ -436,62 +763,234 @@ window.__ModuleLoader__.load({
           if (!controller.signal.aborted) setModels(value)
         }).catch(e => { if (!controller.signal.aborted) setModelError(e.message==='AI_KEY' ? 'AI_KEY':'AI_SERVICE') })
         return () => controller.abort()
-      },[connection.configured,reload])
+      },[connection.configured,connectionVersion,reload])
       const image = mode.startsWith('image')
       const available = (image ? models?.imageModels : models?.videoModels) || []
       const idOf = item => image ? item.model : item.name
       const model = available.find(item=>idOf(item)===modelId) || available[0]
       const selectParam = (name, label, values, initial) => values?.length > 0 && h('label',null,t(label),
         h('select',{name,'aria-label':t(label),defaultValue:values.includes(initial) ? initial : values[0]},values.map(value=>h('option',{key:value,value},value))))
-      const connect = e => {
-        e.preventDefault()
-        const form = e.currentTarget
-        const key = new FormData(form).get('key')
-        void run(async () => {await request('content/connect',{key}); form.reset();setEditingKey(false);setReload(n=>n+1)})
-      }
       const submit = e => {
         e.preventDefault()
         const params = Object.fromEntries(new FormData(e.currentTarget))
+        if (busy || !model || !connection.configured || (!prompt.trim() && !turns.length)) return
         if (params.duration) params.duration = Number(params.duration)
         if (params.imageCount) params.imageCount = Number(params.imageCount)
         const prior=replySource || turns.at(-1)?.answer || ''
         const edit=prompt.trim()
         const remaining=2000-edit.length-2
         const source=edit && prior && !edit.startsWith(prior) && remaining>0 ? prior.slice(0,remaining)+'\n\n'+edit : edit || prior
-        const input = {...params,mode,model:idOf(model),prompt:source.slice(0,2000),caption:mode.endsWith('Draft') ? caption:''}
+        const input = {...params,thread,mode,model:idOf(model),prompt:source.slice(0,2000),caption:mode.endsWith('Draft') ? caption:''}
         const signature = JSON.stringify(input)
         if (attempt.current?.signature !== signature) attempt.current = {signature,id:crypto.randomUUID()}
         const id = attempt.current.id
-        void run(async () => { await request('content/generate',{...input,id});attempt.current=undefined;setPrompt('') })
+        void run(async()=>{
+          follow.current=true
+          setOptimistic({id,thread,mode,prompt:input.prompt,created:Date.now(),status:'submitting'})
+          try {
+            await request('content/generate',{...input,id})
+            attempt.current=undefined;setPrompt('');setReplySource('')
+          } catch(e) {setOptimistic(undefined);throw e}
+        })
       }
-      return h('section',{className:'editor board'},
-        h('header',{className:'row chat-head'},h('div',{className:'chat-title'},h('span',{className:'chat-mark','aria-hidden':true},h(IconSparkleRegular,{size:21})),h('div',null,h('h2',null,t('conversation')),connection.chatModel && h('small',null,connection.chatModel))),
-          h('div',{className:'choices'},(turns.length>0 || prompt) && h('button',{type:'button',disabled:busy,onClick:()=>{setThread(crypto.randomUUID());setPrompt('');setReplySource('');turnId.current=undefined}},'＋ ',t('newThread')),
-          h('button',{type:'button',disabled:busy,'aria-expanded':editingKey,onClick:()=>setEditingKey(!editingKey)},t(connection.configured?'switchKey':'connectService')))),
-        editingKey && h('form',{className:'service-form',onSubmit:connect},h('small',null,connection.endpoint,' · ',t(connection.native?'nativeKeyHint':'keyHint')),
-          h('label',null,t(connection.native?'modelKey':'keyLabel'),h('input',{name:'key',type:'password',required:true,autoComplete:'off',maxLength:4096})),h('button',{className:'primary',disabled:busy},t('connectKey'))),
-        (turns.length>0 || pending) && h('div',{className:'chat-feed',role:'log',ref:feed,'aria-label':t('conversation')},
-          turns.map(row=>h(React.Fragment,{key:row.id},h('p',{className:'chat-user'},row.question),
-            h('div',{className:'chat-reply'},h('small',null,t('assistantName')),h('p',null,row.answer),h('button',{type:'button',disabled:busy,onClick:()=>{const brief=row.answer.slice(0,2000);setReplySource(brief);setPrompt(brief)}},t('useReply'))))),
-          pending && h('p',{className:'chat-user'},pending)),
+      function receipt(job) {
+        return h(GenerationReceipt,{job,t,material:materials.find(m=>m.id===job.material),cover,onPreview,openSettings,busy,
+          retry:id=>run(()=>request('content/import',{id}))})
+      }
+      return h('dialog',{ref:drawer,id:'ym-creative-assistant',className:'assistant-drawer editor','aria-label':t('assistant'),
+        onCancel:e=>{e.preventDefault();onDismiss()},onKeyDown:e=>{if(e.key==='Escape' && !e.currentTarget.matches(':modal')){e.stopPropagation();onDismiss()}}},
+        h('header',{className:'row chat-head'},h('div',{className:'chat-title'},h('span',{className:'chat-mark','aria-hidden':true},h(IconSparkleRegular,{size:21})),h('h2',null,t('assistant'))),
+          h('div',{className:'choices'},(history.length>0 || prompt) && h('button',{type:'button',disabled:busy,onClick:()=>{setThread(crypto.randomUUID());setFreshThread(true);setOptimistic(undefined);setPrompt('');setReplySource('');turnId.current=undefined;attempt.current=undefined;follow.current=true}},'＋ ',t('newThread')),
+            h('button',{type:'button',className:'dismiss-assistant','aria-label':t('closeAssistant'),title:t('closeAssistant'),onClick:onDismiss},h(IconCloseOutlineRegular,{size:18})))),
+        !history.length && h('div',{className:'assistant-welcome'},h('h3',null,t('chatEmpty')),h('p',null,t('chatIntro')),
+          h('div',{className:'choices'},[['suggestPost','imageDraft'],['suggestVideo','videoDraft']].map(([key,next])=>
+            h('button',{key,type:'button',disabled:busy || !!prompt.trim(),onClick:()=>{setMode(next);setModelId('');setPrompt(t(key));input.current?.focus()}},t(key)))),
+          legacyJob && h('section',{className:'legacy-receipt'},h('h4',null,t('lastGeneration')),receipt(legacyJob))),
+        history.length>0 && h('div',{className:'chat-feed',role:'log',ref:feed,'aria-label':t('conversation'),
+          onScroll:e=>{const el=e.currentTarget;follow.current=el.scrollHeight-el.scrollTop-el.clientHeight<40}},
+          history.map(row=>h(React.Fragment,{key:row.id},h('p',{className:'chat-user'},row.mode?row.prompt:row.question),
+            row.mode ? receipt(row) : row.answer ? h('div',{className:'chat-reply'},h('small',null,t('assistantName')),h('p',null,row.answer),
+              h('button',{type:'button',disabled:busy,onClick:()=>{const brief=row.answer.slice(0,2000);setReplySource(brief);setPrompt(brief);input.current?.focus()}},t('useReply')))
+              : h('small',{className:'chat-typing'},h('i',{className:'activity-dot','aria-hidden':true}),t('replying'))))),
+        error && h('small',{className:'notice',role:'alert'},t(error),' ',h('button',{type:'button',disabled:busy,onClick:()=>run(async()=>{})},t('refresh'))),
         h('form',{className:'composer',onSubmit:e=>{if(!connection.native)submit(e);else {e.preventDefault();sendChat()}}},
-          h('label',{className:'prompt-label'},h('textarea',{'aria-label':t('prompt'),rows:3,maxLength:2000,value:prompt,disabled:busy,placeholder:t('chatHint'),onChange:e=>setPrompt(e.target.value),
+          h('label',{className:'prompt-label'},h('textarea',{ref:input,'aria-label':t('prompt'),rows:2,maxLength:2000,value:prompt,disabled:busy,placeholder:t('chatHint'),onChange:e=>setPrompt(e.target.value),
             onKeyDown:e=>{if ((e.ctrlKey||e.metaKey) && e.key==='Enter' && !e.nativeEvent.isComposing) e.currentTarget.form.requestSubmit()}})),
           h('div',{className:'tool-rack'},h('select',{'aria-label':t('genMode'),value:mode,onChange:e=>{setMode(e.target.value);setModelId('')}},
             generationModes.map(value=>h('option',{key:value,value},t(modeLabel(value))))),
             h('button',{className:'settings-toggle',type:'button','aria-expanded':settings,onClick:()=>setSettings(!settings)},h(IconSlidersTwoOutlineRegular,{size:16}),t('generationOptions'))),
-          h('div',{hidden:!settings},h('div',{className:'editor-tools'},
+          h('div',{className:'model-options',hidden:!settings},h('div',{className:'editor-tools'},
             model && h('label',null,t('model'),h('select',{'aria-label':t('model'),value:idOf(model),onChange:e=>setModelId(e.target.value)},available.map(item=>h('option',{key:idOf(item),value:idOf(item)},item.displayName || idOf(item))))),
             model && h(React.Fragment,{key:mode+idOf(model)},selectParam('ratio','ratio',image?model.supportedAspectRatios:model.aspectRatios,model.defaults?.aspectRatio),
               selectParam('resolution','resolution',image?model.pricing?.map(p=>p.resolution):model.resolutions,model.defaults?.resolution),
               image ? selectParam('imageCount','images',[1,2,3,4,5,6,7,8,9],1) : selectParam('duration','duration',model.durations,model.defaults?.duration))),
             mode.endsWith('Draft') && h('label',{className:'caption-prefs'},t('caption'),h('textarea',{'aria-label':t('caption'),value:caption,maxLength:2000,rows:2,placeholder:t('captionHint'),onChange:e=>setCaption(e.target.value)}))),
-          h('div',{className:'editor-submit'},h('small',{role:'status'},!connection.configured ? t(connection.native?'nativeKeyRequired':'AI_KEY') : modelError ? t(modelError) : !models ? t('loadingModels') : !model ? t('noModels') : ''),
-            modelError && h('button',{type:'button',onClick:()=>setReload(n=>n+1)},t('refresh')),
+          h('div',{className:'editor-submit'},h('small',{role:'status'},!connection.configured || modelError==='AI_KEY' ? h('button',{className:'text-action',type:'button',disabled:busy,onClick:openSettings},t('openSettings')) : modelError ? t(modelError) : !models ? t('loadingModels') : !model ? t('noModels') : ''),
+            connection.configured && modelError==='AI_SERVICE' && h('button',{type:'button',onClick:()=>setReload(n=>n+1)},t('refresh')),
             connection.native && h('button',{type:'button',disabled:busy || !connection.configured || !prompt.trim(),onClick:sendChat},t('sendMessage')),
             h('button',{className:'primary',type:'button',disabled:busy || !model || !connection.configured || (!prompt.trim() && !turns.length),onClick:e=>submit({preventDefault:()=>{},currentTarget:e.currentTarget.form})},h(IconSparkleRegular,{size:16}),t('generateWork')))))
     }
     const assetUrl=(id,pos)=>new URL('api/yingmeng-matrix/assets/'+id+'/'+pos,document.baseURI).href
+    function ConnectionSettings({t,connection,busy,run,onConnected}) {
+      const [editing,setEditing] = React.useState(false)
+      const [saved,setSaved] = React.useState(false)
+      function connect(event) {
+        event.preventDefault()
+        const form=event.currentTarget
+        const key=new FormData(form).get('key')
+        void run(async()=>{
+          await request('content/connect',{key})
+          form.reset()
+          setEditing(false)
+          setSaved(true)
+          onConnected()
+        })
+      }
+      const showForm=editing || !connection.configured
+      const keyHint=t(connection.native?'keyLifetime':'keyHint')
+      return h('section',{className:'connection-settings'},
+        h('header',{className:'provider-header'},
+          h('span',{className:'provider-mark','aria-hidden':true},h(IconLayersOutlineRegular,{size:28})),
+          h('div',{className:'provider-name'},h('small',null,t('service')),h('h2',null,connection.native?t('bailian'):'AiToEarn')),
+          h('span',{className:'provider-status','data-configured':connection.configured},t(connection.configured?'configured':'unconfigured'))),
+        h('dl',{className:'connection-facts'},
+          connection.chatModel && h('div',null,h('dt',null,t('chatModelLabel')),h('dd',null,h('code',null,connection.chatModel))),
+          h('div',null,h('dt',null,t('serviceAddress')),h('dd',null,connection.endpoint))),
+        h('section',{className:'key-settings'},
+          h('div',{className:'key-heading'},h('div',null,h('h3',null,t('accessKey')),h('p',null,keyHint)),
+            !showForm && h('button',{type:'button',disabled:busy,onClick:()=>{setEditing(true);setSaved(false)}},h(IconEditOutlineRegular,{size:16}),t('switchKey'))),
+          showForm && h('form',{className:'service-form',onSubmit:connect},
+            h('label',null,t(connection.native?'modelKey':'keyLabel'),h('input',{name:'key',type:'password',required:true,maxLength:4096,autoComplete:'off',disabled:busy,autoFocus:editing})),
+            h('div',{className:'choices'},h('button',{className:'primary',disabled:busy},t('connectKey')),connection.configured && h('button',{type:'button',disabled:busy,onClick:()=>setEditing(false)},t('stop')))),
+          saved && h('small',{className:'key-saved',role:'status'},h(IconCheckOutlineRegular,{size:16}),t('connectionSaved'))))
+    }
+    const stages=['workflowDraft','workflowQueue','workflowIssue','workflowPosted']
+    function publicationStages(plans) {
+      const latest=new Map()
+      for (const plan of plans) for (const target of plan.targets) {
+        if (['removed','replaced'].includes(target.state)) continue
+        if (!latest.has(target.material)) latest.set(target.material,new Map())
+        const accounts=latest.get(target.material)
+        if (!accounts.has(target.account)) accounts.set(target.account,target.state)
+      }
+      const result=new Map()
+      for (const [material,accounts] of latest) {
+        const states=[...accounts.values()]
+        result.set(material,states.some(s=>!['waiting','sending','sent'].includes(s)) ? 'workflowIssue' :
+          states.every(s=>s==='sent') ? 'workflowPosted':'workflowQueue')
+      }
+      return result
+    }
+    function StudioCanvas({t,items,card,onAssistant,positions}) {
+      const viewport=React.useRef(),gesture=React.useRef(),ignoreClick=React.useRef(false)
+      const [camera,setCamera]=React.useState({x:0,y:0,zoom:1})
+      const [fit,setFit]=React.useState(1)
+      const [moving,setMoving]=React.useState(false)
+      const [,redraw]=React.useReducer(n=>n+1,0)
+      const reset=()=>{positions.current.clear();setCamera({x:0,y:0,zoom:1})}
+      const zoom=step=>setCamera(c=>({...c,zoom:Math.max(.5,Math.min(2,c.zoom+step))}))
+      const scale=fit*camera.zoom
+      React.useLayoutEffect(()=>{
+        const box=viewport.current
+        const measure=()=>{if(box.clientWidth)setFit(Math.min(1,Math.max(.48,box.clientWidth/790)))}
+        const observer=new ResizeObserver(measure);observer.observe(box);measure()
+        return ()=>observer.disconnect()
+      },[])
+      function place(id,i) {
+        if (positions.current.has(id)) return positions.current.get(id)
+        const side=i%2===0?-1:1, row=Math.floor(i/2)
+        return {x:side*(245+(row%2)*42),y:row===0?side*38:(row%2?1:-1)*Math.ceil(row/2)*255+side*32}
+      }
+      function start(e) {
+        ignoreClick.current=false
+        if(e.button!==0 || !e.isPrimary || e.target.closest('.map-controls,.canvas-intro')) return
+        const node=e.target.closest('[data-node]')
+        const at=node ? place(node.dataset.node,Number(node.dataset.index)) : camera
+        gesture.current={id:node?.dataset.node,pointer:e.pointerId,x:e.clientX,y:e.clientY,at}
+      }
+      function move(e) {
+        const g=gesture.current
+        if(!g || g.pointer!==e.pointerId || !(e.buttons&1))return
+        const dx=e.clientX-g.x,dy=e.clientY-g.y
+        if(!g.dragging && Math.hypot(dx,dy)<5)return
+        if(!g.dragging){g.dragging=true;viewport.current.setPointerCapture(e.pointerId);setMoving(true)}
+        if(g.id){positions.current.set(g.id,{x:g.at.x+dx/scale,y:g.at.y+dy/scale});redraw()}
+        else setCamera(c=>({...c,x:g.at.x+dx,y:g.at.y+dy}))
+      }
+      function stop(e) {
+        const g=gesture.current
+        if(!g || g.pointer!==e.pointerId)return
+        ignoreClick.current=!!g.dragging
+        gesture.current=undefined;setMoving(false)
+      }
+      function keydown(e) {
+        if(e.target!==e.currentTarget)return
+        const shifts={ArrowLeft:[-64,0],ArrowRight:[64,0],ArrowUp:[0,-64],ArrowDown:[0,64]}
+        if(shifts[e.key]){e.preventDefault();const [x,y]=shifts[e.key];setCamera(c=>({...c,x:c.x+x,y:c.y+y}))}
+        if(e.key==='Home'){e.preventDefault();reset()}
+        if(e.key==='+' || e.key==='=')zoom(.25)
+        if(e.key==='-')zoom(-.25)
+      }
+      return h('div',{className:'studio-canvas',ref:viewport,tabIndex:0,role:'region','aria-label':t('canvas'),'aria-description':t('canvasHelp'),
+        'data-moving':moving,onKeyDown:keydown,onPointerDown:start,onPointerMove:move,onPointerUp:stop,onPointerCancel:stop,onLostPointerCapture:stop,
+        onDragStart:e=>e.preventDefault(),onClickCapture:e=>{if(ignoreClick.current){ignoreClick.current=false;e.preventDefault();e.stopPropagation()}},
+        style:{backgroundPosition:camera.x+'px '+camera.y+'px',backgroundSize:24*scale+'px '+24*scale+'px'}},
+        h('div',{className:'canvas-camera',style:{transform:'translate('+camera.x+'px,'+camera.y+'px) scale('+scale+')'}},
+          h('div',{className:'canvas-intro'},
+            h('small',null,t('studioLibrary')),h('div',null,h('strong',null,items.length),' ',t('mediaCount')),
+            h('button',{type:'button',onClick:onAssistant},h(IconSparkleRegular,{size:15}),t('canvasStart'))),
+          items.map((m,i)=>{const pos=place(m.id,i);return h('div',{key:m.id,className:'canvas-node','data-node':m.id,'data-index':i,
+            style:{left:pos.x,top:pos.y,'--tilt':(i%2?3:-3)+'deg'}},card(m))})),
+        h('div',{className:'map-controls'},h('button',{type:'button','aria-label':t('zoomOut'),title:t('zoomOut'),disabled:camera.zoom<=.5,onClick:()=>zoom(-.25)},'−'),
+          h('button',{type:'button','aria-label':t('recenter'),title:t('recenter'),onClick:reset},Math.round(100*camera.zoom)+'%'),
+          h('button',{type:'button','aria-label':t('zoomIn'),title:t('zoomIn'),disabled:camera.zoom>=2,onClick:()=>zoom(.25)},'＋')))
+    }
+    function AccountAvatar({src,emblem,name}) {
+      const [failed,setFailed]=React.useState()
+      return h('span',{className:'avatar','aria-hidden':true},
+        src && failed!==src ? h('img',{className:'profile-photo',src,alt:'',referrerPolicy:'no-referrer',onError:()=>setFailed(src)}) : Array.from(name || '')[0],
+        h('img',{className:'platform-emblem',src:emblem,alt:''}))
+    }
+    function MaterialPreview({t,material,created,posted,onClose,onEdit,onPublish}) {
+      const dialog=React.useRef()
+      const player=React.useRef()
+      const [index,setIndex]=React.useState(0)
+      const [failedSrc,setFailedSrc]=React.useState()
+      const video=material.kind==='video'
+      const files=material.media.filter(f=>f.mime.startsWith(video?'video/':'image/'))
+      const file=files[index]
+      const src=file && assetUrl(material.id,file.position)
+      const imageNumber=(index+1)+' / '+files.length
+      const date=created && new Date(created)
+      const copy=(material.body || '').split(/(#[^\s#]+)/gu)
+      React.useLayoutEffect(()=>{
+        const modal=dialog.current, video=player.current
+        modal.showModal()
+        return ()=>{video?.pause();modal.close()}
+      },[])
+      const change=step=>setIndex(i=>Math.max(0,Math.min(files.length-1,i+step)))
+      return h('dialog',{className:'work-detail',ref:dialog,'aria-label':t('workDetail')+' · '+material.title,
+        onClose:e=>{if(!e.currentTarget.open) onClose()},onKeyDown:e=>{
+          if(files.length>1 && ['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();change(e.key==='ArrowLeft'?-1:1)}
+        }},
+        h('div',{className:'work-detail-grid'},
+          h('div',{className:'detail-stage'},
+            src && src!==failedSrc ? (video
+              ? h('video',{ref:player,src,controls:true,autoPlay:true,playsInline:true,'aria-label':material.title,onError:()=>setFailedSrc(src)})
+              : h('img',{src,alt:material.title+' · '+imageNumber,onError:()=>setFailedSrc(src)}))
+              : h('p',{role:'alert'},t(video?'playError':'imageError')),
+            files.length>1 && h(React.Fragment,null,
+              h('span',{className:'slide-count','aria-live':'polite'},imageNumber),
+              h('button',{type:'button',className:'slide-prev','aria-label':t('previousImage'),'aria-disabled':index===0,onClick:()=>change(-1)},h(IconChevronLeftOutlineRegular,{size:19})),
+              h('button',{type:'button',className:'slide-next','aria-label':t('nextImage'),'aria-disabled':index===files.length-1,onClick:()=>change(1)},h(IconChevronRightOutlineRegular,{size:19})))),
+          h('section',{className:'detail-copy'},
+            h('header',null,h('h2',null,material.title),h('button',{type:'button',className:'close-detail','aria-label':t('closePlayer'),title:t('closePlayer'),onClick:()=>dialog.current.close()},h(IconCloseOutlineRegular,{size:20}))),
+            h('div',{className:'detail-notes'},material.body && h('p',{className:'detail-body'},copy.map((part,i)=>part.startsWith('#')?h('span',{key:i},part):part)),
+              h('div',{className:'detail-facts'},h('span',null,t('publishedTo'),' ',posted,' ',t('timesUnit')),h('span',null,video?h(IconPlayOutlineRegular,{size:15}):h(IconLayersOutlineRegular,{size:15}),t(material.kind))),
+              date && h('small',{className:'created-time'},h(IconClockOutlineRegular,{size:15}),t('createdTime'),' ',h('time',{dateTime:date.toISOString()},date.toLocaleString(undefined,{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})))),
+            h('footer',null,h('button',{type:'button',onClick:onEdit},h(IconEditOutlineRegular,{size:17}),t('editPost')),
+              h('button',{type:'button',className:'primary',onClick:onPublish},h(IconSendOutlineRegular,{size:17}),t('goPublish'))))))
+    }
     function mediaAt(material,position) {
       if (!material) return []
       if (material.kind!=='video' || position===undefined || material.coverPosition===position) return material.media
@@ -537,8 +1036,22 @@ window.__ModuleLoader__.load({
       const [chooseSpace,setChooseSpace] = React.useState()
       const [createSpace,setCreateSpace] = React.useState(false)
       const [tab,setTab] = React.useState('studio')
+      const [assistantOpen,setAssistantOpen]=React.useState(false)
+      const assistantButton=React.useRef()
+      function closeAssistant() {
+        setAssistantOpen(false)
+        requestAnimationFrame(()=>assistantButton.current?.focus({preventScroll:true}))
+      }
+      const previousTab=React.useRef('studio')
+      const [connectionVersion,setConnectionVersion]=React.useState(0)
+      const [previewId,setPreviewId]=React.useState()
+      const previewMaterial=data?.materials.find(m=>m.id===previewId)
+      const [studioView,setStudioView]=React.useState('boardView')
+      const [studioQuery,setStudioQuery]=React.useState('')
+      const canvasPositions=React.useRef(new Map())
       const [libraryFilter,setLibraryFilter] = React.useState('allMedia')
       const [allTasks,setAllTasks] = React.useState(false)
+      const [assignmentId,setAssignmentId]=React.useState()
       const [batch,setBatch] = React.useState(true)
       const [selection,setSelection] = React.useState([])
       const [uploading,setUploading] = React.useState(false)
@@ -597,7 +1110,7 @@ window.__ModuleLoader__.load({
       const pairs = selected.flatMap(m => assigned(m).map(id => [m.id,id]))
       function pick(id) {
         requestId.current=undefined
-        setSelection(ids => batch || tab === 'studio' ? (ids.includes(id)?ids.filter(i => i!==id):[...ids,id]) : [id])
+        setSelection(ids => batch || tab === 'studio' || tab === 'content' ? (ids.includes(id)?ids.filter(i => i!==id):[...ids,id]) : [id])
       }
       function assign(id,ids) {
         requestId.current = undefined
@@ -685,7 +1198,7 @@ window.__ModuleLoader__.load({
             h('label',{className:'caption-field'},h('span',{className:'field-label'},t('postBody'),h('small',null,edit.body.length,' / 1000')),
               h('textarea',{'aria-label':t('postBody'),maxLength:1000,rows:5,value:edit.body,disabled:busy,onChange:e=>updateEdit({body:e.target.value})})),
             captions.length>0 && h('div',{className:'post-tags'},Array.from(new Set(captions)).map(tag=>h('span',{key:tag},tag))),
-            h('div',{className:'attached-media'},cover(editedMaterial,false,edit.coverPosition,edit.cover),h('div',null,h('strong',null,t('mediaFiles')),mediaPreview(edit.material,edit.coverPosition,edit.cover))),
+            h('div',{className:'attached-media'},cover(editedMaterial,edit.coverPosition,edit.cover),h('div',null,h('strong',null,t('mediaFiles')),mediaPreview(edit.material,edit.coverPosition,edit.cover))),
             editedMaterial.kind==='video' && h(CoverCrop,{key:edit.material,t,material:editedMaterial,disabled:busy,apply:cover=>updateEdit({cover})})),
           edit.accounts.filter(a=>sourceRow(a)?.state==='check').map(id=>h('label',{key:id,className:'verify-missing'},
             h('input',{type:'checkbox',disabled:busy,checked:!!edit.verified[id],onChange:e=>updateEdit({verified:{...edit.verified,[id]:e.target.checked}})}),
@@ -695,21 +1208,18 @@ window.__ModuleLoader__.load({
 
       }
       function avatar(account, platform, name) {
-        return h('span',{className:'avatar','aria-hidden':true},
-          account?.avatar ? h('img',{src:account.avatar,alt:'',referrerPolicy:'no-referrer'}) : Array.from(name)[0],
-          h('img',{className:'platform-emblem',src:icon(platform),alt:''}))
+        return h(AccountAvatar,{src:account?.avatar,emblem:icon(platform),name})
       }
       function identity(uid) {
         return h('details',{className:'identity'},h('summary',null,t('accountId')),h('small',null,uid))
       }
-      function cover(material, play=false,position,coverData) {
+      function cover(material,position,coverData) {
         const files=mediaAt(material,position)
         const thumb = coverData ? {mime:'image/jpeg'} : files.find(f=>f.mime.startsWith('image/')) || files[0]
         if (!thumb) return h('span',{className:'cover','aria-hidden':true},h(IconFolderOpenOutlineRegular,{size:20}))
         const src = coverData || assetUrl(material.id,thumb.position)
         return h('span',{className:'cover','aria-hidden':true},
-          thumb.mime.startsWith('video/') ? h('video',{src,preload:'metadata',muted:true}) : h('img',{src,alt:'',loading:'lazy'}),
-          play && material.kind==='video' && h('span',{className:'play'},h(IconPlayOutlineRegular,{size:18})))
+          thumb.mime.startsWith('video/') ? h('video',{src,preload:'metadata',muted:true}) : h('img',{src,alt:'',loading:'lazy'}))
       }
       function summaries(p) {
         const counts = new Map()
@@ -731,7 +1241,7 @@ window.__ModuleLoader__.load({
           const hasUnknown=rows.some(x=>x.state==='check' && !x.message)
           return h('section',{className:'review-group',key:id},
             h('div',{className:'post-preview'},
-              h('div',{className:'post-art'},cover(material,false,first.coverPosition),h('span',{className:'kind-chip'},t(first.kind))),
+              h('div',{className:'post-art'},cover(material,first.coverPosition),h('span',{className:'kind-chip'},t(first.kind))),
               h('div',{className:'post-copy'},h('h2',null,first.title),
                 h('h3',null,t('postBody')),h('p',{className:'media-body'},first.body || t('noBody')),mediaPreview(id,first.coverPosition),
                 material && btn('editPost',async()=>beginEdit(material,p),!!ticket))),
@@ -845,7 +1355,7 @@ window.__ModuleLoader__.load({
             const material=data.materials.find(m=>m.id===first?.material)
             const platforms=[...new Set(p.targets.map(x=>x.platform))]
             return h('article',{className:'batch-row',key:p.id},
-              h('div',{className:'record-work'},cover(material,false,first?.coverPosition),h('div',null,
+              h('div',{className:'record-work'},cover(material,first?.coverPosition),h('div',null,
                 h('h3',null,[...new Set(p.targets.map(x=>x.title))].join(' · ')),
                 h('div',{className:'record-id'},p.created && h('time',{dateTime:new Date(p.created).toISOString()},new Date(p.created).toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})),h('small',null,t('historyPlan'),' · ',p.id.slice(0,8))))),
               h('div',{className:'record-delivery'},h('div',{className:'record-platforms'},platforms.map(key=>h('img',{key,src:icon(key),alt:t(key),title:t(key)})),h('small',null,t('selectTargetsShort'),' · ',new Set(p.targets.map(x=>x.account)).size)),
@@ -855,34 +1365,51 @@ window.__ModuleLoader__.load({
       }
       function mediaCard(m) {
         const active=edit ? edit.material===m.id : selection.includes(m.id)
-        return h('div',{className:'library-card',key:m.id},h('button',{className:'media-card',type:'button',disabled:busy,'aria-pressed':active,onClick:() => edit ? (edit.material!==m.id && beginEdit(m)) : pick(m.id)},
-          cover(m,true),
-          h('span',{className:'media-caption'},h('strong',null,m.title),h('small',null,t(m.kind))),
-          h('i',{'aria-hidden':true},active && h(IconCheckOutlineRegular,{size:16}))),
-          !edit && h('button',{type:'button',className:'edit-media',disabled:busy,onClick:()=>beginEdit(m)},t('editPost')))
+        const video=m.kind==='video', label=t(video?'playVideo':'viewImage')
+        return h('article',{className:'library-card',key:m.id,'data-selected':active},
+          h('div',{className:'library-art'},cover(m),
+            h('button',{className:'preview-media '+(video?'play':'inspect'),type:'button',title:label,'aria-label':label+' · '+m.title,
+              onClick:()=>setPreviewId(m.id)},h('span',null,h(video?IconPlayOutlineRegular:IconEyeOutlineRegular,{size:20})))),
+          h('div',{className:'library-caption'},h('button',{className:'media-card',type:'button',disabled:busy,'aria-pressed':active,
+            onClick:()=>edit ? (edit.material!==m.id && beginEdit(m)) : pick(m.id)},
+            h('strong',null,m.title),h('small',null,t(m.kind),tab==='content' && m.id===newestWork && h('span',{className:'generation-marker'},' · ',t('latestWork'))),
+            h('i',{'aria-hidden':true},active && h(IconCheckOutlineRegular,{size:15}))),
+            !edit && h('button',{type:'button',className:'edit-media',disabled:busy,title:t('editPost'),'aria-label':t('editPost'),onClick:()=>beginEdit(m)},h(IconEditOutlineRegular,{size:17}))))
       }
+      const activeMaterial=selected.find(m=>m.id===assignmentId) || selected[0]
       function targetsFor(m) {
         const ids=assigned(m)
         const allowed=data.accounts.filter(a=>eligible(m,a))
         const all=allowed.length>0 && ids.length===allowed.length
-        return h('fieldset',{key:m.id},h('legend',null,m.title),
-          allowed.length>0 && h('button',{type:'button',disabled:busy,onClick:()=>assign(m.id,all?[]:allowed.map(a=>a.id))},t(all?'clearAccounts':'chooseAll')),
-          data.accounts.map(a=>h('label',{className:'account-option',key:a.id},
-            h('input',{type:'checkbox',disabled:busy || !eligible(m,a),checked:ids.includes(a.id),onChange:e=>assign(m.id,e.target.checked?[...ids,a.id]:ids.filter(i=>i!==a.id))}),
-            h('img',{src:icon(a.platform),alt:''}),h('span',null,a.name,h('small',null,t(a.platform),' · ',a.uid,' · ',t(a.status),
-              !eligible(m,a) && ' · '+t(data.platforms[a.platform].kinds.includes(m.kind)?'sizeHint':'KIND'))))))
+        return h('fieldset',{className:'target-group','aria-label':m.title},
+          h('div',{className:'row target-heading'},h('h3',null,m.title),allowed.length>0 &&
+            h('button',{type:'button',className:'text-action',disabled:busy,onClick:()=>assign(m.id,all?[]:allowed.map(a=>a.id))},t(all?'clearAccounts':'chooseAll'))),
+          h('div',{className:'target-options'},data.accounts.map(a=>{
+            const name=a.name===a.uid?t(a.platform):a.name
+            const duplicate=data.accounts.some(other=>other.id!==a.id && other.platform===a.platform && other.name===a.name)
+            const label=name+(duplicate?' · '+a.uid.slice(-4):'')
+            return h('label',{className:'account-option',key:a.id},
+              avatar(a,a.platform,name),h('span',{className:'target-person'},h('strong',null,label),h('small',null,t(a.platform),' · ',t(a.status),
+                !eligible(m,a) && ' · '+t(data.platforms[a.platform].kinds.includes(m.kind)?'sizeHint':'KIND'))),
+              h('input',{type:'checkbox',disabled:busy || !eligible(m,a),checked:ids.includes(a.id),onChange:e=>assign(m.id,e.target.checked?[...ids,a.id]:ids.filter(i=>i!==a.id))}))
+          })))
       }
       const assignment = data &&
-        h('aside',{className:'assignment-panel'},h('h2',null,t('toAccounts')),
-          h('div',{className:'platform-strip'},platformKeys.map(key =>
-            h('button',{type:'button',key,disabled:busy,'aria-label':t(key)+' · '+t(counts(key)?'accounts':'connect'),
-              onClick:()=>{setTab('accounts');setFilter(key);choosePlatform(key)}},h('img',{src:icon(key),alt:''}),t(key)))),
-          !selected.length && h('p',{className:'secondary'},t('noSelection')),
+        h('section',{className:'assignment-panel'},
+          h('header',{className:'row'},h('h2',null,t('toAccounts')),h('details',{className:'manage-channels'},h('summary',null,t('channels')),
+            h('div',{className:'platform-strip'},platformKeys.map(key=>
+              h('button',{type:'button',key,disabled:busy,'aria-label':t(key)+' · '+t(counts(key)?'accounts':'connect'),
+                onClick:()=>{setTab('accounts');setFilter(key);choosePlatform(key)}},h('img',{src:icon(key),alt:''}),t(key)))))),
+          selected.length>1 && h('div',{className:'work-switch',role:'group','aria-label':t('selection')},selected.map(m=>h('button',{
+            type:'button',key:m.id,'aria-pressed':m.id===activeMaterial.id,onClick:()=>setAssignmentId(m.id)},m.title,h('span',{className:'count','aria-label':t('selectedChannels')},assigned(m).length)))),
+          !selected.length && h('p',{className:'empty'},t('noSelection')),
           !data.accounts.length && btn('connectNew',async () => {setTab('accounts');setChooseSpace('default')}),
-          selected.map(targetsFor),
+          activeMaterial && targetsFor(activeMaterial),
           h('div',{className:'desk-submit'},h('small',{'aria-live':'polite'},pairs.length,' ',t('targetsCount'),pairs.length>100 && ' · '+t('batchLimit')),
             btn('preview',preview,!selected.length || selected.some(m=>!assigned(m).length) || pairs.length>100,true)))
       const tasks = data?.tasks || []
+      const runningJobs=tasks.filter(job=>['submitting','generating'].includes(job.status))
+      const newestWork=tasks.find(job=>job.status==='ready' && job.material)?.material
       const drafts = new Set(tasks.filter(job=>job.mode.endsWith('Draft')).map(job=>job.material))
       const matches = (m,key) => key==='allMedia' || (key==='drafts' ? drafts.has(m.id) : m.kind===(key==='pictures'?'image':'video'))
       function distribute(ids) {
@@ -897,21 +1424,59 @@ window.__ModuleLoader__.load({
         }
         distribute(ids); select(next)
       }
+      const inSettings=tab==='settings'
+      function navigate(key) {
+        setError(undefined)
+        if (key==='settings') {
+          if (!inSettings) previousTab.current=tab
+        } else {
+          leaveEdit()
+          view(undefined)
+        }
+        setTab(key)
+      }
+      const editing=!!edit && !inSettings
       const details=!edit && tab==='compose' && plan
       const navKey=details?.confirmed ? 'history' : tab
-      const title=edit ? 'editPost' : details ? (plan.confirmed?'detailsTitle':'review') : tab==='compose'?'desk':tab
-      const description=edit ? null : details ? (plan.confirmed?null:'waitingApproval') : ({compose:batch?'pickBatch':'pickSingle',accounts:'accountIntro',history:'historyIntro'})[tab]
-      const icons={studio:IconSparkleRegular,compose:IconSendOutlineRegular,accounts:IconUsersOutlineRegular,history:IconClockOutlineRegular}
-      const library = data && h('section',{className:'board studio-library'+(tab==='studio'?' wide':'')},
-        h('header',{className:'row board-header'},h('h2',null,t(!edit && tab==='compose'?'library':'studioLibrary'))),
+      const title=editing ? 'editPost' : details ? (plan.confirmed?'detailsTitle':'review') : tab==='compose'?'desk':tab
+      const description=edit ? null : details ? (plan.confirmed?null:'waitingApproval') : ({studio:'studioIntro',compose:batch?'pickBatch':'pickSingle',accounts:'accountIntro',history:'historyIntro'})[tab]
+      const icons={studio:IconSparkleRegular,content:IconLayersOutlineRegular,compose:IconSendOutlineRegular,accounts:IconUsersOutlineRegular,history:IconClockOutlineRegular,settings:IconSettingsOutlineRegular}
+      const inLibrary=['studio','content'].includes(tab) && !edit
+      const canvasHome=tab==='studio' && !edit
+      const stageMap=React.useMemo(()=>publicationStages(data?.plans || []),[data?.plans])
+      const stageOf=m=>stageMap.get(m.id) || stages[0]
+      const materials=(data?.materials || []).filter(m=>matches(m,libraryFilter) && (!inLibrary ||
+        (m.title+' '+(m.body || '')).toLowerCase().includes(studioQuery.trim().toLowerCase())))
+      function studioCollection() {
+        if(canvasHome) return h(StudioCanvas,{t,items:materials,positions:canvasPositions,card:mediaCard,onAssistant:()=>setAssistantOpen(true)})
+        if(studioView==='boardView') return h('div',{className:'work-board'},stages.map(stage=>{
+          const lane=materials.filter(m=>stageOf(m)===stage)
+          if(!lane.length)return null
+          return h('section',{className:'work-lane',key:stage,'data-stage':stage},h('header',null,h('h3',null,t(stage)),h('span',null,lane.length)),
+            h('div',{className:'lane-works'},lane.map(mediaCard)))
+        }))
+        return h('table',{className:'work-table'},h('thead',null,h('tr',null,[t('postTitle'),t('mediaType'),t('stageLabel')].map(label=>h('th',{scope:'col',key:label},label)))),
+          h('tbody',null,materials.map(m=>h('tr',{key:m.id},h('td',null,h('input',{type:'checkbox',checked:selection.includes(m.id),'aria-label':t('selection')+' · '+m.title,onChange:()=>pick(m.id)}),
+            h('button',{type:'button',className:'text-action',onClick:()=>setPreviewId(m.id)},m.title),m.id===newestWork && h('small',{className:'generation-marker'},t('latestWork'))),h('td',null,t(m.kind)),h('td',null,t(stageOf(m)))))))
+      }
+      const library = data && h('section',{className:'board studio-library'+(inLibrary?' content-library':'')},
+        h('header',{className:'row board-header'},h('div',{className:'section-title'},h('h2',null,t(!edit && tab==='compose'?'library':'studioLibrary')),h('span',{className:'count'},data.materials.length)),
+          h('button',{type:'button',className:'import-media',onClick:()=>setUploading(true)},h(IconUploadOutlineRegular,{size:16}),t('attachments'))),
         h('div',{className:'row library-tools'},h('div',{className:'library-filters'},['allMedia','drafts','pictures','videos'].map(key=>
           h('button',{key,type:'button','aria-pressed':libraryFilter===key,onClick:()=>setLibraryFilter(key)},t(key),' ',data.materials.filter(m=>matches(m,key)).length))),
           !edit && tab==='compose' && h('div',{className:'mode-switch'},[false,true].map(multi=>h('button',{key:String(multi),type:'button','aria-pressed':batch===multi,onClick:()=>mode(multi)},t(multi?'batch':'single'))))),
-        !data.materials.some(m=>matches(m,libraryFilter)) && h('p',{className:'empty'},t('emptyFilter')),
-        h('div',{className:'media-grid'},data.materials.filter(m=>matches(m,libraryFilter)).map(mediaCard),
-          h('button',{type:'button',className:'import-tile',onClick:()=>setUploading(true)},h(IconPlusOutlineRegular,{size:23}),t('attachments'))),
-        !edit && tab==='studio' && selected.length>0 && h('footer',{className:'row action'},h('small',{'aria-live':'polite'},t('selection'),' · ',selected.length),
+        inLibrary && h('div',{className:'collection-tools'},!canvasHome && h('div',{className:'view-switch'},['boardView','tableView'].map(key=>
+          h('button',{type:'button',key,'aria-pressed':studioView===key,onClick:()=>setStudioView(key)},t(key)))),
+          h('input',{type:'search','aria-label':t('studioSearch'),placeholder:t('studioSearch'),value:studioQuery,onChange:e=>setStudioQuery(e.target.value)})),
+        tab==='content' && !edit && runningJobs.length>0 && h('div',{className:'collection-activity',role:'status'},
+          runningJobs.map(job=>h('div',{key:job.id},h('small',null,t(modeLabel(job.mode))),h('strong',{title:job.prompt},job.prompt),
+            h('span',{className:'task-status','data-state':job.issue?'check':job.status},!job.issue && h('i',{className:'activity-dot','aria-hidden':true}),t(job.issue?'syncPaused':job.status))))),
+        !canvasHome && !materials.length && h('p',{className:'empty'},t('emptyFilter')),
+        inLibrary ? studioCollection() : h('div',{className:'media-grid'},materials.map(mediaCard)),
+        inLibrary && selected.length>0 && h('footer',{className:'row action'},h('small',{'aria-live':'polite'},t('selection'),' · ',selected.length),
           h('button',{type:'button',className:'primary',disabled:busy,onClick:()=>selected.length===1?beginEdit(selected[0]):distribute(selection)},h(IconSendOutlineRegular,{size:16}),t(selected.length>1?'batch':'single'))))
+      const assistantToggle=h('button',{ref:assistantButton,type:'button',className:'assistant-toggle',disabled:!!ticket || !data,
+        'aria-controls':'ym-creative-assistant','aria-expanded':assistantOpen,onClick:()=>setAssistantOpen(open=>!open)},h(IconSparkleRegular,{size:16}),t('assistant'))
       const recent = h('aside',{className:'board task-board'},h('header',{className:'row'},h('h2',null,t('recent')),h('span',{className:'count'},tasks.length)),
         !tasks.length && h('p',{className:'empty'},t('emptyTasks')),
         (allTasks ? tasks : tasks.slice(0,3)).map(job=>h('article',{className:'task-item',key:job.id},
@@ -922,27 +1487,37 @@ window.__ModuleLoader__.load({
           job.issue && h('p',null,t(job.issue)),job.issue && job.remote && h('small',null,job.remote),
           job.status==='importFailed' && btn('retryImport',()=>request('content/import',{id:job.id}),job.issue==='AI_RECONNECT'))),
         tasks.length>3 && h('button',{type:'button',onClick:()=>setAllTasks(!allTasks)},t(allTasks?'lessTasks':'moreTasks')))
-      return h('main',{className:'ym-matrix'},h('div',{className:'wrap'+(edit?' editing-layout':'')},
+      return h('main',{className:'ym-matrix'},h('div',{className:'wrap'+(canvasHome?' canvas-layout':'')+(editing?' editing-layout':'')+(assistantOpen?' assistant-open':'')},
         h('header',{className:'desk-head'},h('div',{className:'nav-lockup'},h('span',{className:'nav-mark','aria-hidden':true},h(IconLayersOutlineRegular,{size:21})),h('strong',null,t('title'))),
           h('nav',{className:'tabs','aria-label':t('title')},Object.keys(icons).map(key=>
             h('button',{key,type:'button','aria-current':navKey===key?'page':undefined,disabled:busy || (!!ticket && (ticket.inspection || key!=='accounts')),
-              onClick:()=>{setError(undefined);leaveEdit();view(undefined);setTab(key)}},h(icons[key],{size:18}),t(key==='compose'?'desk':key))))),
-        h('div',{className:'desk-body'},
-          !edit && h('header',{className:'row page-head'},h('div',null,h('h1',null,t(title)),description && h('p',null,t(description))),
+              className:key==='settings'?'settings-link':undefined,onClick:()=>navigate(key)},h(icons[key],{size:18}),t(key==='studio'?'inspiration':key==='compose'?'desk':key)))),canvasHome && assistantToggle),
+        h('div',{className:inSettings?'desk-body settings-body':'desk-body'},
+          !editing && !canvasHome && h('header',{className:'row page-head'},h('div',null,h('h1',null,t(title)),description && h('p',null,t(description))),
+            h('div',{className:'choices page-actions'},inSettings && h('button',{type:'button',className:'back-work',disabled:busy,onClick:()=>{setError(undefined);setTab(previousTab.current)}},h(IconChevronLeftOutlineRegular,{size:16}),t('backToWork')),
             tab==='accounts' && h('div',{className:'choices'},btn('createSpace',async()=>{setChooseSpace(undefined);setCreateSpace(true)},!!ticket || createSpace),h('button',{type:'button',className:'primary',disabled:busy || !!ticket,onClick:()=>setChooseSpace('default')},h(IconPlusOutlineRegular,{size:16}),t('connectNew'))),
-            details?.confirmed ? btn('backHistory',async()=>{view(undefined);setTab('history')},!!ticket) : null),
-          error && h('div',{role:'alert',className:'notice'},t(error),' ',btn('refresh',()=>Promise.resolve())),
+            details?.confirmed ? btn('backHistory',async()=>{view(undefined);setTab('history')},!!ticket) : null,assistantToggle)),
+          editing && h('div',{className:'edit-assistant-action'},assistantToggle),
+          !assistantOpen && error && h('div',{role:'alert',className:'notice'},t(error),' ',btn('refresh',()=>Promise.resolve())),
           busy && h('small',{role:'status'},t('busy')),
           !data ? h('p',{role:'status'},t('loading')) : h(React.Fragment,null,
-            h('div',{className:edit?'split-studio':'studio-grid',hidden:tab!=='studio' && !edit},
-              h('div',{className:'creative-side'},h(DraftEditor,{t,connection:data.content,run,busy,chats:data.chats || []}),!!edit && library),
-              editedMaterial ? postEditor() : tab==='studio' && recent,!edit && tab==='studio' && library),
-            !edit && tab==='compose' && !plan && h('div',{className:'studio-grid'},library,assignment),
+            h('div',{className:edit?'split-studio':'studio-home',hidden:!editing && !inLibrary},
+              edit ? h('div',{className:'creative-side'},library) : inLibrary && library,
+              editedMaterial ? postEditor() : tab==='content' && recent),
+            !edit && tab==='compose' && !plan && h('div',{className:'publish-desk'},library,assignment),
+            inSettings && h(ConnectionSettings,{t,connection:data.content,run,busy,onConnected:()=>setConnectionVersion(n=>n+1)}),
+            previewMaterial && h(MaterialPreview,{key:previewMaterial.id,t,material:previewMaterial,
+              created:previewMaterial.created || tasks.find(job=>job.material===previewId)?.created,
+              posted:data.plans.reduce((total,p)=>total+p.targets.filter(row=>row.material===previewId && row.state==='sent').length,0),
+              onClose:()=>setPreviewId(undefined),onEdit:()=>{setPreviewId(undefined);if(edit?.material!==previewId)beginEdit(previewMaterial)},
+              onPublish:()=>{setPreviewId(undefined);leaveEdit();distribute([previewId])}}),
             upload,tab==='accounts' && accountPanel,
             details && h('section',{className:'sheet review-sheet'},
               targets(plan),!plan.confirmed && h('footer',{className:'choices action'},btn('change',async()=>changeAssignments(plan)),
                 btn('confirm',async()=>{await request('confirm',{id:plan.id});select({});setSelection([]);requestId.current=undefined},plan.targets.every(x=>x.state!=='waiting'),true))),
-            tab==='history' && batchHistory()))))
+            tab==='history' && batchHistory())),
+        data && h(DraftEditor,{t,connection:data.content,connectionVersion,run,busy,chats:data.chats || [],tasks,materials:data.materials,cover,onPreview:setPreviewId,opened:assistantOpen,onDismiss:closeAssistant,error:assistantOpen && error,
+          openSettings:()=>{closeAssistant();navigate('settings')}})))
     }
     return { inject:['slots','locale'], apply(ctx) {
       ctx.effect(() => ctx.locale.register(scope,labels))
